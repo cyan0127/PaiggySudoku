@@ -17,9 +17,9 @@ Dedicated to a beloved Border Collie.
 - [x] Home screen (with subtle decoration)
 - [x] Daily puzzle generation (date-seeded)
 - [x] Playable board with smart highlighting + conflict detection
-- [x] Number pad (two-row layout), undo, erase
+- [x] Rounded number pad + action buttons
 - [x] Pencil marks (3×3 mini grid)
-- [x] Statistics (DataStore ready)
+- [x] Polished statistics screen
 - [x] Achievements system
 - [x] Custom fonts placeholder
 - [x] Timer
@@ -35,6 +35,7 @@ Dedicated to a beloved Border Collie.
 - Smart row/column/box + same-number highlighting
 - Conflict highlighting (soft red) + quiet indicator
 - Pencil marks in 3×3 mini grid
+- Rounded number pad and buttons
 - Undo / Erase
 - Timer
 - Subtle completion animation
