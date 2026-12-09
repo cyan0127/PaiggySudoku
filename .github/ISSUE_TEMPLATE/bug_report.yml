@@ -1,0 +1,77 @@
+name: Bug report
+description: Something broken or unexpected while playing or building
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. If you can, attach a debug export from **Settings → tap version 5×**.
+
+  - type: dropdown
+    id: version
+    attributes:
+      label: App version
+      options:
+        - "0.1.1"
+        - Other / unknown
+    validations:
+      required: true
+
+  - type: input
+    id: device
+    attributes:
+      label: Device / Android version
+      placeholder: "e.g. OnePlus 8T · Android 13"
+    validations:
+      required: false
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: Clear description of the bug.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: false
+
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Related to
+      options:
+        - Daily puzzle
+        - Practice
+        - Notes / auto-clear
+        - Undo
+        - Language / appearance
+        - Persistence / resume
+        - Build / install
+        - Other
+    validations:
+      required: false
+
+  - type: textarea
+    id: extras
+    attributes:
+      label: Extra info
+      description: Seed / board string, screenshots, or pasted debug JSON (optional).
+    validations:
+      required: false

@@ -1,0 +1,19 @@
+name: Question
+description: Ask about usage, building, or contributing
+title: "[Question] "
+labels: ["question"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: What you already tried, or links to docs/code.
+    validations:
+      required: false
