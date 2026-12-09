@@ -9,20 +9,15 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.paiggysudoku.sudoku.PencilMarks
 import com.paiggysudoku.ui.theme.DeepPurpleText
 import com.paiggysudoku.ui.theme.GridLine
 import com.paiggysudoku.ui.theme.Highlight
@@ -34,6 +29,7 @@ fun SudokuBoard(
     board: Array<IntArray>,
     selectedRow: Int,
     selectedCol: Int,
+    pencilMarks: PencilMarks? = null,
     onCellClick: (Int, Int) -> Unit
 ) {
     Column(
@@ -47,9 +43,12 @@ fun SudokuBoard(
                 for (c in 0..8) {
                     val value = board[r][c]
                     val isSelected = r == selectedRow && c == selectedCol
-                    val sameRowColBox = r == selectedRow || c == selectedCol ||
-                            (r / 3 == selectedRow / 3 && c / 3 == selectedCol / 3)
-                    val sameNumber = value != 0 && value == board[selectedRow][selectedCol]
+                    val sameRowColBox = selectedRow >= 0 && (
+                        r == selectedRow || c == selectedCol ||
+                                (r / 3 == selectedRow / 3 && c / 3 == selectedCol / 3)
+                    )
+                    val sameNumber = value != 0 && selectedRow >= 0 &&
+                            value == board[selectedRow][selectedCol]
 
                     val bg = when {
                         isSelected -> SelectedCell
@@ -77,6 +76,16 @@ fun SudokuBoard(
                                 fontWeight = FontWeight.Medium,
                                 color = DeepPurpleText
                             )
+                        } else if (pencilMarks != null) {
+                            val marks = pencilMarks.get(r, c)
+                            if (marks.isNotEmpty()) {
+                                Text(
+                                    text = marks.sorted().joinToString(""),
+                                    fontSize = 8.sp,
+                                    color = QuietPurple.copy(alpha = 0.7f),
+                                    lineHeight = 9.sp
+                                )
+                            }
                         }
                     }
                 }
