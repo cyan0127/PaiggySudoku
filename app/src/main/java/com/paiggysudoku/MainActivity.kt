@@ -16,6 +16,7 @@ import com.paiggysudoku.ui.AchievementsScreen
 import com.paiggysudoku.ui.DifficultyScreen
 import com.paiggysudoku.ui.GameScreen
 import com.paiggysudoku.ui.HomeScreen
+import com.paiggysudoku.ui.Settings
 import com.paiggysudoku.ui.SettingsScreen
 import com.paiggysudoku.ui.StatsScreen
 import com.paiggysudoku.ui.theme.PaiggySudokuTheme
@@ -31,7 +32,7 @@ class MainActivity : ComponentActivity() {
             var isDaily by remember { mutableStateOf(true) }
             var difficulty by remember { mutableStateOf("Medium") }
 
-            PaiggySudokuTheme {
+            PaiggySudokuTheme(darkTheme = Settings.darkMode) {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
