@@ -14,13 +14,13 @@ Dedicated to a beloved Border Collie.
 ## Current Status
 - [x] Project skeleton (Kotlin + Jetpack Compose)
 - [x] Theme colors locked
-- [x] Home screen (with subtle decoration)
+- [x] Home screen (subtle decoration + rounded buttons)
 - [x] Daily puzzle generation (date-seeded)
-- [x] Playable board with smart highlighting + conflict detection
+- [x] Board with thinner lines, smart highlighting + conflict
 - [x] Rounded number pad + action buttons
 - [x] Pencil marks (3×3 mini grid)
 - [x] Polished statistics screen
-- [x] Achievements system
+- [x] Polished achievements screen
 - [x] Custom fonts placeholder
 - [x] Timer
 - [x] Subtle completion animation
@@ -32,11 +32,9 @@ Dedicated to a beloved Border Collie.
 ## Features
 - Fully offline (no INTERNET permission)
 - Daily puzzles
-- Smart row/column/box + same-number highlighting
-- Conflict highlighting (soft red) + quiet indicator
+- Smart highlighting + conflict detection
 - Pencil marks in 3×3 mini grid
-- Rounded number pad and buttons
-- Undo / Erase
+- Rounded buttons throughout
 - Timer
 - Subtle completion animation
 - Statistics & Achievements
