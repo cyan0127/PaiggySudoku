@@ -35,22 +35,27 @@ import com.paiggysudoku.ui.theme.QuietPurple
 import kotlinx.coroutines.delay
 
 @Composable
-fun GameScreen(isDaily: Boolean = true, onBack: () -> Unit) {
+fun GameScreen(
+    isDaily: Boolean = true,
+    difficulty: String = "Medium",
+    onBack: () -> Unit
+) {
     val puzzle = remember {
         if (isDaily) DailyPuzzle.forDate()
-        else SudokuEngine.generate("Medium", System.currentTimeMillis())
+        else SudokuEngine.generate(difficulty, System.currentTimeMillis())
     }
     var board by remember { mutableStateOf(puzzle.board.map { it.copyOf() }.toTypedArray()) }
     var selectedRow by remember { mutableStateOf(-1) }
     var selectedCol by remember { mutableStateOf(-1) }
     var pencilMode by remember { mutableStateOf(false) }
+    var paused by remember { mutableStateOf(false) }
     val pencilMarks = remember { PencilMarks() }
     val history = remember { mutableListOf<Array<IntArray>>() }
     var completed by remember { mutableStateOf(false) }
     var elapsedSeconds by remember { mutableStateOf(0L) }
 
-    LaunchedEffect(Unit) {
-        while (!completed) {
+    LaunchedEffect(paused, completed) {
+        while (!completed && !paused) {
             delay(1000)
             elapsedSeconds++
         }
@@ -71,7 +76,7 @@ fun GameScreen(isDaily: Boolean = true, onBack: () -> Unit) {
     }
 
     fun placeNumber(n: Int) {
-        if (selectedRow < 0 || selectedCol < 0) return
+        if (paused || selectedRow < 0 || selectedCol < 0) return
         if (puzzle.board[selectedRow][selectedCol] != 0) return
 
         if (pencilMode && n != 0) {
@@ -86,13 +91,12 @@ fun GameScreen(isDaily: Boolean = true, onBack: () -> Unit) {
     }
 
     fun undo() {
-        if (history.isNotEmpty()) {
-            board = history.removeAt(history.lastIndex)
-        }
+        if (paused || history.isEmpty()) return
+        board = history.removeAt(history.lastIndex)
     }
 
     LaunchedEffect(board) {
-        if (!completed && SudokuEngine.isComplete(board)) {
+        if (!completed && !paused && SudokuEngine.isComplete(board)) {
             completed = true
             StatsRepository.onPuzzleCompleted(elapsedSeconds)
         }
@@ -102,7 +106,7 @@ fun GameScreen(isDaily: Boolean = true, onBack: () -> Unit) {
     val seconds = elapsedSeconds % 60
     val timeText = "%02d:%02d".format(minutes, seconds)
     val hasConflict = hasAnyConflict()
-    val title = if (isDaily) "Daily Puzzle" else "Practice"
+    val title = if (isDaily) "Daily Puzzle" else "Practice · $difficulty"
 
     Column(
         modifier = Modifier
@@ -122,24 +126,34 @@ fun GameScreen(isDaily: Boolean = true, onBack: () -> Unit) {
             )
         }
         Text(
-            text = timeText,
+            text = if (paused) "$timeText  ·  Paused" else timeText,
             style = MaterialTheme.typography.titleMedium,
             color = if (hasConflict) ConflictText else QuietPurple,
             modifier = Modifier.padding(vertical = 8.dp)
         )
 
-        SudokuBoard(
-            board = board,
-            selectedRow = selectedRow,
-            selectedCol = selectedCol,
-            pencilMarks = pencilMarks,
-            onCellClick = { r, c ->
-                selectedRow = r
-                selectedCol = c
-            }
-        )
+        if (!paused) {
+            SudokuBoard(
+                board = board,
+                selectedRow = selectedRow,
+                selectedCol = selectedCol,
+                pencilMarks = pencilMarks,
+                onCellClick = { r, c ->
+                    selectedRow = r
+                    selectedCol = c
+                }
+            )
+        } else {
+            Spacer(modifier = Modifier.height(200.dp))
+            Text(
+                "Paused",
+                style = MaterialTheme.typography.headlineSmall,
+                color = QuietPurple.copy(alpha = 0.6f)
+            )
+            Spacer(modifier = Modifier.height(200.dp))
+        }
 
-        if (hasConflict) {
+        if (hasConflict && !paused) {
             Text(
                 text = "There are conflicts",
                 style = MaterialTheme.typography.bodySmall,
@@ -148,54 +162,67 @@ fun GameScreen(isDaily: Boolean = true, onBack: () -> Unit) {
             )
         }
 
-        Spacer(modifier = Modifier.height(20.dp))
-
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceEvenly
-            ) {
-                for (n in 1..5) {
-                    Button(
-                        onClick = { placeNumber(n) },
-                        colors = ButtonDefaults.buttonColors(containerColor = QuietPurple),
-                        shape = RoundedCornerShape(14.dp),
-                        modifier = Modifier.size(52.dp)
-                    ) {
-                        Text(n.toString())
-                    }
-                }
-            }
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceEvenly
-            ) {
-                for (n in 6..9) {
-                    Button(
-                        onClick = { placeNumber(n) },
-                        colors = ButtonDefaults.buttonColors(containerColor = QuietPurple),
-                        shape = RoundedCornerShape(14.dp),
-                        modifier = Modifier.size(52.dp)
-                    ) {
-                        Text(n.toString())
-                    }
-                }
-            }
-        }
-
         Spacer(modifier = Modifier.height(16.dp))
+
+        if (!paused) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceEvenly
+                ) {
+                    for (n in 1..5) {
+                        Button(
+                            onClick = { placeNumber(n) },
+                            colors = ButtonDefaults.buttonColors(containerColor = QuietPurple),
+                            shape = RoundedCornerShape(14.dp),
+                            modifier = Modifier.size(52.dp)
+                        ) {
+                            Text(n.toString())
+                        }
+                    }
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceEvenly
+                ) {
+                    for (n in 6..9) {
+                        Button(
+                            onClick = { placeNumber(n) },
+                            colors = ButtonDefaults.buttonColors(containerColor = QuietPurple),
+                            shape = RoundedCornerShape(14.dp),
+                            modifier = Modifier.size(52.dp)
+                        ) {
+                            Text(n.toString())
+                        }
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(12.dp))
+        }
 
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Button(
-                onClick = { pencilMode = !pencilMode },
+                onClick = { paused = !paused },
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = if (pencilMode) QuietPurple else MaterialTheme.colorScheme.surfaceVariant
+                    containerColor = if (paused) QuietPurple else MaterialTheme.colorScheme.surfaceVariant
                 ),
                 shape = RoundedCornerShape(12.dp)
-            ) { Text("Pencil") }
+            ) { Text(if (paused) "Resume" else "Pause") }
 
-            Button(onClick = { undo() }, shape = RoundedCornerShape(12.dp)) { Text("Undo") }
-            Button(onClick = { if (selectedRow >= 0) placeNumber(0) }, shape = RoundedCornerShape(12.dp)) { Text("Erase") }
+            if (!paused) {
+                Button(
+                    onClick = { pencilMode = !pencilMode },
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = if (pencilMode) QuietPurple else MaterialTheme.colorScheme.surfaceVariant
+                    ),
+                    shape = RoundedCornerShape(12.dp)
+                ) { Text("Pencil") }
+
+                Button(onClick = { undo() }, shape = RoundedCornerShape(12.dp)) { Text("Undo") }
+                Button(onClick = { if (selectedRow >= 0) placeNumber(0) }, shape = RoundedCornerShape(12.dp)) { Text("Erase") }
+            }
+
             Button(onClick = onBack, shape = RoundedCornerShape(12.dp)) { Text("Back") }
         }
 
