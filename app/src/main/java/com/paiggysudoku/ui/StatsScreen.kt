@@ -26,6 +26,10 @@ import com.paiggysudoku.ui.theme.QuietPurple
 fun StatsScreen(onBack: () -> Unit) {
     val stats by StatsRepository.stats.collectAsState()
 
+    val avgSeconds = if (stats.puzzlesCompleted > 0)
+        stats.totalTimeSeconds / stats.puzzlesCompleted else 0L
+    val avgText = "%02d:%02d".format(avgSeconds / 60, avgSeconds % 60)
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -43,6 +47,7 @@ fun StatsScreen(onBack: () -> Unit) {
         StatCard("Current streak", "${stats.currentStreak} days")
         StatCard("Best streak", "${stats.bestStreak} days")
         StatCard("Total time", "${stats.totalTimeSeconds / 60} min")
+        StatCard("Average time", avgText)
 
         Spacer(modifier = Modifier.height(32.dp))
 
