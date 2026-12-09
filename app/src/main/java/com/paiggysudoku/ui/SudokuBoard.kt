@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -21,11 +22,7 @@ import androidx.compose.ui.unit.sp
 import com.paiggysudoku.sudoku.PencilMarks
 import com.paiggysudoku.ui.theme.ConflictBg
 import com.paiggysudoku.ui.theme.ConflictText
-import com.paiggysudoku.ui.theme.DeepPurpleText
-import com.paiggysudoku.ui.theme.GridLine
-import com.paiggysudoku.ui.theme.Highlight
 import com.paiggysudoku.ui.theme.QuietPurple
-import com.paiggysudoku.ui.theme.SelectedCell
 
 @Composable
 fun SudokuBoard(
@@ -35,6 +32,13 @@ fun SudokuBoard(
     pencilMarks: PencilMarks? = null,
     onCellClick: (Int, Int) -> Unit
 ) {
+    val isDark = Settings.darkMode
+    val gridLineColor = if (isDark) Color(0xFF3A3440) else Color(0xFFE8E0D5)
+    val highlightColor = if (isDark) Color(0xFF2E2836) else Color(0xFFEDE6F5)
+    val selectedColor = if (isDark) Color(0xFF3D3550) else Color(0xFFD8CCE8)
+    val textColor = MaterialTheme.colorScheme.onBackground
+    val borderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)
+
     fun hasConflict(r: Int, c: Int): Boolean {
         val v = board[r][c]
         if (v == 0) return false
@@ -69,7 +73,7 @@ fun SudokuBoard(
                                 Text(
                                     text = num.toString(),
                                     fontSize = 7.sp,
-                                    color = QuietPurple.copy(alpha = 0.75f),
+                                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.7f),
                                     lineHeight = 7.sp
                                 )
                             }
@@ -84,7 +88,7 @@ fun SudokuBoard(
         modifier = Modifier
             .fillMaxWidth()
             .aspectRatio(1f)
-            .border(1.5.dp, QuietPurple.copy(alpha = 0.6f))
+            .border(1.5.dp, borderColor)
     ) {
         for (r in 0..8) {
             Row(modifier = Modifier.weight(1f)) {
@@ -100,14 +104,14 @@ fun SudokuBoard(
                     val conflict = hasConflict(r, c)
 
                     val bg = when {
-                        isSelected -> SelectedCell
+                        isSelected -> selectedColor
                         conflict -> ConflictBg
-                        sameNumber -> QuietPurple.copy(alpha = 0.22f)
-                        sameRowColBox -> Highlight
+                        sameNumber -> MaterialTheme.colorScheme.primary.copy(alpha = 0.2f)
+                        sameRowColBox -> highlightColor
                         else -> Color.Transparent
                     }
 
-                    val textColor = if (conflict) ConflictText else DeepPurpleText
+                    val cellTextColor = if (conflict) ConflictText else textColor
 
                     Box(
                         modifier = Modifier
@@ -115,8 +119,8 @@ fun SudokuBoard(
                             .fillMaxSize()
                             .background(bg)
                             .border(
-                                width = if (r % 3 == 0 || c % 3 == 0) 1.2.dp else 0.4.dp,
-                                color = GridLine
+                                width = if (r % 3 == 0 || c % 3 == 0) 1.1.dp else 0.4.dp,
+                                color = gridLineColor
                             )
                             .clickable { onCellClick(r, c) },
                         contentAlignment = Alignment.Center
@@ -126,7 +130,7 @@ fun SudokuBoard(
                                 text = value.toString(),
                                 fontSize = 22.sp,
                                 fontWeight = FontWeight.Medium,
-                                color = textColor
+                                color = cellTextColor
                             )
                         } else if (pencilMarks != null) {
                             val marks = pencilMarks.get(r, c)
