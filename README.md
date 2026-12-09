@@ -22,8 +22,9 @@ Dedicated to a beloved Border Collie.
 - [x] Statistics (DataStore ready)
 - [x] Achievements system
 - [x] Custom fonts placeholder
+- [x] Timer
 - [ ] App icon (add Border Collie image to mipmap)
-- [ ] Full polish & timer
+- [ ] Further polish
 
 ## Features
 - Fully offline (no INTERNET permission)
@@ -31,6 +32,7 @@ Dedicated to a beloved Border Collie.
 - Smart row/column/box + same-number highlighting
 - Pencil marks
 - Undo / Erase
+- Timer
 - Statistics & Achievements
 
 ## Build
