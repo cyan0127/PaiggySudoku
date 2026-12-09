@@ -23,7 +23,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.paiggysudoku.R
-import com.paiggysudoku.ui.theme.QuietPurple
 
 @Composable
 fun HomeScreen(
@@ -33,6 +32,8 @@ fun HomeScreen(
     onAchievements: () -> Unit,
     onSettings: () -> Unit
 ) {
+    val accent = MaterialTheme.colorScheme.primary
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -45,13 +46,13 @@ fun HomeScreen(
                 modifier = Modifier
                     .size(88.dp)
                     .clip(CircleShape),
-                color = QuietPurple.copy(alpha = 0.08f)
+                color = accent.copy(alpha = 0.08f)
             ) {}
             Surface(
                 modifier = Modifier
                     .size(56.dp)
                     .clip(CircleShape),
-                color = QuietPurple.copy(alpha = 0.18f)
+                color = accent.copy(alpha = 0.18f)
             ) {}
         }
 
@@ -74,7 +75,7 @@ fun HomeScreen(
 
         Button(
             onClick = onPlayDaily,
-            colors = ButtonDefaults.buttonColors(containerColor = QuietPurple),
+            colors = ButtonDefaults.buttonColors(containerColor = accent),
             shape = RoundedCornerShape(16.dp)
         ) {
             Text("Play Daily", modifier = Modifier.padding(horizontal = 24.dp, vertical = 6.dp))
