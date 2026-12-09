@@ -12,12 +12,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import com.paiggysudoku.ui.AchievementsScreen
 import com.paiggysudoku.ui.GameScreen
 import com.paiggysudoku.ui.HomeScreen
 import com.paiggysudoku.ui.StatsScreen
 import com.paiggysudoku.ui.theme.PaiggySudokuTheme
 
-enum class Screen { Home, Game, Stats }
+enum class Screen { Home, Game, Stats, Achievements }
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -34,10 +35,12 @@ class MainActivity : ComponentActivity() {
                     when (screen) {
                         Screen.Home -> HomeScreen(
                             onPlay = { screen = Screen.Game },
-                            onStats = { screen = Screen.Stats }
+                            onStats = { screen = Screen.Stats },
+                            onAchievements = { screen = Screen.Achievements }
                         )
                         Screen.Game -> GameScreen(onBack = { screen = Screen.Home })
                         Screen.Stats -> StatsScreen(onBack = { screen = Screen.Home })
+                        Screen.Achievements -> AchievementsScreen(onBack = { screen = Screen.Home })
                     }
                 }
             }
