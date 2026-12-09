@@ -69,6 +69,11 @@
     <string name="setting_auto_clear_sub">숫자를 넣으면 같은 행·열·박스의 해당 메모를 지움</string>
     <string name="setting_haptic">햅틱 피드백</string>
     <string name="setting_haptic_sub">올바른 입력과 지우기 시 진동</string>
+    <string name="setting_discard_progress">나갈 때 진행 저장 안 함</string>
+    <string name="setting_discard_progress_sub">퍼즐을 떠날 때 진행 상황을 저장하지 않습니다</string>
+    <string name="setting_test_mode">테스트 모드</string>
+    <string name="setting_test_mode_sub">박스마다 빈칸 하나만 남겨 빠르게 확인. 통계·업적에 반영되지 않습니다</string>
+    <string name="test_mode_badge">테스트 모드</string>
     <string name="test_haptic">진동 테스트</string>
     <string name="setting_language">언어</string>
     <string name="setting_language_sub">앱 표시 언어</string>

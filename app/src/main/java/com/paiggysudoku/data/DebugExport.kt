@@ -51,6 +51,8 @@ object DebugExport {
                 .put("showConflicts", Settings.showConflicts)
                 .put("autoClearPencil", Settings.autoClearPencil)
                 .put("hapticFeedback", Settings.hapticFeedback)
+                .put("discardProgressOnExit", Settings.discardProgressOnExit)
+                .put("testMode", Settings.testMode)
         )
 
         root.put(

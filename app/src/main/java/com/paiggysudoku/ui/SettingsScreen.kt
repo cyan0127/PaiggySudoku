@@ -53,6 +53,10 @@ object Settings {
         private set
     var hapticFeedback by mutableStateOf(true)
         private set
+    var discardProgressOnExit by mutableStateOf(false)
+        private set
+    var testMode by mutableStateOf(false)
+        private set
 
     private var store: PrefsStore? = null
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -68,6 +72,8 @@ object Settings {
             showConflicts = loaded.showConflicts
             autoClearPencil = loaded.autoClearPencil
             hapticFeedback = loaded.hapticFeedback
+            discardProgressOnExit = loaded.discardProgressOnExit
+            testMode = loaded.testMode
         }
     }
 
@@ -89,12 +95,26 @@ object Settings {
         persist()
     }
 
+    fun updateDiscardProgressOnExit(value: Boolean) {
+        if (discardProgressOnExit == value) return
+        discardProgressOnExit = value
+        persist()
+    }
+
+    fun updateTestMode(value: Boolean) {
+        if (testMode == value) return
+        testMode = value
+        persist()
+    }
+
     private fun persist() {
         val prefsStore = store ?: return
         val value = AppPrefs(
             showConflicts = showConflicts,
             autoClearPencil = autoClearPencil,
-            hapticFeedback = hapticFeedback
+            hapticFeedback = hapticFeedback,
+            discardProgressOnExit = discardProgressOnExit,
+            testMode = testMode
         )
         scope.launch { prefsStore.save(value) }
     }
@@ -147,6 +167,18 @@ fun SettingsScreen(
                 subtitle = stringResource(R.string.setting_haptic_sub),
                 checked = Settings.hapticFeedback,
                 onCheckedChange = { Settings.updateHapticFeedback(it) }
+            )
+            SettingRow(
+                title = stringResource(R.string.setting_discard_progress),
+                subtitle = stringResource(R.string.setting_discard_progress_sub),
+                checked = Settings.discardProgressOnExit,
+                onCheckedChange = { Settings.updateDiscardProgressOnExit(it) }
+            )
+            SettingRow(
+                title = stringResource(R.string.setting_test_mode),
+                subtitle = stringResource(R.string.setting_test_mode_sub),
+                checked = Settings.testMode,
+                onCheckedChange = { Settings.updateTestMode(it) }
             )
 
             Spacer(modifier = Modifier.height(8.dp))

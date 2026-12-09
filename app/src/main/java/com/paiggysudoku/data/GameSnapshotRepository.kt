@@ -40,9 +40,13 @@ object GameSnapshotRepository {
 
     fun peek(): GameSnapshot? = cached
 
-    fun startSession(isDaily: Boolean, difficulty: String): GameSession {
+    fun startSession(
+        isDaily: Boolean,
+        difficulty: String,
+        allowRestore: Boolean = true
+    ): GameSession {
         val today = DailyPuzzle.dateString()
-        val existing = cached
+        val existing = if (allowRestore) cached else null
 
         if (isDaily) {
             if (existing != null &&

@@ -58,8 +58,10 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.paiggysudoku.R
 import com.paiggysudoku.data.Achievements
+import com.paiggysudoku.data.GameSession
 import com.paiggysudoku.data.GameSnapshotRepository
 import com.paiggysudoku.data.StatsRepository
+import com.paiggysudoku.sudoku.PencilMarks
 import com.paiggysudoku.sudoku.SudokuEngine
 import com.paiggysudoku.ui.theme.ConflictText
 import com.paiggysudoku.ui.theme.QuietPurple
@@ -72,32 +74,60 @@ fun GameScreen(
     onBack: () -> Unit
 ) {
     val context = LocalContext.current
-    val session = remember(isDaily, difficulty) {
-        GameSnapshotRepository.startSession(isDaily, difficulty)
+    val testMode = Settings.testMode
+    val discardProgressOnExit = Settings.discardProgressOnExit
+    val session = remember(isDaily, difficulty, testMode) {
+        if (testMode) {
+            val base = GameSnapshotRepository.startSession(
+                isDaily = isDaily,
+                difficulty = difficulty,
+                allowRestore = false
+            )
+            val testPuzzle = SudokuEngine.makeTestPuzzle(base.puzzle, base.seed)
+            GameSession(
+                puzzle = testPuzzle,
+                seed = base.seed,
+                board = testPuzzle.board.map { it.copyOf() }.toTypedArray(),
+                marks = PencilMarks(),
+                elapsedSeconds = 0L,
+                mistakes = 0,
+                restored = false
+            )
+        } else {
+            GameSnapshotRepository.startSession(isDaily, difficulty)
+        }
     }
     val puzzle = session.puzzle
     val seed = session.seed
-    var board by remember { mutableStateOf(session.board) }
-    var selectedRow by remember { mutableStateOf(-1) }
-    var selectedCol by remember { mutableStateOf(-1) }
-    var pencilMode by remember { mutableStateOf(false) }
-    var paused by remember { mutableStateOf(false) }
-    val pencilMarks = remember { session.marks }
-    var pencilRevision by remember { mutableStateOf(0) }
-    val history = remember { mutableListOf<HistoryEntry>() }
-    var completed by remember { mutableStateOf(false) }
-    var showDialog by remember { mutableStateOf(false) }
-    var showExitConfirm by remember { mutableStateOf(false) }
-    var showResetConfirm by remember { mutableStateOf(false) }
-    var elapsedSeconds by remember { mutableStateOf(session.elapsedSeconds) }
-    var mistakes by remember { mutableStateOf(session.mistakes) }
-    var newAchievements by remember { mutableStateOf<List<String>>(emptyList()) }
-    var checkedWrong by remember { mutableStateOf(setOf<Pair<Int, Int>>()) }
+    var board by remember(session) { mutableStateOf(session.board) }
+    var selectedRow by remember(session) { mutableStateOf(-1) }
+    var selectedCol by remember(session) { mutableStateOf(-1) }
+    var pencilMode by remember(session) { mutableStateOf(false) }
+    var paused by remember(session) { mutableStateOf(false) }
+    val pencilMarks = remember(session) { session.marks }
+    var pencilRevision by remember(session) { mutableStateOf(0) }
+    val history = remember(session) { mutableListOf<HistoryEntry>() }
+    var completed by remember(session) { mutableStateOf(false) }
+    var showDialog by remember(session) { mutableStateOf(false) }
+    var showExitConfirm by remember(session) { mutableStateOf(false) }
+    var showResetConfirm by remember(session) { mutableStateOf(false) }
+    var elapsedSeconds by remember(session) { mutableStateOf(session.elapsedSeconds) }
+    var mistakes by remember(session) { mutableStateOf(session.mistakes) }
+    var newAchievements by remember(session) { mutableStateOf<List<String>>(emptyList()) }
+    var checkedWrong by remember(session) { mutableStateOf(setOf<Pair<Int, Int>>()) }
     val haptics = rememberAppHaptics()
     val lifecycleOwner = LocalLifecycleOwner.current
 
+    fun shouldPersistProgress(): Boolean =
+        !completed && !testMode && !discardProgressOnExit
+
     fun saveProgress() {
-        if (completed) return
+        if (!shouldPersistProgress()) {
+            if ((testMode || discardProgressOnExit) && !completed) {
+                GameSnapshotRepository.clear()
+            }
+            return
+        }
         GameSnapshotRepository.save(
             isDaily = isDaily,
             difficulty = difficulty,
@@ -130,6 +160,9 @@ fun GameScreen(
 
     fun requestExit() {
         if (completed) {
+            onBack()
+        } else if (testMode || discardProgressOnExit) {
+            GameSnapshotRepository.clear()
             onBack()
         } else {
             saveProgress()
@@ -290,19 +323,23 @@ fun GameScreen(
 
     LaunchedEffect(board, paused) {
         if (!completed && !paused && SudokuEngine.isSolved(board, puzzle.solution)) {
-            val before = Achievements.check(StatsRepository.stats.value)
-                .filter { it.unlocked }.map { it.id }.toSet()
             completed = true
             GameSnapshotRepository.clear()
-            StatsRepository.onPuzzleCompleted(
-                elapsedSeconds,
-                isHard = !isDaily && difficulty == DifficultyKeys.Hard
-            )
-            val after = Achievements.check(StatsRepository.stats.value)
-                .filter { it.unlocked }
-            newAchievements = after
-                .filter { it.id !in before }
-                .map { context.getString(it.titleRes) }
+            if (testMode) {
+                newAchievements = emptyList()
+            } else {
+                val before = Achievements.check(StatsRepository.stats.value)
+                    .filter { it.unlocked }.map { it.id }.toSet()
+                StatsRepository.onPuzzleCompleted(
+                    elapsedSeconds,
+                    isHard = !isDaily && difficulty == DifficultyKeys.Hard
+                )
+                val after = Achievements.check(StatsRepository.stats.value)
+                    .filter { it.unlocked }
+                newAchievements = after
+                    .filter { it.id !in before }
+                    .map { context.getString(it.titleRes) }
+            }
             showDialog = true
         }
     }
@@ -311,7 +348,12 @@ fun GameScreen(
     val seconds = elapsedSeconds % 60
     val timeText = "%02d:%02d".format(minutes, seconds)
     val hasConflict = hasAnyConflict()
-    val title = if (isDaily) stringResource(R.string.daily) else difficultyLabel(difficulty)
+    val baseTitle = if (isDaily) stringResource(R.string.daily) else difficultyLabel(difficulty)
+    val title = if (testMode) {
+        "$baseTitle · ${stringResource(R.string.test_mode_badge)}"
+    } else {
+        baseTitle
+    }
     val isDarkTheme = resolveAppDarkTheme()
 
     Column(

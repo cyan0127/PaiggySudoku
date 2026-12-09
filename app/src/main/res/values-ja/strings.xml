@@ -69,6 +69,11 @@
     <string name="setting_auto_clear_sub">数字を入れたら、同じ行・列・ブロックのメモからその数字を消す</string>
     <string name="setting_haptic">触覚フィードバック</string>
     <string name="setting_haptic_sub">正解や消去のときに振動</string>
+    <string name="setting_discard_progress">終了時に進行を残さない</string>
+    <string name="setting_discard_progress_sub">パズルを離れるときに保存しない</string>
+    <string name="setting_test_mode">テストモード</string>
+    <string name="setting_test_mode_sub">各ブロックに空きマスを1つだけ残して素早く確認。統計・実績には入りません</string>
+    <string name="test_mode_badge">テストモード</string>
     <string name="test_haptic">振動を試す</string>
     <string name="setting_language">言語</string>
     <string name="setting_language_sub">アプリの表示言語</string>
