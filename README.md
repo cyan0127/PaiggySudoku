@@ -12,7 +12,7 @@ Dedicated to a beloved Border Collie.
 
 Playable polish and persistence on top of the 0.1.0 core:
 
-- **i18n:** English, 繁體中文, 日本語, 한국어 + in-app language list (LocalSend-style, no flash)
+- **i18n:** English, 繁體中文, 日本語, 한국어 + in-app language list (no flash on switch)
 - **Appearance:** System / Light / Dark (default: follow system)
 - **Persistence (DataStore):**
   - Preferences (conflicts, auto-clear notes, haptics)
