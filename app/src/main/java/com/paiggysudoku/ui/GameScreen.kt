@@ -1,5 +1,8 @@
 package com.paiggysudoku.ui
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -115,7 +118,6 @@ fun GameScreen(onBack: () -> Unit) {
 
         Spacer(modifier = Modifier.height(20.dp))
 
-        // Number pad in two rows for better touch targets
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -149,33 +151,38 @@ fun GameScreen(onBack: () -> Unit) {
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Button(
                 onClick = { pencilMode = !pencilMode },
                 colors = ButtonDefaults.buttonColors(
                     containerColor = if (pencilMode) QuietPurple else MaterialTheme.colorScheme.surfaceVariant
                 )
-            ) { Text(if (pencilMode) "Pencil" else "Pencil") }
+            ) { Text("Pencil") }
 
             Button(onClick = { undo() }) { Text("Undo") }
             Button(onClick = { if (selectedRow >= 0) placeNumber(0) }) { Text("Erase") }
             Button(onClick = onBack) { Text("Back") }
         }
 
-        if (completed) {
-            Spacer(modifier = Modifier.height(16.dp))
-            Text(
-                text = "Completed",
-                style = MaterialTheme.typography.headlineMedium,
-                color = QuietPurple
-            )
-            Text(
-                text = timeText,
-                style = MaterialTheme.typography.titleLarge,
-                color = QuietPurple
-            )
+        AnimatedVisibility(
+            visible = completed,
+            enter = fadeIn() + slideInVertically { it / 4 }
+        ) {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier.padding(top = 16.dp)
+            ) {
+                Text(
+                    text = "Completed",
+                    style = MaterialTheme.typography.headlineMedium,
+                    color = QuietPurple
+                )
+                Text(
+                    text = timeText,
+                    style = MaterialTheme.typography.titleLarge,
+                    color = QuietPurple
+                )
+            }
         }
     }
 }
