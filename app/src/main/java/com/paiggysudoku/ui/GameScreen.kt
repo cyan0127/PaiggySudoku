@@ -1,6 +1,7 @@
 package com.paiggysudoku.ui
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.layout.Arrangement
@@ -98,7 +99,10 @@ fun GameScreen(
     LaunchedEffect(board) {
         if (!completed && !paused && SudokuEngine.isComplete(board)) {
             completed = true
-            StatsRepository.onPuzzleCompleted(elapsedSeconds)
+            StatsRepository.onPuzzleCompleted(
+                elapsedSeconds,
+                isHard = !isDaily && difficulty == "Hard"
+            )
         }
     }
 
@@ -228,11 +232,12 @@ fun GameScreen(
 
         AnimatedVisibility(
             visible = completed,
-            enter = fadeIn() + slideInVertically { it / 5 }
+            enter = fadeIn(animationSpec = tween(600)) +
+                    slideInVertically(animationSpec = tween(500)) { it / 6 }
         ) {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier.padding(top = 24.dp)
+                modifier = Modifier.padding(top = 28.dp)
             ) {
                 Text(
                     text = "Completed",
@@ -242,8 +247,8 @@ fun GameScreen(
                 Text(
                     text = timeText,
                     style = MaterialTheme.typography.titleLarge,
-                    color = QuietPurple.copy(alpha = 0.85f),
-                    modifier = Modifier.padding(top = 4.dp)
+                    color = QuietPurple.copy(alpha = 0.8f),
+                    modifier = Modifier.padding(top = 6.dp)
                 )
             }
         }
