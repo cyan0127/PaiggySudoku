@@ -30,7 +30,8 @@ fun HomeScreen(
     onPlayDaily: () -> Unit,
     onPractice: () -> Unit,
     onStats: () -> Unit,
-    onAchievements: () -> Unit
+    onAchievements: () -> Unit,
+    onSettings: () -> Unit
 ) {
     Column(
         modifier = Modifier
@@ -69,7 +70,7 @@ fun HomeScreen(
             modifier = Modifier.padding(top = 10.dp)
         )
 
-        Spacer(modifier = Modifier.height(52.dp))
+        Spacer(modifier = Modifier.height(48.dp))
 
         Button(
             onClick = onPlayDaily,
@@ -79,7 +80,7 @@ fun HomeScreen(
             Text("Play Daily", modifier = Modifier.padding(horizontal = 24.dp, vertical = 6.dp))
         }
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(10.dp))
 
         Button(
             onClick = onPractice,
@@ -88,7 +89,7 @@ fun HomeScreen(
             Text("Practice", modifier = Modifier.padding(horizontal = 28.dp, vertical = 4.dp))
         }
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(10.dp))
 
         Button(
             onClick = onStats,
@@ -97,13 +98,22 @@ fun HomeScreen(
             Text("Statistics", modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp))
         }
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(10.dp))
 
         Button(
             onClick = onAchievements,
             shape = RoundedCornerShape(14.dp)
         ) {
             Text("Achievements", modifier = Modifier.padding(horizontal = 14.dp, vertical = 4.dp))
+        }
+
+        Spacer(modifier = Modifier.height(10.dp))
+
+        Button(
+            onClick = onSettings,
+            shape = RoundedCornerShape(14.dp)
+        ) {
+            Text("Settings", modifier = Modifier.padding(horizontal = 24.dp, vertical = 4.dp))
         }
     }
 }
