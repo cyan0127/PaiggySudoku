@@ -19,6 +19,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.paiggysudoku.sudoku.DailyPuzzle
+import com.paiggysudoku.sudoku.PencilMarks
 import com.paiggysudoku.sudoku.SudokuEngine
 import com.paiggysudoku.ui.theme.QuietPurple
 
@@ -28,16 +29,23 @@ fun GameScreen(onBack: () -> Unit) {
     var board by remember { mutableStateOf(puzzle.board.map { it.copyOf() }.toTypedArray()) }
     var selectedRow by remember { mutableStateOf(-1) }
     var selectedCol by remember { mutableStateOf(-1) }
+    var pencilMode by remember { mutableStateOf(false) }
+    val pencilMarks = remember { PencilMarks() }
     val history = remember { mutableListOf<Array<IntArray>>() }
 
     fun placeNumber(n: Int) {
         if (selectedRow < 0 || selectedCol < 0) return
-        if (puzzle.board[selectedRow][selectedCol] != 0) return // given cell
+        if (puzzle.board[selectedRow][selectedCol] != 0) return
 
-        history.add(board.map { it.copyOf() }.toTypedArray())
-        val newBoard = board.map { it.copyOf() }.toTypedArray()
-        newBoard[selectedRow][selectedCol] = n
-        board = newBoard
+        if (pencilMode && n != 0) {
+            pencilMarks.toggle(selectedRow, selectedCol, n)
+        } else {
+            history.add(board.map { it.copyOf() }.toTypedArray())
+            val newBoard = board.map { it.copyOf() }.toTypedArray()
+            newBoard[selectedRow][selectedCol] = n
+            board = newBoard
+            if (n != 0) pencilMarks.clear(selectedRow, selectedCol)
+        }
     }
 
     fun undo() {
@@ -68,13 +76,13 @@ fun GameScreen(onBack: () -> Unit) {
             board = board,
             selectedRow = selectedRow,
             selectedCol = selectedCol,
+            pencilMarks = pencilMarks,
             onCellClick = { r, c ->
                 selectedRow = r
                 selectedCol = c
             }
         )
 
-        // Number pad
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -96,10 +104,15 @@ fun GameScreen(onBack: () -> Unit) {
             modifier = Modifier.padding(top = 12.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
+            Button(
+                onClick = { pencilMode = !pencilMode },
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = if (pencilMode) QuietPurple else MaterialTheme.colorScheme.surfaceVariant
+                )
+            ) { Text(if (pencilMode) "Pencil ON" else "Pencil") }
+
             Button(onClick = { undo() }) { Text("Undo") }
-            Button(onClick = {
-                if (selectedRow >= 0) placeNumber(0)
-            }) { Text("Erase") }
+            Button(onClick = { if (selectedRow >= 0) placeNumber(0) }) { Text("Erase") }
             Button(onClick = onBack) { Text("Back") }
         }
 
