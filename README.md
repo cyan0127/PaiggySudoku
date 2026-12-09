@@ -3,7 +3,8 @@
 Quiet offline Sudoku app.
 
 **Slogan:** Remembering a clever heart.  
-**Version:** 0.1.1 (based on upstream 0.1.0)
+**Version:** 0.1.1 (based on upstream 0.1.0)  
+**License:** MIT (code) — see [ASSETS.md](ASSETS.md) for logo / memorial imagery
 
 Dedicated to a beloved Border Collie.
 
@@ -86,9 +87,15 @@ Language and appearance also persist (SharedPreferences).
 - DataStore Preferences  
 - Local only  
 
+## License
+
+- **Code & docs:** [MIT](LICENSE)  
+- **Logo / Paiggy memorial assets:** not under MIT — all rights reserved; see [ASSETS.md](ASSETS.md)
+
 ## Docs
 
 - `ICON_NOTE.md` — launcher icon notes  
 - `docs/FONT_README.md` — optional fonts  
 - `docs/DARK_LOGO.md` — drop in `logo_paiggy_dark.png` for night splash / home  
+- `ASSETS.md` — logo & memorial asset terms  
 - Logo source: `logo/PaiggySudoku.png`
