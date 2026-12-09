@@ -20,7 +20,7 @@ import com.paiggysudoku.R
 import com.paiggysudoku.ui.theme.QuietPurple
 
 @Composable
-fun HomeScreen(onPlay: () -> Unit) {
+fun HomeScreen(onPlay: () -> Unit, onStats: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -48,6 +48,12 @@ fun HomeScreen(onPlay: () -> Unit) {
             colors = ButtonDefaults.buttonColors(containerColor = QuietPurple)
         ) {
             Text("Play Daily")
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        Button(onClick = onStats) {
+            Text("Statistics")
         }
     }
 }
