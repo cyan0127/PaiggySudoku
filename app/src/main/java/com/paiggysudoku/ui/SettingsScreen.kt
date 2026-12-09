@@ -28,12 +28,14 @@ import com.paiggysudoku.ui.theme.QuietPurple
 object Settings {
     var showConflicts by mutableStateOf(true)
     var autoClearPencil by mutableStateOf(true)
+    var darkMode by mutableStateOf(false)
 }
 
 @Composable
 fun SettingsScreen(onBack: () -> Unit) {
     var showConflicts by remember { mutableStateOf(Settings.showConflicts) }
     var autoClear by remember { mutableStateOf(Settings.autoClearPencil) }
+    var darkMode by remember { mutableStateOf(Settings.darkMode) }
 
     Column(
         modifier = Modifier
@@ -46,6 +48,16 @@ fun SettingsScreen(onBack: () -> Unit) {
             style = MaterialTheme.typography.headlineMedium,
             color = MaterialTheme.colorScheme.primary,
             modifier = Modifier.padding(bottom = 24.dp)
+        )
+
+        SettingRow(
+            title = "Dark mode",
+            subtitle = "Quiet dark theme for nighttime",
+            checked = darkMode,
+            onCheckedChange = {
+                darkMode = it
+                Settings.darkMode = it
+            }
         )
 
         SettingRow(
