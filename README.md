@@ -7,25 +7,24 @@ Quiet offline Sudoku app.
 Dedicated to a beloved Border Collie.
 
 ## Theme
-- Background: `#F7F3EB` (warm cream)
-- Accent: `#7B6B9A` (quiet purple)
+- Light: `#F7F3EB` background + `#7B6B9A` accent
+- Dark: `#1C1820` background + softer purple
 - Fonts: Literata (titles), DM Sans (UI) — place .ttf files in `app/src/main/res/font/`
 
 ## Current Status
 - [x] Project skeleton (Kotlin + Jetpack Compose)
-- [x] Theme colors locked
+- [x] Light + Dark theme
 - [x] Home screen (refined decoration + rounded buttons)
 - [x] Daily puzzle + Practice mode (with difficulty)
 - [x] Board with thinner lines, smart highlighting + conflict
 - [x] Rounded number pad + action buttons
 - [x] Pencil marks (3×3 mini grid)
 - [x] Polished statistics (with average time)
-- [x] Achievements (12 items) + unlock display on completion
-- [x] Settings screen
+- [x] Achievements (12 items)
+- [x] Settings screen (dark mode, conflicts, pencil)
 - [x] Mistake counting
-- [x] Custom fonts placeholder
+- [x] Detailed completion dialog
 - [x] Timer with Pause
-- [x] Refined completion animation
 - [x] Logo ready in `logo/PaiggySudoku.png`
 - [ ] Set logo as launcher icon (use Image Asset)
 - [ ] Further polish
@@ -33,13 +32,14 @@ Dedicated to a beloved Border Collie.
 ## Features
 - Fully offline (no INTERNET permission)
 - Daily puzzles + Practice (Easy / Medium / Hard)
+- Light / Dark theme
 - Smart highlighting + conflict detection (toggleable)
 - Mistake counting
 - Pencil marks in 3×3 mini grid
 - Auto-clear pencil (toggleable)
 - Rounded buttons throughout
 - Timer with Pause
-- Completion shows newly unlocked achievements
+- Completion dialog (time, mistakes, new achievements)
 - Statistics & Achievements & Settings
 
 ## Build
