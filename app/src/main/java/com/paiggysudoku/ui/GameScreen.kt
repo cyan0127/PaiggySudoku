@@ -1,9 +1,5 @@
 package com.paiggysudoku.ui
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -54,6 +50,7 @@ fun GameScreen(
     val pencilMarks = remember { PencilMarks() }
     val history = remember { mutableListOf<Array<IntArray>>() }
     var completed by remember { mutableStateOf(false) }
+    var showDialog by remember { mutableStateOf(false) }
     var elapsedSeconds by remember { mutableStateOf(0L) }
     var mistakes by remember { mutableStateOf(0) }
     var newAchievements by remember { mutableStateOf<List<String>>(emptyList()) }
@@ -115,6 +112,7 @@ fun GameScreen(
             val after = Achievements.check(StatsRepository.stats.value)
                 .filter { it.unlocked }
             newAchievements = after.filter { it.id !in before }.map { it.title }
+            showDialog = true
         }
     }
 
@@ -241,44 +239,14 @@ fun GameScreen(
 
             Button(onClick = onBack, shape = RoundedCornerShape(12.dp)) { Text("Back") }
         }
+    }
 
-        AnimatedVisibility(
-            visible = completed,
-            enter = fadeIn(animationSpec = tween(600)) +
-                    slideInVertically(animationSpec = tween(500)) { it / 6 }
-        ) {
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier.padding(top = 24.dp)
-            ) {
-                Text(
-                    text = "Completed",
-                    style = MaterialTheme.typography.headlineMedium,
-                    color = QuietPurple
-                )
-                Text(
-                    text = "$timeText  ·  $mistakes mistakes",
-                    style = MaterialTheme.typography.titleMedium,
-                    color = QuietPurple.copy(alpha = 0.8f),
-                    modifier = Modifier.padding(top = 4.dp)
-                )
-                if (newAchievements.isNotEmpty()) {
-                    Spacer(modifier = Modifier.height(12.dp))
-                    Text(
-                        "New achievements",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = QuietPurple.copy(alpha = 0.7f)
-                    )
-                    newAchievements.forEach { title ->
-                        Text(
-                            "· $title",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = QuietPurple,
-                            modifier = Modifier.padding(top = 2.dp)
-                        )
-                    }
-                }
-            }
-        }
+    if (showDialog) {
+        CompletionDialog(
+            timeText = timeText,
+            mistakes = mistakes,
+            newAchievements = newAchievements,
+            onDismiss = { showDialog = false }
+        )
     }
 }
