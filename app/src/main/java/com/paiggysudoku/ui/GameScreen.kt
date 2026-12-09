@@ -285,7 +285,7 @@ fun GameScreen(
     }
 
     LaunchedEffect(board) {
-        if (!completed && !paused && SudokuEngine.isComplete(board)) {
+        if (!completed && !paused && SudokuEngine.isSolved(board, puzzle.solution)) {
             val before = Achievements.check(StatsRepository.stats.value)
                 .filter { it.unlocked }.map { it.id }.toSet()
             completed = true

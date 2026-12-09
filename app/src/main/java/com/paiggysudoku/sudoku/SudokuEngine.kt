@@ -68,10 +68,21 @@ object SudokuEngine {
         return true
     }
 
+    /** True when every cell is filled (not necessarily a valid solution). */
     fun isComplete(board: Array<IntArray>): Boolean {
         for (r in 0..8) {
             for (c in 0..8) {
                 if (board[r][c] == 0) return false
+            }
+        }
+        return true
+    }
+
+    /** True when the board matches the puzzle's unique solution. */
+    fun isSolved(board: Array<IntArray>, solution: Array<IntArray>): Boolean {
+        for (r in 0..8) {
+            for (c in 0..8) {
+                if (board[r][c] != solution[r][c]) return false
             }
         }
         return true
