@@ -18,8 +18,10 @@ Dedicated to a beloved Border Collie.
 - [x] Daily puzzle generation (date-seeded)
 - [x] Playable board with smart highlighting
 - [x] Number pad, undo, erase
-- [ ] Pencil marks
-- [ ] Achievements & persistent stats
+- [x] Pencil marks mode
+- [x] Basic statistics (in-memory)
+- [ ] Persistent stats (DataStore)
+- [ ] Achievements
 - [ ] Custom fonts (Literata / DM Sans)
 - [ ] App icon (Border Collie)
 - [ ] Full polish
@@ -28,7 +30,9 @@ Dedicated to a beloved Border Collie.
 - Fully offline (no INTERNET permission)
 - Daily puzzles
 - Smart row/column/box + same-number highlighting
+- Pencil marks
 - Undo / Erase
+- Basic stats
 
 ## Build
 1. Clone the repo
