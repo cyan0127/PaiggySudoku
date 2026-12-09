@@ -1,0 +1,14 @@
+---
+description: GitHub Flow branch, PR, tag, and release conventions for this repo
+alwaysApply: true
+---
+
+# GitHub Flow
+
+- Default branch is `main`; keep it buildable.
+- Use short-lived branches: `feat/`, `fix/`, `docs/`, `chore/`.
+- Integrate via pull requests into `main` (self-review is OK).
+- Do not introduce Git Flow (`develop`, long-lived `release/*`) unless explicitly requested.
+- Ship with annotated tags `vMAJOR.MINOR.PATCH` and GitHub Releases; attach the APK/AAB when publishing a testable build.
+- Bump `versionName` / `versionCode` in `app/build.gradle.kts` for user-facing releases.
+- Full detail: `docs/GITHUB_FLOW.md` and `CONTRIBUTING.md`.

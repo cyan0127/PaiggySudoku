@@ -94,6 +94,8 @@ Language and appearance also persist (SharedPreferences).
 
 ## Docs
 
+- [CONTRIBUTING.md](CONTRIBUTING.md) — how to contribute  
+- [docs/GITHUB_FLOW.md](docs/GITHUB_FLOW.md) — branch / PR / tag / release rules  
 - `ICON_NOTE.md` — launcher icon notes  
 - `docs/FONT_README.md` — optional fonts  
 - `docs/DARK_LOGO.md` — drop in `logo_paiggy_dark.png` for night splash / home  

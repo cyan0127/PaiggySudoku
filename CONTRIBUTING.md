@@ -1,0 +1,18 @@
+# Contributing
+
+Thanks for your interest in PaiggySudoku.
+
+## Workflow
+
+We use **GitHub Flow**. See [docs/GITHUB_FLOW.md](docs/GITHUB_FLOW.md) for branch names, PR habits, tagging, and releases.
+
+Short version:
+
+1. Branch from `main` (`feat/…`, `fix/…`, `docs/…`, `chore/…`)
+2. Open a PR into `main`
+3. Releases are git tags (`v0.1.1`, …) plus a GitHub Release with the build artifact
+
+## License reminder
+
+- Code contributions are under the [MIT License](LICENSE)
+- Logo and memorial assets are **not** MIT — see [ASSETS.md](ASSETS.md). Do not replace or redistribute those assets in PRs without discussion
