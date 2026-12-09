@@ -1,10 +1,15 @@
 # App Icon
 
-The Border Collie logo (first generated version) is intended as the app icon.
+Your logo is already in the repo: `logo/PaiggySudoku.png`
 
-To complete:
-1. Take the Border Collie logo image
-2. Generate mipmap densities (mdpi 48px, hdpi 72px, xhdpi 96px, xxhdpi 144px, xxxhdpi 192px)
-3. Place `ic_launcher.png` and `ic_launcher_round.png` into the corresponding `app/src/main/res/mipmap-*dpi/` folders
+## To set it as the launcher icon
 
-The cream background color `#F7F3EB` is already set in the adaptive icon.
+1. Open the project in Android Studio
+2. Right-click `app/src/main/res` → **New → Image Asset**
+3. Select `logo/PaiggySudoku.png` as the Foreground image
+4. Set Background Color to `#F7F3EB`
+5. Click Next → Finish
+
+This will generate all density versions automatically.
+
+The adaptive icon XML is already configured.
