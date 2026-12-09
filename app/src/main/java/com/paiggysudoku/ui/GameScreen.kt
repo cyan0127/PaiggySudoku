@@ -1,32 +1,65 @@
 package com.paiggysudoku.ui
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Backspace
+import androidx.compose.material.icons.automirrored.filled.Undo
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.DarkMode
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.LightMode
+import androidx.compose.material.icons.filled.Pause
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.paiggysudoku.R
 import com.paiggysudoku.data.Achievements
+import com.paiggysudoku.data.GameSnapshotRepository
 import com.paiggysudoku.data.StatsRepository
-import com.paiggysudoku.sudoku.DailyPuzzle
-import com.paiggysudoku.sudoku.PencilMarks
 import com.paiggysudoku.sudoku.SudokuEngine
 import com.paiggysudoku.ui.theme.ConflictText
 import com.paiggysudoku.ui.theme.QuietPurple
@@ -35,31 +68,102 @@ import kotlinx.coroutines.delay
 @Composable
 fun GameScreen(
     isDaily: Boolean = true,
-    difficulty: String = "Medium",
+    difficulty: String = DifficultyKeys.Medium,
     onBack: () -> Unit
 ) {
-    val puzzle = remember {
-        if (isDaily) DailyPuzzle.forDate()
-        else SudokuEngine.generate(difficulty, System.currentTimeMillis())
+    val context = LocalContext.current
+    val session = remember(isDaily, difficulty) {
+        GameSnapshotRepository.startSession(isDaily, difficulty)
     }
-    var board by remember { mutableStateOf(puzzle.board.map { it.copyOf() }.toTypedArray()) }
+    val puzzle = session.puzzle
+    val seed = session.seed
+    var board by remember { mutableStateOf(session.board) }
     var selectedRow by remember { mutableStateOf(-1) }
     var selectedCol by remember { mutableStateOf(-1) }
     var pencilMode by remember { mutableStateOf(false) }
     var paused by remember { mutableStateOf(false) }
-    val pencilMarks = remember { PencilMarks() }
-    val history = remember { mutableListOf<Array<IntArray>>() }
+    val pencilMarks = remember { session.marks }
+    var pencilRevision by remember { mutableStateOf(0) }
+    val history = remember { mutableListOf<HistoryEntry>() }
     var completed by remember { mutableStateOf(false) }
     var showDialog by remember { mutableStateOf(false) }
-    var elapsedSeconds by remember { mutableStateOf(0L) }
-    var mistakes by remember { mutableStateOf(0) }
+    var showExitConfirm by remember { mutableStateOf(false) }
+    var showResetConfirm by remember { mutableStateOf(false) }
+    var elapsedSeconds by remember { mutableStateOf(session.elapsedSeconds) }
+    var mistakes by remember { mutableStateOf(session.mistakes) }
     var newAchievements by remember { mutableStateOf<List<String>>(emptyList()) }
+    var checkedWrong by remember { mutableStateOf(setOf<Pair<Int, Int>>()) }
+    val haptics = rememberAppHaptics()
+    val lifecycleOwner = LocalLifecycleOwner.current
+
+    fun saveProgress() {
+        if (completed) return
+        GameSnapshotRepository.save(
+            isDaily = isDaily,
+            difficulty = difficulty,
+            seed = seed,
+            board = board,
+            marks = pencilMarks,
+            elapsedSeconds = elapsedSeconds,
+            mistakes = mistakes
+        )
+    }
+
+    val saveProgressLatest by rememberUpdatedState(newValue = ::saveProgress)
+
+    fun isRowSolved(b: Array<IntArray>, row: Int): Boolean =
+        (0..8).all { b[row][it] == puzzle.solution[row][it] }
+
+    fun isColSolved(b: Array<IntArray>, col: Int): Boolean =
+        (0..8).all { b[it][col] == puzzle.solution[it][col] }
+
+    fun isBoxSolved(b: Array<IntArray>, row: Int, col: Int): Boolean {
+        val br = row / 3 * 3
+        val bc = col / 3 * 3
+        for (r in br until br + 3) {
+            for (c in bc until bc + 3) {
+                if (b[r][c] != puzzle.solution[r][c]) return false
+            }
+        }
+        return true
+    }
+
+    fun requestExit() {
+        if (completed) {
+            onBack()
+        } else {
+            saveProgress()
+            showExitConfirm = true
+        }
+    }
+
+    HandleSystemBack(onBack = { requestExit() })
+
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_PAUSE) {
+                paused = true
+                saveProgressLatest()
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose {
+            lifecycleOwner.lifecycle.removeObserver(observer)
+            saveProgressLatest()
+        }
+    }
 
     LaunchedEffect(paused, completed) {
         while (!completed && !paused) {
             delay(1000)
             elapsedSeconds++
         }
+    }
+
+    LaunchedEffect(board, pencilRevision, elapsedSeconds, mistakes, completed) {
+        if (completed) return@LaunchedEffect
+        delay(400)
+        saveProgress()
     }
 
     fun hasAnyConflict(): Boolean {
@@ -77,27 +181,107 @@ fun GameScreen(
         return false
     }
 
+    fun remainingCount(digit: Int): Int {
+        var count = 0
+        for (r in 0..8) {
+            for (c in 0..8) {
+                if (board[r][c] == digit) count++
+            }
+        }
+        return (9 - count).coerceAtLeast(0)
+    }
+
     fun placeNumber(n: Int) {
         if (paused || selectedRow < 0 || selectedCol < 0) return
         if (puzzle.board[selectedRow][selectedCol] != 0) return
+        val row = selectedRow
+        val col = selectedCol
+        checkedWrong = checkedWrong - (row to col)
 
         if (pencilMode && n != 0) {
-            pencilMarks.toggle(selectedRow, selectedCol, n)
+            history.add(
+                HistoryEntry(
+                    board = board.map { it.copyOf() }.toTypedArray(),
+                    marks = pencilMarks.snapshot()
+                )
+            )
+            pencilMarks.toggle(row, col, n)
+            pencilRevision++
         } else {
-            history.add(board.map { it.copyOf() }.toTypedArray())
+            val hadValue = board[row][col] != 0
+            val hadNotes = pencilMarks.get(row, col).isNotEmpty()
+            history.add(
+                HistoryEntry(
+                    board = board.map { it.copyOf() }.toTypedArray(),
+                    marks = pencilMarks.snapshot()
+                )
+            )
             val newBoard = board.map { it.copyOf() }.toTypedArray()
-            newBoard[selectedRow][selectedCol] = n
+            newBoard[row][col] = n
             board = newBoard
-            if (n != 0) {
-                if (Settings.autoClearPencil) pencilMarks.clear(selectedRow, selectedCol)
-                if (puzzle.solution[selectedRow][selectedCol] != n) mistakes++
+            if (n == 0) {
+                pencilMarks.clear(row, col)
+                pencilRevision++
+                if (hadValue || hadNotes) haptics.lightTick()
+            } else {
+                pencilMarks.clear(row, col)
+                if (Settings.autoClearPencil) {
+                    pencilMarks.clearDigitFromPeers(row, col, n)
+                }
+                pencilRevision++
+                val correct = puzzle.solution[row][col] == n
+                if (!correct) {
+                    mistakes++
+                } else {
+                    val unitDone = isRowSolved(newBoard, row) ||
+                        isColSolved(newBoard, col) ||
+                        isBoxSolved(newBoard, row, col)
+                    if (unitDone) haptics.confirmTick() else haptics.lightTick()
+                }
             }
         }
     }
 
     fun undo() {
         if (paused || history.isEmpty()) return
-        board = history.removeAt(history.lastIndex)
+        val entry = history.removeAt(history.lastIndex)
+        board = entry.board
+        pencilMarks.restore(entry.marks)
+        pencilRevision++
+        checkedWrong = emptySet()
+    }
+
+    fun resetPuzzle() {
+        board = puzzle.board.map { it.copyOf() }.toTypedArray()
+        pencilMarks.clearAll()
+        pencilRevision++
+        history.clear()
+        mistakes = 0
+        selectedRow = -1
+        selectedCol = -1
+        pencilMode = false
+        checkedWrong = emptySet()
+        haptics.lightTick()
+    }
+
+    fun checkBoard() {
+        val wrong = mutableSetOf<Pair<Int, Int>>()
+        var filled = 0
+        for (r in 0..8) {
+            for (c in 0..8) {
+                val v = board[r][c]
+                if (v == 0) continue
+                if (puzzle.board[r][c] != 0) continue
+                filled++
+                if (v != puzzle.solution[r][c]) wrong.add(r to c)
+            }
+        }
+        checkedWrong = wrong
+        when {
+            filled == 0 -> { /* quiet no-op */ }
+            wrong.isEmpty() -> haptics.confirmTick()
+            else -> haptics.lightTick()
+        }
     }
 
     LaunchedEffect(board) {
@@ -105,13 +289,16 @@ fun GameScreen(
             val before = Achievements.check(StatsRepository.stats.value)
                 .filter { it.unlocked }.map { it.id }.toSet()
             completed = true
+            GameSnapshotRepository.clear()
             StatsRepository.onPuzzleCompleted(
                 elapsedSeconds,
-                isHard = !isDaily && difficulty == "Hard"
+                isHard = !isDaily && difficulty == DifficultyKeys.Hard
             )
             val after = Achievements.check(StatsRepository.stats.value)
                 .filter { it.unlocked }
-            newAchievements = after.filter { it.id !in before }.map { it.title }
+            newAchievements = after
+                .filter { it.id !in before }
+                .map { context.getString(it.titleRes) }
             showDialog = true
         }
     }
@@ -120,124 +307,169 @@ fun GameScreen(
     val seconds = elapsedSeconds % 60
     val timeText = "%02d:%02d".format(minutes, seconds)
     val hasConflict = hasAnyConflict()
-    val title = if (isDaily) "Daily Puzzle" else "Practice · $difficulty"
+    val title = if (isDaily) stringResource(R.string.daily) else difficultyLabel(difficulty)
+    val isDarkTheme = resolveAppDarkTheme()
 
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp),
+            .safeScreenPadding()
+            .padding(horizontal = 14.dp, vertical = 8.dp)
+            .verticalScroll(rememberScrollState()),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text(
-            text = title,
-            style = MaterialTheme.typography.headlineMedium,
-            color = MaterialTheme.colorScheme.primary
-        )
-        if (isDaily) {
-            Text(
-                text = DailyPuzzle.dateString(),
-                style = MaterialTheme.typography.bodyMedium
-            )
-        }
-        Text(
-            text = if (paused) "$timeText  ·  Paused" else "$timeText  ·  $mistakes mistakes",
-            style = MaterialTheme.typography.titleMedium,
-            color = if (hasConflict) ConflictText else QuietPurple,
-            modifier = Modifier.padding(vertical = 8.dp)
+        ScreenTopBar(
+            title = title,
+            onBack = { requestExit() },
+            trailing = {
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    CircleIconButton(
+                        onClick = { AppThemeController.toggleLightDark(context) },
+                        icon = if (isDarkTheme) Icons.Filled.LightMode else Icons.Filled.DarkMode,
+                        contentDescription = stringResource(
+                            if (isDarkTheme) R.string.light_mode else R.string.dark_mode
+                        )
+                    )
+                    CircleIconButton(
+                        onClick = { paused = !paused },
+                        icon = if (paused) Icons.Filled.PlayArrow else Icons.Filled.Pause,
+                        contentDescription = stringResource(
+                            if (paused) R.string.resume else R.string.pause
+                        ),
+                        active = paused
+                    )
+                }
+            }
         )
 
-        if (!paused) {
-            SudokuBoard(
-                board = board,
-                selectedRow = selectedRow,
-                selectedCol = selectedCol,
-                pencilMarks = pencilMarks,
-                onCellClick = { r, c ->
-                    selectedRow = r
-                    selectedCol = c
+        Text(
+            text = if (paused) {
+                stringResource(R.string.time_paused_fmt, timeText)
+            } else {
+                stringResource(R.string.time_errors_fmt, timeText, mistakes)
+            },
+            style = MaterialTheme.typography.titleMedium,
+            color = if (hasConflict) ConflictText else QuietPurple,
+            modifier = Modifier.padding(bottom = 10.dp)
+        )
+
+        if (paused) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .aspectRatio(1f)
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(MaterialTheme.colorScheme.background)
+                    .border(2.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.45f), RoundedCornerShape(10.dp))
+                    .clickable { paused = false },
+                contentAlignment = Alignment.Center
+            ) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Surface(
+                        onClick = { paused = false },
+                        shape = CircleShape,
+                        color = MaterialTheme.colorScheme.primary.copy(alpha = 0.16f),
+                        modifier = Modifier.size(88.dp)
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Icon(
+                                imageVector = Icons.Filled.Pause,
+                                contentDescription = stringResource(R.string.resume),
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(40.dp)
+                            )
+                        }
+                    }
+                    Spacer(modifier = Modifier.height(14.dp))
+                    Text(
+                        stringResource(R.string.paused),
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.primary
+                    )
                 }
-            )
+            }
         } else {
-            Spacer(modifier = Modifier.height(200.dp))
-            Text(
-                "Paused",
-                style = MaterialTheme.typography.headlineSmall,
-                color = QuietPurple.copy(alpha = 0.6f)
-            )
-            Spacer(modifier = Modifier.height(200.dp))
+            key(pencilRevision) {
+                SudokuBoard(
+                    board = board,
+                    selectedRow = selectedRow,
+                    selectedCol = selectedCol,
+                    pencilMarks = pencilMarks,
+                    checkedWrong = checkedWrong,
+                    onCellClick = { r, c ->
+                        selectedRow = r
+                        selectedCol = c
+                    }
+                )
+            }
         }
 
         if (hasConflict && !paused) {
             Text(
-                text = "There are conflicts",
+                text = stringResource(R.string.conflicts),
                 style = MaterialTheme.typography.bodySmall,
                 color = ConflictText,
                 modifier = Modifier.padding(top = 8.dp)
             )
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(18.dp))
 
-        if (!paused) {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceEvenly
-                ) {
-                    for (n in 1..5) {
-                        Button(
-                            onClick = { placeNumber(n) },
-                            colors = ButtonDefaults.buttonColors(containerColor = QuietPurple),
-                            shape = RoundedCornerShape(14.dp),
-                            modifier = Modifier.size(52.dp)
-                        ) {
-                            Text(n.toString())
-                        }
-                    }
-                }
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceEvenly
-                ) {
-                    for (n in 6..9) {
-                        Button(
-                            onClick = { placeNumber(n) },
-                            colors = ButtonDefaults.buttonColors(containerColor = QuietPurple),
-                            shape = RoundedCornerShape(14.dp),
-                            modifier = Modifier.size(52.dp)
-                        ) {
-                            Text(n.toString())
-                        }
-                    }
-                }
-            }
-
-            Spacer(modifier = Modifier.height(12.dp))
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .alpha(if (paused) 0.45f else 1f),
+            horizontalArrangement = Arrangement.SpaceEvenly
+        ) {
+            LabeledAction(
+                icon = Icons.AutoMirrored.Filled.Undo,
+                label = stringResource(R.string.undo),
+                onClick = { if (!paused) undo() }
+            )
+            LabeledAction(
+                icon = Icons.AutoMirrored.Filled.Backspace,
+                label = stringResource(R.string.erase),
+                onClick = { if (!paused && selectedRow >= 0) placeNumber(0) }
+            )
+            LabeledAction(
+                icon = Icons.Filled.Refresh,
+                label = stringResource(R.string.reset),
+                onClick = { if (!paused) showResetConfirm = true }
+            )
+            LabeledAction(
+                icon = Icons.Filled.Check,
+                label = stringResource(R.string.check),
+                onClick = { if (!paused) checkBoard() }
+            )
+            LabeledAction(
+                icon = Icons.Filled.Edit,
+                label = stringResource(R.string.notes),
+                onClick = { if (!paused) pencilMode = !pencilMode },
+                active = pencilMode
+            )
         }
 
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Button(
-                onClick = { paused = !paused },
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = if (paused) QuietPurple else MaterialTheme.colorScheme.surfaceVariant
-                ),
-                shape = RoundedCornerShape(12.dp)
-            ) { Text(if (paused) "Resume" else "Pause") }
+        Spacer(modifier = Modifier.height(14.dp))
 
-            if (!paused) {
-                Button(
-                    onClick = { pencilMode = !pencilMode },
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = if (pencilMode) QuietPurple else MaterialTheme.colorScheme.surfaceVariant
-                    ),
-                    shape = RoundedCornerShape(12.dp)
-                ) { Text("Pencil") }
-
-                Button(onClick = { undo() }, shape = RoundedCornerShape(12.dp)) { Text("Undo") }
-                Button(onClick = { if (selectedRow >= 0) placeNumber(0) }, shape = RoundedCornerShape(12.dp)) { Text("Erase") }
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(58.dp)
+                .alpha(if (paused) 0.45f else 1f),
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            for (n in 1..9) {
+                val remaining = remainingCount(n)
+                NumberKey(
+                    number = n,
+                    remaining = remaining,
+                    notesMode = pencilMode,
+                    onClick = { if (!paused) placeNumber(n) },
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                )
             }
-
-            Button(onClick = onBack, shape = RoundedCornerShape(12.dp)) { Text("Back") }
         }
     }
 
@@ -248,5 +480,174 @@ fun GameScreen(
             newAchievements = newAchievements,
             onDismiss = { showDialog = false }
         )
+    }
+
+    if (showExitConfirm) {
+        ExitGameDialog(
+            onConfirm = {
+                showExitConfirm = false
+                onBack()
+            },
+            onDismiss = { showExitConfirm = false }
+        )
+    }
+
+    if (showResetConfirm) {
+        ConfirmActionDialog(
+            title = stringResource(R.string.reset_puzzle_title),
+            message = stringResource(R.string.reset_puzzle_message),
+            confirmLabel = stringResource(R.string.reset),
+            dismissLabel = stringResource(R.string.cancel),
+            onConfirm = {
+                showResetConfirm = false
+                resetPuzzle()
+            },
+            onDismiss = { showResetConfirm = false }
+        )
+    }
+}
+
+private data class HistoryEntry(
+    val board: Array<IntArray>,
+    val marks: Array<Array<Set<Int>>>
+)
+
+@Composable
+private fun CircleIconButton(
+    onClick: () -> Unit,
+    icon: ImageVector,
+    contentDescription: String,
+    active: Boolean = false
+) {
+    Surface(
+        onClick = onClick,
+        shape = CircleShape,
+        color = if (active) QuietPurple else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f),
+        modifier = Modifier.size(40.dp)
+    ) {
+        Box(contentAlignment = Alignment.Center) {
+            Icon(
+                imageVector = icon,
+                contentDescription = contentDescription,
+                tint = if (active) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.size(22.dp)
+            )
+        }
+    }
+}
+
+@Composable
+private fun LabeledAction(
+    icon: ImageVector,
+    label: String,
+    onClick: () -> Unit,
+    active: Boolean = false
+) {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = Modifier
+            .clip(RoundedCornerShape(12.dp))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 4.dp, vertical = 4.dp)
+    ) {
+        val accent = MaterialTheme.colorScheme.primary
+        Box(
+            modifier = Modifier
+                .size(42.dp)
+                .clip(CircleShape)
+                .background(
+                    if (active) accent
+                    else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f)
+                ),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = label,
+                tint = if (active) {
+                    MaterialTheme.colorScheme.onPrimary
+                } else {
+                    MaterialTheme.colorScheme.onSurface.copy(alpha = 0.88f)
+                },
+                modifier = Modifier.size(22.dp)
+            )
+        }
+        Spacer(modifier = Modifier.height(6.dp))
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelSmall,
+            color = if (active) accent else MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
+}
+
+@Composable
+private fun NumberKey(
+    number: Int,
+    remaining: Int,
+    notesMode: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val enabledLook = remaining > 0
+    val isDark = resolveAppDarkTheme()
+    val accent = MaterialTheme.colorScheme.primary
+    val keyBg = when {
+        notesMode && isDark -> accent.copy(alpha = 0.22f)
+        notesMode -> accent.copy(alpha = 0.16f)
+        isDark -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f)
+        else -> MaterialTheme.colorScheme.surface.copy(alpha = 0.92f)
+    }
+    val digitColor = when {
+        notesMode && isDark -> accent.copy(alpha = 0.88f)
+        notesMode -> accent
+        isDark -> MaterialTheme.colorScheme.onBackground
+        else -> MaterialTheme.colorScheme.onBackground
+    }
+
+    Box(
+        modifier = modifier
+            .alpha(if (enabledLook) 1f else 0.38f)
+            .clip(RoundedCornerShape(12.dp))
+            .background(keyBg)
+            .then(
+                if (notesMode) {
+                    Modifier.border(1.dp, accent.copy(alpha = 0.45f), RoundedCornerShape(12.dp))
+                } else {
+                    Modifier.border(
+                        1.dp,
+                        MaterialTheme.colorScheme.outline.copy(alpha = 0.18f),
+                        RoundedCornerShape(12.dp)
+                    )
+                }
+            )
+            .clickable(onClick = onClick)
+    ) {
+        Text(
+            text = number.toString(),
+            style = MaterialTheme.typography.titleLarge,
+            fontWeight = FontWeight.Medium,
+            color = digitColor,
+            modifier = Modifier.align(Alignment.Center)
+        )
+        if (remaining > 0) {
+            Box(
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .offset(x = (-3).dp, y = 3.dp)
+                    .size(16.dp)
+                    .clip(CircleShape)
+                    .background(accent),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = remaining.toString(),
+                    color = MaterialTheme.colorScheme.onPrimary,
+                    fontSize = 9.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    lineHeight = 10.sp
+                )
+            }
+        }
     }
 }

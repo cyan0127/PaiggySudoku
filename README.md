@@ -2,52 +2,93 @@
 
 Quiet offline Sudoku app.
 
-**Slogan:** Remembering a clever heart.
+**Slogan:** Remembering a clever heart.  
+**Version:** 0.1.1 (based on upstream 0.1.0)
 
 Dedicated to a beloved Border Collie.
 
+## What’s new in 0.1.1
+
+Playable polish and persistence on top of the 0.1.0 core:
+
+- **i18n:** English, 繁體中文, 日本語, 한국어 + in-app language list (LocalSend-style, no flash)
+- **Appearance:** System / Light / Dark (default: follow system)
+- **Persistence (DataStore):**
+  - Preferences (conflicts, auto-clear notes, haptics)
+  - Statistics & achievements progress
+  - In-progress game snapshot (board, notes, time, mistakes; daily uses `lastDailyDate`)
+- **Gameplay UX:** Reset / Check, opaque pause, haptics, auto-clear peer pencil marks, exit confirm with saved progress
+- **UI:** Safe insets, unified home menu buttons, logo on home, launcher icon assets
+
 ## Theme
+
 - Light: `#F7F3EB` (warm cream) + `#7B6B9A` (quiet purple)
 - Dark: `#1C1820` background + softer purple
 - Conflict colors adapt to the current theme
-- Fonts: Literata (titles), DM Sans (UI) — optional, place `.ttf` files in `app/src/main/res/font/`
+- Fonts: Literata (titles), DM Sans (UI) — optional; see `docs/FONT_README.md`
 
 ## Status
-Ready for testing.
+
+**0.1.1 — ready for multi-day device testing** and further UI iteration.
+
+### Core (from 0.1.0)
 
 - [x] Daily puzzle (date-seeded)
-- [x] Practice mode with difficulty (Easy / Medium / Hard)
-- [x] Light and Dark theme
-- [x] Smart highlighting + conflict detection (toggleable)
-- [x] Pencil marks (3×3 mini grid)
-- [x] Mistake counting
-- [x] Timer with Pause
-- [x] Completion dialog (time, mistakes, new achievements)
-- [x] Statistics (including hard completions and average time)
-- [x] 12 achievements
-- [x] Settings (dark mode, conflicts, auto-clear pencil)
-- [x] Logo provided in `logo/PaiggySudoku.png`
-- [ ] Set logo as launcher icon (manual step below)
+- [x] Practice mode (Easy / Medium / Hard)
+- [x] Pencil marks, undo / erase, timer + pause
+- [x] Mistake counting, completion dialog
+- [x] Statistics & 12 achievements
+- [x] Fully offline (VIBRATE only; no INTERNET)
+
+### Added / improved in 0.1.1
+
+- [x] Multi-language + appearance modes
+- [x] Settings / stats / game progress persistence
+- [x] Haptics, Check / Reset, peer note auto-clear
+- [x] Launcher icon + home logo
+- [x] Hidden debug panel (tap version 5× in Settings): copy seed/board, export save JSON
+- [ ] Longer soak testing (daily continue, prefs across restarts)
+- [ ] Further UI adjustments as needed
 
 ## Features
-- Fully offline (no INTERNET permission)
-- Daily puzzles + Practice
-- Theme switching
-- Undo / Erase
-- Statistics & Achievements & Settings
+
+- Offline daily + practice Sudoku
+- Notes, conflicts highlight, auto-clear peers
+- Appearance & language in Settings
+- Stats, achievements, quiet haptic feedback
+- Resume unfinished daily (and same-difficulty practice) after kill / leave
 
 ## Build
-1. Clone the repo
-2. Open in Android Studio (Hedgehog or newer)
-3. Sync Gradle
-4. (Optional) Add Literata and DM Sans `.ttf` to `app/src/main/res/font/`
-5. Set app icon: right-click `app/src/main/res` → **New → Image Asset** → use `logo/PaiggySudoku.png`, background `#F7F3EB`
-6. Run on device or emulator (minSdk 26)
 
-## Notes
-- Stats currently live in memory (reset on app restart). DataStore file exists for future persistence.
-- See `ICON_NOTE.md` for the icon setup details.
+1. Clone the repo  
+2. Open in Android Studio (Hedgehog or newer)  
+3. Sync Gradle (`gradle-wrapper` + local SDK)  
+4. (Optional) Add Literata / DM Sans `.ttf` under `app/src/main/res/font/`  
+5. Run on device or emulator (**minSdk 26**)
+
+Debug APK (when built): `app/build/outputs/apk/debug/app-debug.apk`
+
+## Persistence notes
+
+Three Preferences DataStores (`schema_version` = 1):
+
+| Store | Contents |
+|-------|----------|
+| `app_prefs` | Conflict highlight, auto-clear pencil, haptics |
+| `stats` | Completions, streaks, total/avg time, hard clears |
+| `game_snapshot` | In-progress board, marks, timer, mistakes, daily date / seed |
+
+Language and appearance also persist (SharedPreferences).
 
 ## Tech
-- Kotlin + Jetpack Compose
-- Local only
+
+- Kotlin + Jetpack Compose + Material 3  
+- DataStore Preferences  
+- Local only  
+
+## Docs
+
+- `ICON_NOTE.md` — launcher icon notes  
+- `docs/FONT_README.md` — optional fonts  
+- `docs/DARK_LOGO.md` — drop in `logo_paiggy_dark.png` for night splash / home  
+- Logo source: `logo/PaiggySudoku.png`

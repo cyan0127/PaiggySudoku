@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PaiggySudoku</string>
+    <string name="slogan">紀念一顆聰明的心。</string>
+    <string name="logo_cd">PaiggySudoku 標誌</string>
+
+    <string name="back">← 返回</string>
+    <string name="play_daily">每日挑戰</string>
+    <string name="practice">練習</string>
+    <string name="statistics">統計</string>
+    <string name="achievements">成就</string>
+    <string name="settings">設定</string>
+
+    <string name="choose_difficulty">選擇難度</string>
+    <string name="difficulty_easy">簡單</string>
+    <string name="difficulty_medium">中等</string>
+    <string name="difficulty_hard">困難</string>
+
+    <string name="daily">每日</string>
+    <string name="paused">已暫停</string>
+    <string name="errors_fmt">錯誤 %1$d</string>
+    <string name="time_paused_fmt">%1$s  ·  已暫停</string>
+    <string name="time_errors_fmt">%1$s  ·  錯誤 %2$d</string>
+    <string name="conflicts">存在衝突</string>
+
+    <string name="undo">復原</string>
+    <string name="erase">清除</string>
+    <string name="reset">重置</string>
+    <string name="check">檢查</string>
+    <string name="notes">筆記</string>
+    <string name="light_mode">淺色模式</string>
+    <string name="dark_mode">深色模式</string>
+    <string name="resume">繼續</string>
+    <string name="pause">暫停</string>
+
+    <string name="leave_puzzle_title">離開題目？</string>
+    <string name="leave_puzzle_message">進度已儲存，之後可以繼續。</string>
+    <string name="stay">留下</string>
+    <string name="leave">離開</string>
+    <string name="cancel">取消</string>
+
+    <string name="reset_puzzle_title">重置題目？</string>
+    <string name="reset_puzzle_message">清除所有已填數字與筆記。計時會繼續。</string>
+
+    <string name="completed">完成</string>
+    <string name="mistakes_fmt">%1$d 次錯誤</string>
+    <string name="new_achievements">新成就</string>
+    <string name="continue_btn">繼續</string>
+
+    <string name="stat_puzzles_completed">已完成題數</string>
+    <string name="stat_hard_completed">困難完成數</string>
+    <string name="stat_current_streak">目前連勝</string>
+    <string name="stat_best_streak">最佳連勝</string>
+    <string name="stat_total_time">總時長</string>
+    <string name="stat_average_time">平均時長</string>
+    <string name="stat_days_fmt">%1$d 天</string>
+    <string name="stat_min_fmt">%1$d 分</string>
+
+    <string name="setting_appearance">外觀</string>
+    <string name="theme_system">跟隨系統</string>
+    <string name="theme_light">淺色</string>
+    <string name="theme_dark">深色</string>
+    <string name="setting_dark_mode">深色模式</string>
+    <string name="setting_dark_mode_sub">夜間使用的安靜深色主題</string>
+    <string name="setting_conflicts">顯示衝突</string>
+    <string name="setting_conflicts_sub">標示數字衝突的格子</string>
+    <string name="setting_auto_clear">自動清除筆記</string>
+    <string name="setting_auto_clear_sub">填入數字後，清除同行、同列、同宮中的該數字筆記</string>
+    <string name="setting_haptic">觸覺回饋</string>
+    <string name="setting_haptic_sub">正確操作與清除時震動</string>
+    <string name="test_haptic">測試震動</string>
+    <string name="setting_language">語言</string>
+    <string name="setting_language_sub">應用程式顯示語言</string>
+    <string name="language_system">跟隨系統</string>
+    <string name="language_english">English</string>
+    <string name="language_zh_tw">繁體中文</string>
+    <string name="language_japanese">日本語</string>
+    <string name="language_korean">한국어</string>
+
+    <string name="settings_version_fmt">版本 %1$s</string>
+    <string name="debug_panel_title">除錯</string>
+    <string name="debug_version_fmt">%1$s (%2$d)</string>
+    <string name="debug_copy_seed">複製種子</string>
+    <string name="debug_copy_board">複製棋盤字串</string>
+    <string name="debug_export_json">匯出存檔 JSON</string>
+    <string name="debug_close">關閉</string>
+    <string name="debug_copied">已複製</string>
+    <string name="debug_no_snapshot">目前沒有存檔棋局</string>
+
+    <string name="ach_first_title">第一步</string>
+    <string name="ach_first_desc">完成第一道題</string>
+    <string name="ach_streak3_title">三連勝</string>
+    <string name="ach_streak3_desc">連續完成 3 天</string>
+    <string name="ach_streak7_title">安靜的一週</string>
+    <string name="ach_streak7_desc">連續完成 7 天</string>
+    <string name="ach_streak14_title">兩週</string>
+    <string name="ach_streak14_desc">連續完成 14 天</string>
+    <string name="ach_ten_title">十題</string>
+    <string name="ach_ten_desc">完成 10 道題</string>
+    <string name="ach_twentyfive_title">二十五</string>
+    <string name="ach_twentyfive_desc">完成 25 道題</string>
+    <string name="ach_fifty_title">五十題</string>
+    <string name="ach_fifty_desc">完成 50 道題</string>
+    <string name="ach_hundred_title">一百</string>
+    <string name="ach_hundred_desc">完成 100 道題</string>
+    <string name="ach_fast_title">敏捷思維</string>
+    <string name="ach_fast_desc">在 5 分鐘內完成一題</string>
+    <string name="ach_hour_title">耐心</string>
+    <string name="ach_hour_desc">累計遊玩超過一小時</string>
+    <string name="ach_hard1_title">困難模式</string>
+    <string name="ach_hard1_desc">完成一道困難題</string>
+    <string name="ach_hard5_title">困難五題</string>
+    <string name="ach_hard5_desc">完成 5 道困難題</string>
+</resources>

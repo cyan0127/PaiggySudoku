@@ -2,4 +2,113 @@
 <resources>
     <string name="app_name">PaiggySudoku</string>
     <string name="slogan">Remembering a clever heart.</string>
+    <string name="logo_cd">PaiggySudoku logo</string>
+
+    <string name="back">← Back</string>
+    <string name="play_daily">Play Daily</string>
+    <string name="practice">Practice</string>
+    <string name="statistics">Statistics</string>
+    <string name="achievements">Achievements</string>
+    <string name="settings">Settings</string>
+
+    <string name="choose_difficulty">Choose Difficulty</string>
+    <string name="difficulty_easy">Easy</string>
+    <string name="difficulty_medium">Medium</string>
+    <string name="difficulty_hard">Hard</string>
+
+    <string name="daily">Daily</string>
+    <string name="paused">Paused</string>
+    <string name="errors_fmt">Errors %1$d</string>
+    <string name="time_paused_fmt">%1$s  ·  Paused</string>
+    <string name="time_errors_fmt">%1$s  ·  Errors %2$d</string>
+    <string name="conflicts">There are conflicts</string>
+
+    <string name="undo">Undo</string>
+    <string name="erase">Erase</string>
+    <string name="reset">Reset</string>
+    <string name="check">Check</string>
+    <string name="notes">Notes</string>
+    <string name="light_mode">Light mode</string>
+    <string name="dark_mode">Dark mode</string>
+    <string name="resume">Resume</string>
+    <string name="pause">Pause</string>
+
+    <string name="leave_puzzle_title">Leave puzzle?</string>
+    <string name="leave_puzzle_message">Progress is saved. You can continue later.</string>
+    <string name="stay">Stay</string>
+    <string name="leave">Leave</string>
+    <string name="cancel">Cancel</string>
+
+    <string name="reset_puzzle_title">Reset puzzle?</string>
+    <string name="reset_puzzle_message">Clear all filled numbers and notes. Timer keeps running.</string>
+
+    <string name="completed">Completed</string>
+    <string name="mistakes_fmt">%1$d mistakes</string>
+    <string name="new_achievements">New achievements</string>
+    <string name="continue_btn">Continue</string>
+
+    <string name="stat_puzzles_completed">Puzzles completed</string>
+    <string name="stat_hard_completed">Hard completed</string>
+    <string name="stat_current_streak">Current streak</string>
+    <string name="stat_best_streak">Best streak</string>
+    <string name="stat_total_time">Total time</string>
+    <string name="stat_average_time">Average time</string>
+    <string name="stat_days_fmt">%1$d days</string>
+    <string name="stat_min_fmt">%1$d min</string>
+
+    <string name="setting_appearance">Appearance</string>
+    <string name="theme_system">System default</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="setting_dark_mode">Dark mode</string>
+    <string name="setting_dark_mode_sub">Quiet dark theme for nighttime</string>
+    <string name="setting_conflicts">Show conflicts</string>
+    <string name="setting_conflicts_sub">Highlight cells with conflicting numbers</string>
+    <string name="setting_auto_clear">Auto-clear pencil</string>
+    <string name="setting_auto_clear_sub">Clear that digit from notes in the same row, column, and box</string>
+    <string name="setting_haptic">Haptic feedback</string>
+    <string name="setting_haptic_sub">Vibration on correct moves and clears</string>
+    <string name="test_haptic">Test haptic</string>
+    <string name="setting_language">Language</string>
+    <string name="setting_language_sub">App display language</string>
+    <string name="language_system">System default</string>
+    <string name="language_english">English</string>
+    <string name="language_zh_tw">繁體中文</string>
+    <string name="language_japanese">日本語</string>
+    <string name="language_korean">한국어</string>
+
+    <string name="settings_version_fmt">Version %1$s</string>
+    <string name="debug_panel_title">Debug</string>
+    <string name="debug_version_fmt">%1$s (%2$d)</string>
+    <string name="debug_copy_seed">Copy seed</string>
+    <string name="debug_copy_board">Copy board string</string>
+    <string name="debug_export_json">Export save JSON</string>
+    <string name="debug_close">Close</string>
+    <string name="debug_copied">Copied</string>
+    <string name="debug_no_snapshot">No saved puzzle</string>
+
+    <string name="ach_first_title">First Step</string>
+    <string name="ach_first_desc">Complete your first puzzle</string>
+    <string name="ach_streak3_title">Three in a Row</string>
+    <string name="ach_streak3_desc">Complete 3 days in a row</string>
+    <string name="ach_streak7_title">Week of Quiet</string>
+    <string name="ach_streak7_desc">Complete 7 days in a row</string>
+    <string name="ach_streak14_title">Two Weeks</string>
+    <string name="ach_streak14_desc">Complete 14 days in a row</string>
+    <string name="ach_ten_title">Ten Puzzles</string>
+    <string name="ach_ten_desc">Complete 10 puzzles</string>
+    <string name="ach_twentyfive_title">Twenty-Five</string>
+    <string name="ach_twentyfive_desc">Complete 25 puzzles</string>
+    <string name="ach_fifty_title">Fifty Puzzles</string>
+    <string name="ach_fifty_desc">Complete 50 puzzles</string>
+    <string name="ach_hundred_title">Hundred</string>
+    <string name="ach_hundred_desc">Complete 100 puzzles</string>
+    <string name="ach_fast_title">Quick Mind</string>
+    <string name="ach_fast_desc">Complete a puzzle in under 5 minutes</string>
+    <string name="ach_hour_title">Patient</string>
+    <string name="ach_hour_desc">Spend over an hour total</string>
+    <string name="ach_hard1_title">Hard Mode</string>
+    <string name="ach_hard1_desc">Complete a Hard puzzle</string>
+    <string name="ach_hard5_title">Hard Five</string>
+    <string name="ach_hard5_desc">Complete 5 Hard puzzles</string>
 </resources>

@@ -1,26 +1,29 @@
 package com.paiggysudoku.data
 
+import androidx.annotation.StringRes
+import com.paiggysudoku.R
+
 data class Achievement(
     val id: String,
-    val title: String,
-    val description: String,
+    @StringRes val titleRes: Int,
+    @StringRes val descriptionRes: Int,
     val unlocked: Boolean = false
 )
 
 object Achievements {
     val all = listOf(
-        Achievement("first", "First Step", "Complete your first puzzle"),
-        Achievement("streak3", "Three in a Row", "Complete 3 days in a row"),
-        Achievement("streak7", "Week of Quiet", "Complete 7 days in a row"),
-        Achievement("streak14", "Two Weeks", "Complete 14 days in a row"),
-        Achievement("ten", "Ten Puzzles", "Complete 10 puzzles"),
-        Achievement("twentyfive", "Twenty-Five", "Complete 25 puzzles"),
-        Achievement("fifty", "Fifty Puzzles", "Complete 50 puzzles"),
-        Achievement("hundred", "Hundred", "Complete 100 puzzles"),
-        Achievement("fast", "Quick Mind", "Complete a puzzle in under 5 minutes"),
-        Achievement("hour", "Patient", "Spend over an hour total"),
-        Achievement("hard1", "Hard Mode", "Complete a Hard puzzle"),
-        Achievement("hard5", "Hard Five", "Complete 5 Hard puzzles")
+        Achievement("first", R.string.ach_first_title, R.string.ach_first_desc),
+        Achievement("streak3", R.string.ach_streak3_title, R.string.ach_streak3_desc),
+        Achievement("streak7", R.string.ach_streak7_title, R.string.ach_streak7_desc),
+        Achievement("streak14", R.string.ach_streak14_title, R.string.ach_streak14_desc),
+        Achievement("ten", R.string.ach_ten_title, R.string.ach_ten_desc),
+        Achievement("twentyfive", R.string.ach_twentyfive_title, R.string.ach_twentyfive_desc),
+        Achievement("fifty", R.string.ach_fifty_title, R.string.ach_fifty_desc),
+        Achievement("hundred", R.string.ach_hundred_title, R.string.ach_hundred_desc),
+        Achievement("fast", R.string.ach_fast_title, R.string.ach_fast_desc),
+        Achievement("hour", R.string.ach_hour_title, R.string.ach_hour_desc),
+        Achievement("hard1", R.string.ach_hard1_title, R.string.ach_hard1_desc),
+        Achievement("hard5", R.string.ach_hard5_title, R.string.ach_hard5_desc)
     )
 
     fun check(stats: Stats): List<Achievement> {

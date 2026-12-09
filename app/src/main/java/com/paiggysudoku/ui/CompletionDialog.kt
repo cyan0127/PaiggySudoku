@@ -24,8 +24,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
+import com.paiggysudoku.R
 
 @Composable
 fun CompletionDialog(
@@ -65,7 +67,7 @@ fun CompletionDialog(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Text(
-                    "Completed",
+                    stringResource(R.string.completed),
                     style = MaterialTheme.typography.headlineMedium,
                     color = accent
                 )
@@ -79,7 +81,7 @@ fun CompletionDialog(
                 )
 
                 Text(
-                    "$mistakes mistakes",
+                    stringResource(R.string.mistakes_fmt, mistakes),
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -87,7 +89,7 @@ fun CompletionDialog(
                 if (newAchievements.isNotEmpty()) {
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        "New achievements",
+                        stringResource(R.string.new_achievements),
                         style = MaterialTheme.typography.bodyMedium,
                         color = accent.copy(alpha = 0.8f)
                     )
@@ -107,7 +109,10 @@ fun CompletionDialog(
                     colors = ButtonDefaults.buttonColors(containerColor = accent),
                     shape = RoundedCornerShape(14.dp)
                 ) {
-                    Text("Continue", modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp))
+                    Text(
+                        stringResource(R.string.continue_btn),
+                        modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp)
+                    )
                 }
             }
         }

@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PaiggySudoku</string>
+    <string name="slogan">賢い心を、忘れないように。</string>
+    <string name="logo_cd">PaiggySudoku ロゴ</string>
+
+    <string name="back">← 戻る</string>
+    <string name="play_daily">デイリー</string>
+    <string name="practice">練習</string>
+    <string name="statistics">統計</string>
+    <string name="achievements">実績</string>
+    <string name="settings">設定</string>
+
+    <string name="choose_difficulty">難易度を選択</string>
+    <string name="difficulty_easy">かんたん</string>
+    <string name="difficulty_medium">ふつう</string>
+    <string name="difficulty_hard">むずかしい</string>
+
+    <string name="daily">デイリー</string>
+    <string name="paused">一時停止中</string>
+    <string name="errors_fmt">ミス %1$d</string>
+    <string name="time_paused_fmt">%1$s  ·  一時停止中</string>
+    <string name="time_errors_fmt">%1$s  ·  ミス %2$d</string>
+    <string name="conflicts">矛盾があります</string>
+
+    <string name="undo">戻す</string>
+    <string name="erase">消す</string>
+    <string name="reset">リセット</string>
+    <string name="check">チェック</string>
+    <string name="notes">メモ</string>
+    <string name="light_mode">ライトモード</string>
+    <string name="dark_mode">ダークモード</string>
+    <string name="resume">再開</string>
+    <string name="pause">一時停止</string>
+
+    <string name="leave_puzzle_title">パズルを終了しますか？</string>
+    <string name="leave_puzzle_message">進行状況は保存されます。あとで続きからプレイできます。</string>
+    <string name="stay">残る</string>
+    <string name="leave">終了</string>
+    <string name="cancel">キャンセル</string>
+
+    <string name="reset_puzzle_title">リセットしますか？</string>
+    <string name="reset_puzzle_message">入力した数字とメモをすべて消します。タイマーは続きます。</string>
+
+    <string name="completed">クリア</string>
+    <string name="mistakes_fmt">ミス %1$d 回</string>
+    <string name="new_achievements">新しい実績</string>
+    <string name="continue_btn">続ける</string>
+
+    <string name="stat_puzzles_completed">クリア数</string>
+    <string name="stat_hard_completed">むずかしいクリア数</string>
+    <string name="stat_current_streak">現在の連続日数</string>
+    <string name="stat_best_streak">最長連続日数</string>
+    <string name="stat_total_time">合計時間</string>
+    <string name="stat_average_time">平均時間</string>
+    <string name="stat_days_fmt">%1$d 日</string>
+    <string name="stat_min_fmt">%1$d 分</string>
+
+    <string name="setting_appearance">外観</string>
+    <string name="theme_system">システムに合わせる</string>
+    <string name="theme_light">ライト</string>
+    <string name="theme_dark">ダーク</string>
+    <string name="setting_dark_mode">ダークモード</string>
+    <string name="setting_dark_mode_sub">夜間向けの落ち着いたダークテーマ</string>
+    <string name="setting_conflicts">矛盾を表示</string>
+    <string name="setting_conflicts_sub">数字が衝突しているマスを強調</string>
+    <string name="setting_auto_clear">メモを自動消去</string>
+    <string name="setting_auto_clear_sub">数字を入れたら、同じ行・列・ブロックのメモからその数字を消す</string>
+    <string name="setting_haptic">触覚フィードバック</string>
+    <string name="setting_haptic_sub">正解や消去のときに振動</string>
+    <string name="test_haptic">振動を試す</string>
+    <string name="setting_language">言語</string>
+    <string name="setting_language_sub">アプリの表示言語</string>
+    <string name="language_system">システムに合わせる</string>
+    <string name="language_english">English</string>
+    <string name="language_zh_tw">繁體中文</string>
+    <string name="language_japanese">日本語</string>
+    <string name="language_korean">한국어</string>
+
+    <string name="settings_version_fmt">バージョン %1$s</string>
+    <string name="debug_panel_title">デバッグ</string>
+    <string name="debug_version_fmt">%1$s (%2$d)</string>
+    <string name="debug_copy_seed">シードをコピー</string>
+    <string name="debug_copy_board">盤面文字列をコピー</string>
+    <string name="debug_export_json">セーブ JSON を書き出す</string>
+    <string name="debug_close">閉じる</string>
+    <string name="debug_copied">コピーしました</string>
+    <string name="debug_no_snapshot">保存中のパズルがありません</string>
+
+    <string name="ach_first_title">はじめの一歩</string>
+    <string name="ach_first_desc">初めてパズルをクリア</string>
+    <string name="ach_streak3_title">三日連続</string>
+    <string name="ach_streak3_desc">3日連続でクリア</string>
+    <string name="ach_streak7_title">静かな一週間</string>
+    <string name="ach_streak7_desc">7日連続でクリア</string>
+    <string name="ach_streak14_title">二週間</string>
+    <string name="ach_streak14_desc">14日連続でクリア</string>
+    <string name="ach_ten_title">十問クリア</string>
+    <string name="ach_ten_desc">10問クリア</string>
+    <string name="ach_twentyfive_title">二十五</string>
+    <string name="ach_twentyfive_desc">25問クリア</string>
+    <string name="ach_fifty_title">五十問</string>
+    <string name="ach_fifty_desc">50問クリア</string>
+    <string name="ach_hundred_title">百問</string>
+    <string name="ach_hundred_desc">100問クリア</string>
+    <string name="ach_fast_title">素早い思考</string>
+    <string name="ach_fast_desc">5分以内にクリア</string>
+    <string name="ach_hour_title">根気</string>
+    <string name="ach_hour_desc">合計プレイ時間が1時間を超える</string>
+    <string name="ach_hard1_title">むずかしいモード</string>
+    <string name="ach_hard1_desc">むずかしいパズルをクリア</string>
+    <string name="ach_hard5_title">むずかしい五問</string>
+    <string name="ach_hard5_desc">むずかしいパズルを5問クリア</string>
+</resources>

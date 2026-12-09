@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PaiggySudoku</string>
+    <string name="slogan">영리한 마음을 기억하며.</string>
+    <string name="logo_cd">PaiggySudoku 로고</string>
+
+    <string name="back">← 뒤로</string>
+    <string name="play_daily">오늘의 퍼즐</string>
+    <string name="practice">연습</string>
+    <string name="statistics">통계</string>
+    <string name="achievements">업적</string>
+    <string name="settings">설정</string>
+
+    <string name="choose_difficulty">난이도 선택</string>
+    <string name="difficulty_easy">쉬움</string>
+    <string name="difficulty_medium">보통</string>
+    <string name="difficulty_hard">어려움</string>
+
+    <string name="daily">오늘의 퍼즐</string>
+    <string name="paused">일시정지</string>
+    <string name="errors_fmt">실수 %1$d</string>
+    <string name="time_paused_fmt">%1$s  ·  일시정지</string>
+    <string name="time_errors_fmt">%1$s  ·  실수 %2$d</string>
+    <string name="conflicts">충돌이 있습니다</string>
+
+    <string name="undo">실행 취소</string>
+    <string name="erase">지우기</string>
+    <string name="reset">초기화</string>
+    <string name="check">확인</string>
+    <string name="notes">메모</string>
+    <string name="light_mode">라이트 모드</string>
+    <string name="dark_mode">다크 모드</string>
+    <string name="resume">계속</string>
+    <string name="pause">일시정지</string>
+
+    <string name="leave_puzzle_title">퍼즐을 나갈까요?</string>
+    <string name="leave_puzzle_message">진행 상황이 저장됩니다. 나중에 이어서 할 수 있어요.</string>
+    <string name="stay">머무르기</string>
+    <string name="leave">나가기</string>
+    <string name="cancel">취소</string>
+
+    <string name="reset_puzzle_title">퍼즐을 초기화할까요?</string>
+    <string name="reset_puzzle_message">입력한 숫자와 메모를 모두 지웁니다. 타이머는 계속됩니다.</string>
+
+    <string name="completed">완료</string>
+    <string name="mistakes_fmt">실수 %1$d회</string>
+    <string name="new_achievements">새 업적</string>
+    <string name="continue_btn">계속</string>
+
+    <string name="stat_puzzles_completed">완료한 퍼즐</string>
+    <string name="stat_hard_completed">어려움 완료</string>
+    <string name="stat_current_streak">현재 연속</string>
+    <string name="stat_best_streak">최고 연속</string>
+    <string name="stat_total_time">총 시간</string>
+    <string name="stat_average_time">평균 시간</string>
+    <string name="stat_days_fmt">%1$d일</string>
+    <string name="stat_min_fmt">%1$d분</string>
+
+    <string name="setting_appearance">화면 스타일</string>
+    <string name="theme_system">시스템 기본값</string>
+    <string name="theme_light">라이트</string>
+    <string name="theme_dark">다크</string>
+    <string name="setting_dark_mode">다크 모드</string>
+    <string name="setting_dark_mode_sub">밤에 쓰기 좋은 차분한 다크 테마</string>
+    <string name="setting_conflicts">충돌 표시</string>
+    <string name="setting_conflicts_sub">숫자가 충돌하는 칸을 강조</string>
+    <string name="setting_auto_clear">메모 자동 지우기</string>
+    <string name="setting_auto_clear_sub">숫자를 넣으면 같은 행·열·박스의 해당 메모를 지움</string>
+    <string name="setting_haptic">햅틱 피드백</string>
+    <string name="setting_haptic_sub">올바른 입력과 지우기 시 진동</string>
+    <string name="test_haptic">진동 테스트</string>
+    <string name="setting_language">언어</string>
+    <string name="setting_language_sub">앱 표시 언어</string>
+    <string name="language_system">시스템 기본값</string>
+    <string name="language_english">English</string>
+    <string name="language_zh_tw">繁體中文</string>
+    <string name="language_japanese">日本語</string>
+    <string name="language_korean">한국어</string>
+
+    <string name="settings_version_fmt">버전 %1$s</string>
+    <string name="debug_panel_title">디버그</string>
+    <string name="debug_version_fmt">%1$s (%2$d)</string>
+    <string name="debug_copy_seed">시드 복사</string>
+    <string name="debug_copy_board">보드 문자열 복사</string>
+    <string name="debug_export_json">저장 JSON 내보내기</string>
+    <string name="debug_close">닫기</string>
+    <string name="debug_copied">복사됨</string>
+    <string name="debug_no_snapshot">저장된 퍼즐 없음</string>
+
+    <string name="ach_first_title">첫걸음</string>
+    <string name="ach_first_desc">첫 퍼즐 완료</string>
+    <string name="ach_streak3_title">3일 연속</string>
+    <string name="ach_streak3_desc">3일 연속 완료</string>
+    <string name="ach_streak7_title">고요한 한 주</string>
+    <string name="ach_streak7_desc">7일 연속 완료</string>
+    <string name="ach_streak14_title">2주</string>
+    <string name="ach_streak14_desc">14일 연속 완료</string>
+    <string name="ach_ten_title">열 개</string>
+    <string name="ach_ten_desc">퍼즐 10개 완료</string>
+    <string name="ach_twentyfive_title">스물다섯</string>
+    <string name="ach_twentyfive_desc">퍼즐 25개 완료</string>
+    <string name="ach_fifty_title">쉰 개</string>
+    <string name="ach_fifty_desc">퍼즐 50개 완료</string>
+    <string name="ach_hundred_title">백 개</string>
+    <string name="ach_hundred_desc">퍼즐 100개 완료</string>
+    <string name="ach_fast_title">빠른 사고</string>
+    <string name="ach_fast_desc">5분 안에 퍼즐 완료</string>
+    <string name="ach_hour_title">인내</string>
+    <string name="ach_hour_desc">총 플레이 시간 1시간 초과</string>
+    <string name="ach_hard1_title">어려움 모드</string>
+    <string name="ach_hard1_desc">어려움 퍼즐 완료</string>
+    <string name="ach_hard5_title">어려움 다섯</string>
+    <string name="ach_hard5_desc">어려움 퍼즐 5개 완료</string>
+</resources>
