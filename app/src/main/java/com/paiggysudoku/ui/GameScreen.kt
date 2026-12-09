@@ -11,6 +11,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -18,6 +19,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.paiggysudoku.data.StatsRepository
 import com.paiggysudoku.sudoku.DailyPuzzle
 import com.paiggysudoku.sudoku.PencilMarks
 import com.paiggysudoku.sudoku.SudokuEngine
@@ -32,6 +34,7 @@ fun GameScreen(onBack: () -> Unit) {
     var pencilMode by remember { mutableStateOf(false) }
     val pencilMarks = remember { PencilMarks() }
     val history = remember { mutableListOf<Array<IntArray>>() }
+    var completed by remember { mutableStateOf(false) }
 
     fun placeNumber(n: Int) {
         if (selectedRow < 0 || selectedCol < 0) return
@@ -51,6 +54,13 @@ fun GameScreen(onBack: () -> Unit) {
     fun undo() {
         if (history.isNotEmpty()) {
             board = history.removeAt(history.lastIndex)
+        }
+    }
+
+    LaunchedEffect(board) {
+        if (!completed && SudokuEngine.isComplete(board)) {
+            completed = true
+            StatsRepository.onPuzzleCompleted(0L)
         }
     }
 
@@ -116,7 +126,7 @@ fun GameScreen(onBack: () -> Unit) {
             Button(onClick = onBack) { Text("Back") }
         }
 
-        if (SudokuEngine.isComplete(board)) {
+        if (completed) {
             Text(
                 text = "Completed",
                 style = MaterialTheme.typography.headlineMedium,
