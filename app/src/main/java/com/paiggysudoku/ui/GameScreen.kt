@@ -55,6 +55,7 @@ fun GameScreen(
     val history = remember { mutableListOf<Array<IntArray>>() }
     var completed by remember { mutableStateOf(false) }
     var elapsedSeconds by remember { mutableStateOf(0L) }
+    var mistakes by remember { mutableStateOf(0) }
     var newAchievements by remember { mutableStateOf<List<String>>(emptyList()) }
 
     LaunchedEffect(paused, completed) {
@@ -65,6 +66,7 @@ fun GameScreen(
     }
 
     fun hasAnyConflict(): Boolean {
+        if (!Settings.showConflicts) return false
         for (r in 0..8) {
             for (c in 0..8) {
                 val v = board[r][c]
@@ -89,7 +91,10 @@ fun GameScreen(
             val newBoard = board.map { it.copyOf() }.toTypedArray()
             newBoard[selectedRow][selectedCol] = n
             board = newBoard
-            if (n != 0) pencilMarks.clear(selectedRow, selectedCol)
+            if (n != 0) {
+                if (Settings.autoClearPencil) pencilMarks.clear(selectedRow, selectedCol)
+                if (puzzle.solution[selectedRow][selectedCol] != n) mistakes++
+            }
         }
     }
 
@@ -137,7 +142,7 @@ fun GameScreen(
             )
         }
         Text(
-            text = if (paused) "$timeText  ·  Paused" else timeText,
+            text = if (paused) "$timeText  ·  Paused" else "$timeText  ·  $mistakes mistakes",
             style = MaterialTheme.typography.titleMedium,
             color = if (hasConflict) ConflictText else QuietPurple,
             modifier = Modifier.padding(vertical = 8.dp)
@@ -252,8 +257,8 @@ fun GameScreen(
                     color = QuietPurple
                 )
                 Text(
-                    text = timeText,
-                    style = MaterialTheme.typography.titleLarge,
+                    text = "$timeText  ·  $mistakes mistakes",
+                    style = MaterialTheme.typography.titleMedium,
                     color = QuietPurple.copy(alpha = 0.8f),
                     modifier = Modifier.padding(top = 4.dp)
                 )
