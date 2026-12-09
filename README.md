@@ -14,7 +14,7 @@ Dedicated to a beloved Border Collie.
 ## Current Status
 - [x] Project skeleton (Kotlin + Jetpack Compose)
 - [x] Theme colors locked
-- [x] Home screen with slogan
+- [x] Home screen (with subtle decoration)
 - [x] Daily puzzle generation (date-seeded)
 - [x] Playable board with smart highlighting + conflict detection
 - [x] Number pad (two-row layout), undo, erase
@@ -24,6 +24,7 @@ Dedicated to a beloved Border Collie.
 - [x] Custom fonts placeholder
 - [x] Timer
 - [x] Subtle completion animation
+- [x] Quiet conflict indicator
 - [x] Logo ready in `logo/PaiggySudoku.png`
 - [ ] Set logo as launcher icon (use Image Asset)
 - [ ] Further polish
@@ -32,7 +33,7 @@ Dedicated to a beloved Border Collie.
 - Fully offline (no INTERNET permission)
 - Daily puzzles
 - Smart row/column/box + same-number highlighting
-- Conflict highlighting (soft red)
+- Conflict highlighting (soft red) + quiet indicator
 - Pencil marks in 3×3 mini grid
 - Undo / Erase
 - Timer
