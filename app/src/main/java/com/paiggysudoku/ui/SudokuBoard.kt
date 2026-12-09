@@ -18,6 +18,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.paiggysudoku.sudoku.PencilMarks
+import com.paiggysudoku.ui.theme.ConflictBg
+import com.paiggysudoku.ui.theme.ConflictText
 import com.paiggysudoku.ui.theme.DeepPurpleText
 import com.paiggysudoku.ui.theme.GridLine
 import com.paiggysudoku.ui.theme.Highlight
@@ -32,6 +34,25 @@ fun SudokuBoard(
     pencilMarks: PencilMarks? = null,
     onCellClick: (Int, Int) -> Unit
 ) {
+    fun hasConflict(r: Int, c: Int): Boolean {
+        val v = board[r][c]
+        if (v == 0) return false
+        for (i in 0..8) {
+            if (i != c && board[r][i] == v) return true
+            if (i != r && board[i][c] == v) return true
+        }
+        val br = r / 3 * 3
+        val bc = c / 3 * 3
+        for (rr in 0..2) {
+            for (cc in 0..2) {
+                val nr = br + rr
+                val nc = bc + cc
+                if ((nr != r || nc != c) && board[nr][nc] == v) return true
+            }
+        }
+        return false
+    }
+
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -49,13 +70,17 @@ fun SudokuBoard(
                     )
                     val sameNumber = value != 0 && selectedRow >= 0 &&
                             value == board[selectedRow][selectedCol]
+                    val conflict = hasConflict(r, c)
 
                     val bg = when {
                         isSelected -> SelectedCell
+                        conflict -> ConflictBg
                         sameNumber -> QuietPurple.copy(alpha = 0.25f)
                         sameRowColBox -> Highlight
                         else -> Color.Transparent
                     }
+
+                    val textColor = if (conflict) ConflictText else DeepPurpleText
 
                     Box(
                         modifier = Modifier
@@ -74,7 +99,7 @@ fun SudokuBoard(
                                 text = value.toString(),
                                 fontSize = 22.sp,
                                 fontWeight = FontWeight.Medium,
-                                color = DeepPurpleText
+                                color = textColor
                             )
                         } else if (pencilMarks != null) {
                             val marks = pencilMarks.get(r, c)
