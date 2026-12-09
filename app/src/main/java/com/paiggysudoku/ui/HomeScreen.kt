@@ -26,7 +26,8 @@ import com.paiggysudoku.ui.theme.QuietPurple
 
 @Composable
 fun HomeScreen(
-    onPlay: () -> Unit,
+    onPlayDaily: () -> Unit,
+    onPractice: () -> Unit,
     onStats: () -> Unit,
     onAchievements: () -> Unit
 ) {
@@ -59,35 +60,41 @@ fun HomeScreen(
             modifier = Modifier.padding(top = 12.dp)
         )
 
-        Spacer(modifier = Modifier.height(56.dp))
+        Spacer(modifier = Modifier.height(48.dp))
 
         Button(
-            onClick = onPlay,
+            onClick = onPlayDaily,
             colors = ButtonDefaults.buttonColors(containerColor = QuietPurple),
-            shape = RoundedCornerShape(16.dp),
-            modifier = Modifier.padding(horizontal = 8.dp)
+            shape = RoundedCornerShape(16.dp)
         ) {
-            Text("Play Daily", modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp))
+            Text("Play Daily", modifier = Modifier.padding(horizontal = 24.dp, vertical = 6.dp))
         }
 
-        Spacer(modifier = Modifier.height(14.dp))
+        Spacer(modifier = Modifier.height(12.dp))
+
+        Button(
+            onClick = onPractice,
+            shape = RoundedCornerShape(14.dp)
+        ) {
+            Text("Practice", modifier = Modifier.padding(horizontal = 28.dp, vertical = 4.dp))
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
 
         Button(
             onClick = onStats,
-            shape = RoundedCornerShape(14.dp),
-            modifier = Modifier.padding(horizontal = 8.dp)
+            shape = RoundedCornerShape(14.dp)
         ) {
-            Text("Statistics", modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
+            Text("Statistics", modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp))
         }
 
-        Spacer(modifier = Modifier.height(14.dp))
+        Spacer(modifier = Modifier.height(12.dp))
 
         Button(
             onClick = onAchievements,
-            shape = RoundedCornerShape(14.dp),
-            modifier = Modifier.padding(horizontal = 8.dp)
+            shape = RoundedCornerShape(14.dp)
         ) {
-            Text("Achievements", modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp))
+            Text("Achievements", modifier = Modifier.padding(horizontal = 14.dp, vertical = 4.dp))
         }
     }
 }
