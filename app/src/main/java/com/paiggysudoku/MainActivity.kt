@@ -16,10 +16,11 @@ import com.paiggysudoku.ui.AchievementsScreen
 import com.paiggysudoku.ui.DifficultyScreen
 import com.paiggysudoku.ui.GameScreen
 import com.paiggysudoku.ui.HomeScreen
+import com.paiggysudoku.ui.SettingsScreen
 import com.paiggysudoku.ui.StatsScreen
 import com.paiggysudoku.ui.theme.PaiggySudokuTheme
 
-enum class Screen { Home, Difficulty, Game, Stats, Achievements }
+enum class Screen { Home, Difficulty, Game, Stats, Achievements, Settings }
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -46,7 +47,8 @@ class MainActivity : ComponentActivity() {
                                 screen = Screen.Difficulty
                             },
                             onStats = { screen = Screen.Stats },
-                            onAchievements = { screen = Screen.Achievements }
+                            onAchievements = { screen = Screen.Achievements },
+                            onSettings = { screen = Screen.Settings }
                         )
                         Screen.Difficulty -> DifficultyScreen(
                             onSelect = { diff ->
@@ -62,6 +64,7 @@ class MainActivity : ComponentActivity() {
                         )
                         Screen.Stats -> StatsScreen(onBack = { screen = Screen.Home })
                         Screen.Achievements -> AchievementsScreen(onBack = { screen = Screen.Home })
+                        Screen.Settings -> SettingsScreen(onBack = { screen = Screen.Home })
                     }
                 }
             }
