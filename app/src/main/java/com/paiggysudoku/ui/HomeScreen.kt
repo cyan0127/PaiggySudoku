@@ -1,6 +1,7 @@
 package com.paiggysudoku.ui
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -38,14 +39,22 @@ fun HomeScreen(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Surface(
-            modifier = Modifier
-                .size(72.dp)
-                .clip(CircleShape),
-            color = QuietPurple.copy(alpha = 0.15f)
-        ) {}
+        Box(contentAlignment = Alignment.Center) {
+            Surface(
+                modifier = Modifier
+                    .size(88.dp)
+                    .clip(CircleShape),
+                color = QuietPurple.copy(alpha = 0.08f)
+            ) {}
+            Surface(
+                modifier = Modifier
+                    .size(56.dp)
+                    .clip(CircleShape),
+                color = QuietPurple.copy(alpha = 0.18f)
+            ) {}
+        }
 
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(28.dp))
 
         Text(
             text = "PaiggySudoku",
@@ -57,10 +66,10 @@ fun HomeScreen(
             style = MaterialTheme.typography.headlineMedium,
             color = MaterialTheme.colorScheme.primary,
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = 12.dp)
+            modifier = Modifier.padding(top = 10.dp)
         )
 
-        Spacer(modifier = Modifier.height(48.dp))
+        Spacer(modifier = Modifier.height(52.dp))
 
         Button(
             onClick = onPlayDaily,
