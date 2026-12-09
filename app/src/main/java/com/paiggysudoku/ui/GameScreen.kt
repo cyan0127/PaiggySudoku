@@ -3,8 +3,10 @@ package com.paiggysudoku.ui
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -24,6 +26,7 @@ import com.paiggysudoku.sudoku.DailyPuzzle
 import com.paiggysudoku.sudoku.PencilMarks
 import com.paiggysudoku.sudoku.SudokuEngine
 import com.paiggysudoku.ui.theme.QuietPurple
+import kotlinx.coroutines.delay
 
 @Composable
 fun GameScreen(onBack: () -> Unit) {
@@ -35,6 +38,14 @@ fun GameScreen(onBack: () -> Unit) {
     val pencilMarks = remember { PencilMarks() }
     val history = remember { mutableListOf<Array<IntArray>>() }
     var completed by remember { mutableStateOf(false) }
+    var elapsedSeconds by remember { mutableStateOf(0L) }
+
+    LaunchedEffect(Unit) {
+        while (!completed) {
+            delay(1000)
+            elapsedSeconds++
+        }
+    }
 
     fun placeNumber(n: Int) {
         if (selectedRow < 0 || selectedCol < 0) return
@@ -60,9 +71,13 @@ fun GameScreen(onBack: () -> Unit) {
     LaunchedEffect(board) {
         if (!completed && SudokuEngine.isComplete(board)) {
             completed = true
-            StatsRepository.onPuzzleCompleted(0L)
+            StatsRepository.onPuzzleCompleted(elapsedSeconds)
         }
     }
+
+    val minutes = elapsedSeconds / 60
+    val seconds = elapsedSeconds % 60
+    val timeText = "%02d:%02d".format(minutes, seconds)
 
     Column(
         modifier = Modifier
@@ -73,13 +88,17 @@ fun GameScreen(onBack: () -> Unit) {
         Text(
             text = "Daily Puzzle",
             style = MaterialTheme.typography.headlineMedium,
-            color = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.padding(bottom = 8.dp)
+            color = MaterialTheme.colorScheme.primary
         )
         Text(
             text = DailyPuzzle.dateString(),
-            style = MaterialTheme.typography.bodyMedium,
-            modifier = Modifier.padding(bottom = 16.dp)
+            style = MaterialTheme.typography.bodyMedium
+        )
+        Text(
+            text = timeText,
+            style = MaterialTheme.typography.titleMedium,
+            color = QuietPurple,
+            modifier = Modifier.padding(vertical = 8.dp)
         )
 
         SudokuBoard(
@@ -93,10 +112,10 @@ fun GameScreen(onBack: () -> Unit) {
             }
         )
 
+        Spacer(modifier = Modifier.height(16.dp))
+
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 16.dp),
+            modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceEvenly
         ) {
             for (n in 1..9) {
@@ -110,8 +129,9 @@ fun GameScreen(onBack: () -> Unit) {
             }
         }
 
+        Spacer(modifier = Modifier.height(8.dp))
+
         Row(
-            modifier = Modifier.padding(top = 12.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Button(
@@ -128,7 +148,7 @@ fun GameScreen(onBack: () -> Unit) {
 
         if (completed) {
             Text(
-                text = "Completed",
+                text = "Completed in $timeText",
                 style = MaterialTheme.typography.headlineMedium,
                 color = QuietPurple,
                 modifier = Modifier.padding(top = 16.dp)
