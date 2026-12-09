@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -51,6 +52,32 @@ fun SudokuBoard(
             }
         }
         return false
+    }
+
+    @Composable
+    fun MiniPencilMarks(marks: Set<Int>) {
+        Column(modifier = Modifier.fillMaxSize().padding(1.dp)) {
+            for (row in 0..2) {
+                Row(modifier = Modifier.weight(1f)) {
+                    for (col in 0..2) {
+                        val num = row * 3 + col + 1
+                        Box(
+                            modifier = Modifier.weight(1f),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            if (marks.contains(num)) {
+                                Text(
+                                    text = num.toString(),
+                                    fontSize = 7.sp,
+                                    color = QuietPurple.copy(alpha = 0.75f),
+                                    lineHeight = 7.sp
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 
     Column(
@@ -104,12 +131,7 @@ fun SudokuBoard(
                         } else if (pencilMarks != null) {
                             val marks = pencilMarks.get(r, c)
                             if (marks.isNotEmpty()) {
-                                Text(
-                                    text = marks.sorted().joinToString(""),
-                                    fontSize = 8.sp,
-                                    color = QuietPurple.copy(alpha = 0.7f),
-                                    lineHeight = 9.sp
-                                )
+                                MiniPencilMarks(marks)
                             }
                         }
                     }
