@@ -35,8 +35,11 @@ import com.paiggysudoku.ui.theme.QuietPurple
 import kotlinx.coroutines.delay
 
 @Composable
-fun GameScreen(onBack: () -> Unit) {
-    val puzzle = remember { DailyPuzzle.forDate() }
+fun GameScreen(isDaily: Boolean = true, onBack: () -> Unit) {
+    val puzzle = remember {
+        if (isDaily) DailyPuzzle.forDate()
+        else SudokuEngine.generate("Medium", System.currentTimeMillis())
+    }
     var board by remember { mutableStateOf(puzzle.board.map { it.copyOf() }.toTypedArray()) }
     var selectedRow by remember { mutableStateOf(-1) }
     var selectedCol by remember { mutableStateOf(-1) }
@@ -99,6 +102,7 @@ fun GameScreen(onBack: () -> Unit) {
     val seconds = elapsedSeconds % 60
     val timeText = "%02d:%02d".format(minutes, seconds)
     val hasConflict = hasAnyConflict()
+    val title = if (isDaily) "Daily Puzzle" else "Practice"
 
     Column(
         modifier = Modifier
@@ -107,14 +111,16 @@ fun GameScreen(onBack: () -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
-            text = "Daily Puzzle",
+            text = title,
             style = MaterialTheme.typography.headlineMedium,
             color = MaterialTheme.colorScheme.primary
         )
-        Text(
-            text = DailyPuzzle.dateString(),
-            style = MaterialTheme.typography.bodyMedium
-        )
+        if (isDaily) {
+            Text(
+                text = DailyPuzzle.dateString(),
+                style = MaterialTheme.typography.bodyMedium
+            )
+        }
         Text(
             text = timeText,
             style = MaterialTheme.typography.titleMedium,
