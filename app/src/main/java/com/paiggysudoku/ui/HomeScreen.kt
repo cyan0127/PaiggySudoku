@@ -2,8 +2,12 @@ package com.paiggysudoku.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -13,9 +17,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.paiggysudoku.R
+import com.paiggysudoku.ui.theme.QuietPurple
 
 @Composable
-fun HomeScreen() {
+fun HomeScreen(onPlay: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -35,5 +40,14 @@ fun HomeScreen() {
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(top = 16.dp)
         )
+
+        Spacer(modifier = Modifier.height(48.dp))
+
+        Button(
+            onClick = onPlay,
+            colors = ButtonDefaults.buttonColors(containerColor = QuietPurple)
+        ) {
+            Text("Play Daily")
+        }
     }
 }
