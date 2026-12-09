@@ -22,7 +22,8 @@ import androidx.compose.ui.unit.sp
 import com.paiggysudoku.sudoku.PencilMarks
 import com.paiggysudoku.ui.theme.ConflictBg
 import com.paiggysudoku.ui.theme.ConflictText
-import com.paiggysudoku.ui.theme.QuietPurple
+import com.paiggysudoku.ui.theme.DarkConflictBg
+import com.paiggysudoku.ui.theme.DarkConflictText
 
 @Composable
 fun SudokuBoard(
@@ -36,6 +37,8 @@ fun SudokuBoard(
     val gridLineColor = if (isDark) Color(0xFF3A3440) else Color(0xFFE8E0D5)
     val highlightColor = if (isDark) Color(0xFF2E2836) else Color(0xFFEDE6F5)
     val selectedColor = if (isDark) Color(0xFF3D3550) else Color(0xFFD8CCE8)
+    val conflictBg = if (isDark) DarkConflictBg else ConflictBg
+    val conflictText = if (isDark) DarkConflictText else ConflictText
     val textColor = MaterialTheme.colorScheme.onBackground
     val borderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)
 
@@ -105,13 +108,13 @@ fun SudokuBoard(
 
                     val bg = when {
                         isSelected -> selectedColor
-                        conflict -> ConflictBg
+                        conflict -> conflictBg
                         sameNumber -> MaterialTheme.colorScheme.primary.copy(alpha = 0.2f)
                         sameRowColBox -> highlightColor
                         else -> Color.Transparent
                     }
 
-                    val cellTextColor = if (conflict) ConflictText else textColor
+                    val cellTextColor = if (conflict) conflictText else textColor
 
                     Box(
                         modifier = Modifier
