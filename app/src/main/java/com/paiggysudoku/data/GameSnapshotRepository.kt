@@ -53,19 +53,14 @@ object GameSnapshotRepository {
                 existing.isDaily &&
                 existing.dailyDate == today
             ) {
-                val puzzle = DailyPuzzle.forDate()
-                val board = BoardCodec.decodeBoard(existing.board)
-                if (board != null && givensMatch(puzzle.board, board)) {
-                    return GameSession(
-                        puzzle = puzzle,
-                        seed = todayEpochSeed(),
-                        board = board,
-                        marks = BoardCodec.decodeMarks(existing.marks),
-                        elapsedSeconds = existing.elapsedSeconds,
-                        mistakes = existing.mistakes,
-                        restored = true
-                    )
-                }
+                val restored = restoreSession(
+                    existing = existing,
+                    puzzle = DailyPuzzle.forDate(),
+                    seed = todayEpochSeed()
+                )
+                if (restored != null) return restored
+                // Same-day daily snapshot is unusable — drop it and start fresh.
+                clear()
             }
             val puzzle = DailyPuzzle.forDate()
             return GameSession(
@@ -85,18 +80,14 @@ object GameSnapshotRepository {
             existing.difficulty == difficulty
         ) {
             val puzzle = SudokuEngine.generate(difficulty, existing.seed)
-            val board = BoardCodec.decodeBoard(existing.board)
-            if (board != null && givensMatch(puzzle.board, board)) {
-                return GameSession(
-                    puzzle = puzzle,
-                    seed = existing.seed,
-                    board = board,
-                    marks = BoardCodec.decodeMarks(existing.marks),
-                    elapsedSeconds = existing.elapsedSeconds,
-                    mistakes = existing.mistakes,
-                    restored = true
-                )
-            }
+            val restored = restoreSession(
+                existing = existing,
+                puzzle = puzzle,
+                seed = existing.seed
+            )
+            if (restored != null) return restored
+            // Matching practice snapshot is unusable — drop it and start fresh.
+            clear()
         }
 
         val seed = System.currentTimeMillis()
@@ -143,6 +134,26 @@ object GameSnapshotRepository {
     }
 
     private fun todayEpochSeed(): Long = LocalDate.now().toEpochDay()
+
+    private fun restoreSession(
+        existing: GameSnapshot,
+        puzzle: SudokuPuzzle,
+        seed: Long
+    ): GameSession? {
+        if (!GameSnapshotValidator.isStructurallyValid(existing)) return null
+        val board = BoardCodec.decodeBoard(existing.board) ?: return null
+        if (!givensMatch(puzzle.board, board)) return null
+        val marks = BoardCodec.decodeMarksOrNull(existing.marks) ?: return null
+        return GameSession(
+            puzzle = puzzle,
+            seed = seed,
+            board = board,
+            marks = marks,
+            elapsedSeconds = existing.elapsedSeconds,
+            mistakes = existing.mistakes,
+            restored = true
+        )
+    }
 
     private fun givensMatch(givens: Array<IntArray>, board: Array<IntArray>): Boolean {
         for (r in 0..8) {
