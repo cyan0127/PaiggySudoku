@@ -46,6 +46,7 @@
     <string name="mistakes_fmt">%1$d 次錯誤</string>
     <string name="new_achievements">新成就</string>
     <string name="continue_btn">繼續</string>
+    <string name="back_to_home">回首頁</string>
 
     <string name="stat_puzzles_completed">已完成題數</string>
     <string name="stat_hard_completed">困難完成數</string>

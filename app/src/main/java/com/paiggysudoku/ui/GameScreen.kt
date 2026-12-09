@@ -192,8 +192,10 @@ fun GameScreen(
     }
 
     fun placeNumber(n: Int) {
-        if (paused || selectedRow < 0 || selectedCol < 0) return
+        if (completed || paused || selectedRow < 0 || selectedCol < 0) return
         if (puzzle.board[selectedRow][selectedCol] != 0) return
+        // Digits that already appear 9 times are exhausted — do not place or note them.
+        if (n in 1..9 && remainingCount(n) == 0) return
         val row = selectedRow
         val col = selectedCol
         checkedWrong = checkedWrong - (row to col)
@@ -243,7 +245,7 @@ fun GameScreen(
     }
 
     fun undo() {
-        if (paused || history.isEmpty()) return
+        if (completed || paused || history.isEmpty()) return
         val entry = history.removeAt(history.lastIndex)
         board = entry.board
         pencilMarks.restore(entry.marks)
@@ -252,6 +254,7 @@ fun GameScreen(
     }
 
     fun resetPuzzle() {
+        if (completed) return
         board = puzzle.board.map { it.copyOf() }.toTypedArray()
         pencilMarks.clearAll()
         pencilRevision++
@@ -265,6 +268,7 @@ fun GameScreen(
     }
 
     fun checkBoard() {
+        if (completed || paused) return
         val wrong = mutableSetOf<Pair<Int, Int>>()
         var filled = 0
         for (r in 0..8) {
@@ -331,7 +335,7 @@ fun GameScreen(
                         )
                     )
                     CircleIconButton(
-                        onClick = { paused = !paused },
+                        onClick = { if (!completed) paused = !paused },
                         icon = if (paused) Icons.Filled.PlayArrow else Icons.Filled.Pause,
                         contentDescription = stringResource(
                             if (paused) R.string.resume else R.string.pause
@@ -397,8 +401,10 @@ fun GameScreen(
                     pencilMarks = pencilMarks,
                     checkedWrong = checkedWrong,
                     onCellClick = { r, c ->
-                        selectedRow = r
-                        selectedCol = c
+                        if (!completed) {
+                            selectedRow = r
+                            selectedCol = c
+                        }
                     }
                 )
             }
@@ -418,33 +424,33 @@ fun GameScreen(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .alpha(if (paused) 0.45f else 1f),
+                .alpha(if (paused || completed) 0.45f else 1f),
             horizontalArrangement = Arrangement.SpaceEvenly
         ) {
             LabeledAction(
                 icon = Icons.AutoMirrored.Filled.Undo,
                 label = stringResource(R.string.undo),
-                onClick = { if (!paused) undo() }
+                onClick = { if (!completed && !paused) undo() }
             )
             LabeledAction(
                 icon = Icons.AutoMirrored.Filled.Backspace,
                 label = stringResource(R.string.erase),
-                onClick = { if (!paused && selectedRow >= 0) placeNumber(0) }
+                onClick = { if (!completed && !paused && selectedRow >= 0) placeNumber(0) }
             )
             LabeledAction(
                 icon = Icons.Filled.Refresh,
                 label = stringResource(R.string.reset),
-                onClick = { if (!paused) showResetConfirm = true }
+                onClick = { if (!completed && !paused) showResetConfirm = true }
             )
             LabeledAction(
                 icon = Icons.Filled.Check,
                 label = stringResource(R.string.check),
-                onClick = { if (!paused) checkBoard() }
+                onClick = { if (!completed && !paused) checkBoard() }
             )
             LabeledAction(
                 icon = Icons.Filled.Edit,
                 label = stringResource(R.string.notes),
-                onClick = { if (!paused) pencilMode = !pencilMode },
+                onClick = { if (!completed && !paused) pencilMode = !pencilMode },
                 active = pencilMode
             )
         }
@@ -455,7 +461,7 @@ fun GameScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(58.dp)
-                .alpha(if (paused) 0.45f else 1f),
+                .alpha(if (paused || completed) 0.45f else 1f),
             horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             for (n in 1..9) {
@@ -464,7 +470,8 @@ fun GameScreen(
                     number = n,
                     remaining = remaining,
                     notesMode = pencilMode,
-                    onClick = { if (!paused) placeNumber(n) },
+                    enabled = !completed && !paused && remaining > 0,
+                    onClick = { placeNumber(n) },
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxHeight()
@@ -478,7 +485,10 @@ fun GameScreen(
             timeText = timeText,
             mistakes = mistakes,
             newAchievements = newAchievements,
-            onDismiss = { showDialog = false }
+            onFinished = {
+                showDialog = false
+                onBack()
+            }
         )
     }
 
@@ -586,6 +596,7 @@ private fun NumberKey(
     number: Int,
     remaining: Int,
     notesMode: Boolean,
+    enabled: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -621,7 +632,7 @@ private fun NumberKey(
                     )
                 }
             )
-            .clickable(onClick = onClick)
+            .clickable(enabled = enabled, onClick = onClick)
     ) {
         Text(
             text = number.toString(),

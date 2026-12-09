@@ -46,6 +46,7 @@
     <string name="mistakes_fmt">%1$d mistakes</string>
     <string name="new_achievements">New achievements</string>
     <string name="continue_btn">Continue</string>
+    <string name="back_to_home">Back to home</string>
 
     <string name="stat_puzzles_completed">Puzzles completed</string>
     <string name="stat_hard_completed">Hard completed</string>

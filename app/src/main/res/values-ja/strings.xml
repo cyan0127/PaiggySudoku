@@ -46,6 +46,7 @@
     <string name="mistakes_fmt">ミス %1$d 回</string>
     <string name="new_achievements">新しい実績</string>
     <string name="continue_btn">続ける</string>
+    <string name="back_to_home">ホームへ</string>
 
     <string name="stat_puzzles_completed">クリア数</string>
     <string name="stat_hard_completed">むずかしいクリア数</string>

@@ -46,6 +46,7 @@
     <string name="mistakes_fmt">실수 %1$d회</string>
     <string name="new_achievements">새 업적</string>
     <string name="continue_btn">계속</string>
+    <string name="back_to_home">홈으로</string>
 
     <string name="stat_puzzles_completed">완료한 퍼즐</string>
     <string name="stat_hard_completed">어려움 완료</string>
