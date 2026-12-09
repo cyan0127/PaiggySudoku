@@ -64,6 +64,7 @@ object DebugExport {
                 .put("totalTimeSeconds", stats.totalTimeSeconds)
                 .put("lastTimeSeconds", stats.lastTimeSeconds)
                 .put("hardCompleted", stats.hardCompleted)
+                .put("lastStreakEpochDay", stats.lastStreakEpochDay)
         )
 
         if (snap != null) {

@@ -23,6 +23,7 @@ class StatsStore(context: Context) {
     private val timeKey = longPreferencesKey("time")
     private val lastTimeKey = longPreferencesKey("last_time")
     private val hardKey = intPreferencesKey("hard_completed")
+    private val lastStreakDayKey = longPreferencesKey("last_streak_day")
 
     val stats: Flow<Stats> = dataStore.data.map { prefs ->
         Stats(
@@ -31,7 +32,8 @@ class StatsStore(context: Context) {
             bestStreak = prefs[bestKey] ?: 0,
             totalTimeSeconds = prefs[timeKey] ?: 0L,
             lastTimeSeconds = prefs[lastTimeKey] ?: 0L,
-            hardCompleted = prefs[hardKey] ?: 0
+            hardCompleted = prefs[hardKey] ?: 0,
+            lastStreakEpochDay = prefs[lastStreakDayKey]
         )
     }
 
@@ -46,10 +48,16 @@ class StatsStore(context: Context) {
             prefs[timeKey] = stats.totalTimeSeconds
             prefs[lastTimeKey] = stats.lastTimeSeconds
             prefs[hardKey] = stats.hardCompleted
+            val lastDay = stats.lastStreakEpochDay
+            if (lastDay != null) {
+                prefs[lastStreakDayKey] = lastDay
+            } else {
+                prefs.remove(lastStreakDayKey)
+            }
         }
     }
 
     companion object {
-        const val SCHEMA_VERSION = 1
+        const val SCHEMA_VERSION = 2
     }
 }

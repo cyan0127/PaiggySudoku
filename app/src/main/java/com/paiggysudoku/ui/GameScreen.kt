@@ -325,7 +325,8 @@ fun GameScreen(
                     .filter { it.unlocked }.map { it.id }.toSet()
                 StatsRepository.onPuzzleCompleted(
                     elapsedSeconds,
-                    isHard = !isDaily && difficulty == DifficultyKeys.Hard
+                    isHard = !isDaily && difficulty == DifficultyKeys.Hard,
+                    isDaily = isDaily
                 )
                 val after = Achievements.check(StatsRepository.stats.value)
                     .filter { it.unlocked }
