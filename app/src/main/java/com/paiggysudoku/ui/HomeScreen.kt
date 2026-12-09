@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
@@ -36,7 +37,6 @@ fun HomeScreen(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        // Subtle decorative circle
         Surface(
             modifier = Modifier
                 .size(72.dp)
@@ -64,27 +64,30 @@ fun HomeScreen(
         Button(
             onClick = onPlay,
             colors = ButtonDefaults.buttonColors(containerColor = QuietPurple),
+            shape = RoundedCornerShape(16.dp),
             modifier = Modifier.padding(horizontal = 8.dp)
         ) {
-            Text("Play Daily", modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
+            Text("Play Daily", modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp))
         }
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(14.dp))
 
         Button(
             onClick = onStats,
+            shape = RoundedCornerShape(14.dp),
             modifier = Modifier.padding(horizontal = 8.dp)
         ) {
-            Text("Statistics", modifier = Modifier.padding(horizontal = 12.dp))
+            Text("Statistics", modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
         }
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(14.dp))
 
         Button(
             onClick = onAchievements,
+            shape = RoundedCornerShape(14.dp),
             modifier = Modifier.padding(horizontal = 8.dp)
         ) {
-            Text("Achievements", modifier = Modifier.padding(horizontal = 8.dp))
+            Text("Achievements", modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp))
         }
     }
 }
