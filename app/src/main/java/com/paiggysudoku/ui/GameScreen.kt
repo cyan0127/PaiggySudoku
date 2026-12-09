@@ -27,6 +27,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.paiggysudoku.data.Achievements
 import com.paiggysudoku.data.StatsRepository
 import com.paiggysudoku.sudoku.DailyPuzzle
 import com.paiggysudoku.sudoku.PencilMarks
@@ -54,6 +55,7 @@ fun GameScreen(
     val history = remember { mutableListOf<Array<IntArray>>() }
     var completed by remember { mutableStateOf(false) }
     var elapsedSeconds by remember { mutableStateOf(0L) }
+    var newAchievements by remember { mutableStateOf<List<String>>(emptyList()) }
 
     LaunchedEffect(paused, completed) {
         while (!completed && !paused) {
@@ -98,11 +100,16 @@ fun GameScreen(
 
     LaunchedEffect(board) {
         if (!completed && !paused && SudokuEngine.isComplete(board)) {
+            val before = Achievements.check(StatsRepository.stats.value)
+                .filter { it.unlocked }.map { it.id }.toSet()
             completed = true
             StatsRepository.onPuzzleCompleted(
                 elapsedSeconds,
                 isHard = !isDaily && difficulty == "Hard"
             )
+            val after = Achievements.check(StatsRepository.stats.value)
+                .filter { it.unlocked }
+            newAchievements = after.filter { it.id !in before }.map { it.title }
         }
     }
 
@@ -237,7 +244,7 @@ fun GameScreen(
         ) {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier.padding(top = 28.dp)
+                modifier = Modifier.padding(top = 24.dp)
             ) {
                 Text(
                     text = "Completed",
@@ -248,8 +255,24 @@ fun GameScreen(
                     text = timeText,
                     style = MaterialTheme.typography.titleLarge,
                     color = QuietPurple.copy(alpha = 0.8f),
-                    modifier = Modifier.padding(top = 6.dp)
+                    modifier = Modifier.padding(top = 4.dp)
                 )
+                if (newAchievements.isNotEmpty()) {
+                    Spacer(modifier = Modifier.height(12.dp))
+                    Text(
+                        "New achievements",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = QuietPurple.copy(alpha = 0.7f)
+                    )
+                    newAchievements.forEach { title ->
+                        Text(
+                            "· $title",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = QuietPurple,
+                            modifier = Modifier.padding(top = 2.dp)
+                        )
+                    }
+                }
             }
         }
     }
