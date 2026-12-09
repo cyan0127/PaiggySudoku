@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
@@ -141,7 +142,7 @@ fun GameScreen(onBack: () -> Unit) {
             )
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(20.dp))
 
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(
@@ -152,7 +153,8 @@ fun GameScreen(onBack: () -> Unit) {
                     Button(
                         onClick = { placeNumber(n) },
                         colors = ButtonDefaults.buttonColors(containerColor = QuietPurple),
-                        modifier = Modifier.size(50.dp)
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier.size(52.dp)
                     ) {
                         Text(n.toString())
                     }
@@ -166,7 +168,8 @@ fun GameScreen(onBack: () -> Unit) {
                     Button(
                         onClick = { placeNumber(n) },
                         colors = ButtonDefaults.buttonColors(containerColor = QuietPurple),
-                        modifier = Modifier.size(50.dp)
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier.size(52.dp)
                     ) {
                         Text(n.toString())
                     }
@@ -176,26 +179,27 @@ fun GameScreen(onBack: () -> Unit) {
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Button(
                 onClick = { pencilMode = !pencilMode },
                 colors = ButtonDefaults.buttonColors(
                     containerColor = if (pencilMode) QuietPurple else MaterialTheme.colorScheme.surfaceVariant
-                )
+                ),
+                shape = RoundedCornerShape(12.dp)
             ) { Text("Pencil") }
 
-            Button(onClick = { undo() }) { Text("Undo") }
-            Button(onClick = { if (selectedRow >= 0) placeNumber(0) }) { Text("Erase") }
-            Button(onClick = onBack) { Text("Back") }
+            Button(onClick = { undo() }, shape = RoundedCornerShape(12.dp)) { Text("Undo") }
+            Button(onClick = { if (selectedRow >= 0) placeNumber(0) }, shape = RoundedCornerShape(12.dp)) { Text("Erase") }
+            Button(onClick = onBack, shape = RoundedCornerShape(12.dp)) { Text("Back") }
         }
 
         AnimatedVisibility(
             visible = completed,
-            enter = fadeIn() + slideInVertically { it / 4 }
+            enter = fadeIn() + slideInVertically { it / 5 }
         ) {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier.padding(top = 20.dp)
+                modifier = Modifier.padding(top = 24.dp)
             ) {
                 Text(
                     text = "Completed",
@@ -205,7 +209,8 @@ fun GameScreen(onBack: () -> Unit) {
                 Text(
                     text = timeText,
                     style = MaterialTheme.typography.titleLarge,
-                    color = QuietPurple
+                    color = QuietPurple.copy(alpha = 0.85f),
+                    modifier = Modifier.padding(top = 4.dp)
                 )
             }
         }
