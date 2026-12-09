@@ -21,29 +21,26 @@ Dedicated to a beloved Border Collie.
 - [x] Pencil marks (3×3 mini grid)
 - [x] Polished statistics (with average time)
 - [x] Achievements (12 items) + unlock display on completion
+- [x] Settings screen
+- [x] Mistake counting
 - [x] Custom fonts placeholder
-- [x] Timer with Pause (works for daily too)
+- [x] Timer with Pause
 - [x] Refined completion animation
-- [x] Quiet conflict indicator
 - [x] Logo ready in `logo/PaiggySudoku.png`
 - [ ] Set logo as launcher icon (use Image Asset)
 - [ ] Further polish
 
-## Achievements
-- First Step / Three in a Row / Week of Quiet / Two Weeks
-- Ten / Twenty-Five / Fifty / Hundred puzzles
-- Quick Mind (under 5 min) / Patient (1 hour total)
-- Hard Mode / Hard Five
-
 ## Features
 - Fully offline (no INTERNET permission)
 - Daily puzzles + Practice (Easy / Medium / Hard)
-- Smart highlighting + conflict detection
+- Smart highlighting + conflict detection (toggleable)
+- Mistake counting
 - Pencil marks in 3×3 mini grid
+- Auto-clear pencil (toggleable)
 - Rounded buttons throughout
 - Timer with Pause
 - Completion shows newly unlocked achievements
-- Statistics & Achievements
+- Statistics & Achievements & Settings
 
 ## Build
 1. Clone the repo
