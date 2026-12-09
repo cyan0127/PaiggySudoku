@@ -14,15 +14,15 @@ Dedicated to a beloved Border Collie.
 ## Current Status
 - [x] Project skeleton (Kotlin + Jetpack Compose)
 - [x] Theme colors locked
-- [x] Home screen (subtle decoration + rounded buttons)
+- [x] Home screen (refined decoration + rounded buttons)
 - [x] Daily puzzle + Practice mode (with difficulty)
 - [x] Board with thinner lines, smart highlighting + conflict
 - [x] Rounded number pad + action buttons
 - [x] Pencil marks (3×3 mini grid)
 - [x] Polished statistics (with average time)
-- [x] Achievements (12 items, including hard mode)
+- [x] Achievements (12 items) + unlock display on completion
 - [x] Custom fonts placeholder
-- [x] Timer with Pause
+- [x] Timer with Pause (works for daily too)
 - [x] Refined completion animation
 - [x] Quiet conflict indicator
 - [x] Logo ready in `logo/PaiggySudoku.png`
@@ -42,7 +42,7 @@ Dedicated to a beloved Border Collie.
 - Pencil marks in 3×3 mini grid
 - Rounded buttons throughout
 - Timer with Pause
-- Refined completion animation
+- Completion shows newly unlocked achievements
 - Statistics & Achievements
 
 ## Build
