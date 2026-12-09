@@ -44,6 +44,7 @@ fun StatsScreen(onBack: () -> Unit) {
         )
 
         StatCard("Puzzles completed", stats.puzzlesCompleted.toString())
+        StatCard("Hard completed", stats.hardCompleted.toString())
         StatCard("Current streak", "${stats.currentStreak} days")
         StatCard("Best streak", "${stats.bestStreak} days")
         StatCard("Total time", "${stats.totalTimeSeconds / 60} min")
