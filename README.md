@@ -24,7 +24,8 @@ Dedicated to a beloved Border Collie.
 - [x] Custom fonts placeholder
 - [x] Timer
 - [x] Subtle completion animation
-- [ ] App icon (add Border Collie image to mipmap)
+- [x] Logo ready in `logo/PaiggySudoku.png`
+- [ ] Set logo as launcher icon (use Image Asset)
 - [ ] Further polish
 
 ## Features
@@ -43,7 +44,7 @@ Dedicated to a beloved Border Collie.
 2. Open in Android Studio (Hedgehog or newer)
 3. Sync Gradle
 4. (Optional) Add Literata and DM Sans .ttf to `res/font/`
-5. (Optional) Replace launcher icons with the Border Collie image
+5. Set app icon: right-click `res` → New → Image Asset → use `logo/PaiggySudoku.png`, background `#F7F3EB`
 6. Run on device or emulator (minSdk 26)
 
 ## Tech
