@@ -20,7 +20,11 @@ import com.paiggysudoku.R
 import com.paiggysudoku.ui.theme.QuietPurple
 
 @Composable
-fun HomeScreen(onPlay: () -> Unit, onStats: () -> Unit) {
+fun HomeScreen(
+    onPlay: () -> Unit,
+    onStats: () -> Unit,
+    onAchievements: () -> Unit
+) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -54,6 +58,12 @@ fun HomeScreen(onPlay: () -> Unit, onStats: () -> Unit) {
 
         Button(onClick = onStats) {
             Text("Statistics")
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        Button(onClick = onAchievements) {
+            Text("Achievements")
         }
     }
 }
