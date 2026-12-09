@@ -9,7 +9,7 @@ Dedicated to a beloved Border Collie.
 ## Theme
 - Background: `#F7F3EB` (warm cream)
 - Accent: `#7B6B9A` (quiet purple)
-- Fonts: Literata (titles), DM Sans (UI) — currently using system serif/sans as placeholders
+- Fonts: Literata (titles), DM Sans (UI) — place .ttf files in `app/src/main/res/font/`
 
 ## Current Status
 - [x] Project skeleton (Kotlin + Jetpack Compose)
@@ -19,12 +19,11 @@ Dedicated to a beloved Border Collie.
 - [x] Playable board with smart highlighting
 - [x] Number pad, undo, erase
 - [x] Pencil marks mode
-- [x] Basic statistics (in-memory)
-- [ ] Persistent stats (DataStore)
-- [ ] Achievements
-- [ ] Custom fonts (Literata / DM Sans)
-- [ ] App icon (Border Collie)
-- [ ] Full polish
+- [x] Statistics (DataStore ready)
+- [x] Achievements system
+- [x] Custom fonts placeholder
+- [ ] App icon (add Border Collie image to mipmap)
+- [ ] Full polish & timer
 
 ## Features
 - Fully offline (no INTERNET permission)
@@ -32,14 +31,16 @@ Dedicated to a beloved Border Collie.
 - Smart row/column/box + same-number highlighting
 - Pencil marks
 - Undo / Erase
-- Basic stats
+- Statistics & Achievements
 
 ## Build
 1. Clone the repo
 2. Open in Android Studio (Hedgehog or newer)
 3. Sync Gradle
-4. Run on device or emulator (minSdk 26)
+4. (Optional) Add Literata and DM Sans .ttf to `res/font/`
+5. (Optional) Replace launcher icons with the Border Collie image
+6. Run on device or emulator (minSdk 26)
 
 ## Tech
 - Kotlin + Jetpack Compose
-- Local only
+- Local only (DataStore for persistence)
