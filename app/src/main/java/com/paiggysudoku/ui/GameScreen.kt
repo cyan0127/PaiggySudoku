@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
@@ -112,34 +113,51 @@ fun GameScreen(onBack: () -> Unit) {
             }
         )
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(20.dp))
 
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceEvenly
-        ) {
-            for (n in 1..9) {
-                Button(
-                    onClick = { placeNumber(n) },
-                    colors = ButtonDefaults.buttonColors(containerColor = QuietPurple),
-                    modifier = Modifier.padding(2.dp)
-                ) {
-                    Text(n.toString())
+        // Number pad in two rows for better touch targets
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceEvenly
+            ) {
+                for (n in 1..5) {
+                    Button(
+                        onClick = { placeNumber(n) },
+                        colors = ButtonDefaults.buttonColors(containerColor = QuietPurple),
+                        modifier = Modifier.size(52.dp)
+                    ) {
+                        Text(n.toString())
+                    }
+                }
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceEvenly
+            ) {
+                for (n in 6..9) {
+                    Button(
+                        onClick = { placeNumber(n) },
+                        colors = ButtonDefaults.buttonColors(containerColor = QuietPurple),
+                        modifier = Modifier.size(52.dp)
+                    ) {
+                        Text(n.toString())
+                    }
                 }
             }
         }
 
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(12.dp))
 
         Row(
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             Button(
                 onClick = { pencilMode = !pencilMode },
                 colors = ButtonDefaults.buttonColors(
                     containerColor = if (pencilMode) QuietPurple else MaterialTheme.colorScheme.surfaceVariant
                 )
-            ) { Text(if (pencilMode) "Pencil ON" else "Pencil") }
+            ) { Text(if (pencilMode) "Pencil" else "Pencil") }
 
             Button(onClick = { undo() }) { Text("Undo") }
             Button(onClick = { if (selectedRow >= 0) placeNumber(0) }) { Text("Erase") }
@@ -147,11 +165,16 @@ fun GameScreen(onBack: () -> Unit) {
         }
 
         if (completed) {
+            Spacer(modifier = Modifier.height(16.dp))
             Text(
-                text = "Completed in $timeText",
+                text = "Completed",
                 style = MaterialTheme.typography.headlineMedium,
-                color = QuietPurple,
-                modifier = Modifier.padding(top = 16.dp)
+                color = QuietPurple
+            )
+            Text(
+                text = timeText,
+                style = MaterialTheme.typography.titleLarge,
+                color = QuietPurple
             )
         }
     }
