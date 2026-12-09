@@ -14,24 +14,30 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import com.paiggysudoku.ui.GameScreen
 import com.paiggysudoku.ui.HomeScreen
+import com.paiggysudoku.ui.StatsScreen
 import com.paiggysudoku.ui.theme.PaiggySudokuTheme
+
+enum class Screen { Home, Game, Stats }
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            var showGame by remember { mutableStateOf(false) }
+            var screen by remember { mutableStateOf(Screen.Home) }
 
             PaiggySudokuTheme {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    if (showGame) {
-                        GameScreen(onBack = { showGame = false })
-                    } else {
-                        HomeScreen(onPlay = { showGame = true })
+                    when (screen) {
+                        Screen.Home -> HomeScreen(
+                            onPlay = { screen = Screen.Game },
+                            onStats = { screen = Screen.Stats }
+                        )
+                        Screen.Game -> GameScreen(onBack = { screen = Screen.Home })
+                        Screen.Stats -> StatsScreen(onBack = { screen = Screen.Home })
                     }
                 }
             }
