@@ -18,11 +18,12 @@ Dedicated to a beloved Border Collie.
 - [x] Daily puzzle generation (date-seeded)
 - [x] Playable board with smart highlighting + conflict detection
 - [x] Number pad (two-row layout), undo, erase
-- [x] Pencil marks mode
+- [x] Pencil marks (3×3 mini grid)
 - [x] Statistics (DataStore ready)
 - [x] Achievements system
 - [x] Custom fonts placeholder
 - [x] Timer
+- [x] Subtle completion animation
 - [ ] App icon (add Border Collie image to mipmap)
 - [ ] Further polish
 
@@ -31,9 +32,10 @@ Dedicated to a beloved Border Collie.
 - Daily puzzles
 - Smart row/column/box + same-number highlighting
 - Conflict highlighting (soft red)
-- Pencil marks
+- Pencil marks in 3×3 mini grid
 - Undo / Erase
 - Timer
+- Subtle completion animation
 - Statistics & Achievements
 
 ## Build
