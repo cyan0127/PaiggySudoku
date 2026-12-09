@@ -18,10 +18,12 @@ object Achievements {
         Achievement("fifty", "Fifty Puzzles", "Complete 50 puzzles"),
         Achievement("hundred", "Hundred", "Complete 100 puzzles"),
         Achievement("fast", "Quick Mind", "Complete a puzzle in under 5 minutes"),
-        Achievement("hour", "Patient", "Spend over an hour total")
+        Achievement("hour", "Patient", "Spend over an hour total"),
+        Achievement("hard1", "Hard Mode", "Complete a Hard puzzle"),
+        Achievement("hard5", "Hard Five", "Complete 5 Hard puzzles")
     )
 
-    fun check(stats: Stats, lastTimeSeconds: Long = 0): List<Achievement> {
+    fun check(stats: Stats): List<Achievement> {
         return all.map { ach ->
             val unlocked = when (ach.id) {
                 "first" -> stats.puzzlesCompleted >= 1
@@ -32,8 +34,10 @@ object Achievements {
                 "twentyfive" -> stats.puzzlesCompleted >= 25
                 "fifty" -> stats.puzzlesCompleted >= 50
                 "hundred" -> stats.puzzlesCompleted >= 100
-                "fast" -> lastTimeSeconds in 1..299
+                "fast" -> stats.lastTimeSeconds in 1..299
                 "hour" -> stats.totalTimeSeconds >= 3600
+                "hard1" -> stats.hardCompleted >= 1
+                "hard5" -> stats.hardCompleted >= 5
                 else -> false
             }
             ach.copy(unlocked = unlocked)
