@@ -29,6 +29,7 @@ import com.paiggysudoku.data.StatsRepository
 import com.paiggysudoku.sudoku.DailyPuzzle
 import com.paiggysudoku.sudoku.PencilMarks
 import com.paiggysudoku.sudoku.SudokuEngine
+import com.paiggysudoku.ui.theme.ConflictText
 import com.paiggysudoku.ui.theme.QuietPurple
 import kotlinx.coroutines.delay
 
@@ -49,6 +50,20 @@ fun GameScreen(onBack: () -> Unit) {
             delay(1000)
             elapsedSeconds++
         }
+    }
+
+    fun hasAnyConflict(): Boolean {
+        for (r in 0..8) {
+            for (c in 0..8) {
+                val v = board[r][c]
+                if (v == 0) continue
+                for (i in 0..8) {
+                    if (i != c && board[r][i] == v) return true
+                    if (i != r && board[i][c] == v) return true
+                }
+            }
+        }
+        return false
     }
 
     fun placeNumber(n: Int) {
@@ -82,6 +97,7 @@ fun GameScreen(onBack: () -> Unit) {
     val minutes = elapsedSeconds / 60
     val seconds = elapsedSeconds % 60
     val timeText = "%02d:%02d".format(minutes, seconds)
+    val hasConflict = hasAnyConflict()
 
     Column(
         modifier = Modifier
@@ -101,7 +117,7 @@ fun GameScreen(onBack: () -> Unit) {
         Text(
             text = timeText,
             style = MaterialTheme.typography.titleMedium,
-            color = QuietPurple,
+            color = if (hasConflict) ConflictText else QuietPurple,
             modifier = Modifier.padding(vertical = 8.dp)
         )
 
@@ -116,9 +132,18 @@ fun GameScreen(onBack: () -> Unit) {
             }
         )
 
-        Spacer(modifier = Modifier.height(20.dp))
+        if (hasConflict) {
+            Text(
+                text = "There are conflicts",
+                style = MaterialTheme.typography.bodySmall,
+                color = ConflictText,
+                modifier = Modifier.padding(top = 8.dp)
+            )
+        }
 
-        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Spacer(modifier = Modifier.height(16.dp))
+
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceEvenly
@@ -127,7 +152,7 @@ fun GameScreen(onBack: () -> Unit) {
                     Button(
                         onClick = { placeNumber(n) },
                         colors = ButtonDefaults.buttonColors(containerColor = QuietPurple),
-                        modifier = Modifier.size(52.dp)
+                        modifier = Modifier.size(50.dp)
                     ) {
                         Text(n.toString())
                     }
@@ -141,7 +166,7 @@ fun GameScreen(onBack: () -> Unit) {
                     Button(
                         onClick = { placeNumber(n) },
                         colors = ButtonDefaults.buttonColors(containerColor = QuietPurple),
-                        modifier = Modifier.size(52.dp)
+                        modifier = Modifier.size(50.dp)
                     ) {
                         Text(n.toString())
                     }
@@ -149,9 +174,9 @@ fun GameScreen(onBack: () -> Unit) {
             }
         }
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(16.dp))
 
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Button(
                 onClick = { pencilMode = !pencilMode },
                 colors = ButtonDefaults.buttonColors(
@@ -170,7 +195,7 @@ fun GameScreen(onBack: () -> Unit) {
         ) {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier.padding(top = 16.dp)
+                modifier = Modifier.padding(top = 20.dp)
             ) {
                 Text(
                     text = "Completed",
