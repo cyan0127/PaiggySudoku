@@ -13,12 +13,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import com.paiggysudoku.ui.AchievementsScreen
+import com.paiggysudoku.ui.DifficultyScreen
 import com.paiggysudoku.ui.GameScreen
 import com.paiggysudoku.ui.HomeScreen
 import com.paiggysudoku.ui.StatsScreen
 import com.paiggysudoku.ui.theme.PaiggySudokuTheme
 
-enum class Screen { Home, Game, Stats, Achievements }
+enum class Screen { Home, Difficulty, Game, Stats, Achievements }
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -27,6 +28,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             var screen by remember { mutableStateOf(Screen.Home) }
             var isDaily by remember { mutableStateOf(true) }
+            var difficulty by remember { mutableStateOf("Medium") }
 
             PaiggySudokuTheme {
                 Surface(
@@ -41,13 +43,21 @@ class MainActivity : ComponentActivity() {
                             },
                             onPractice = {
                                 isDaily = false
-                                screen = Screen.Game
+                                screen = Screen.Difficulty
                             },
                             onStats = { screen = Screen.Stats },
                             onAchievements = { screen = Screen.Achievements }
                         )
+                        Screen.Difficulty -> DifficultyScreen(
+                            onSelect = { diff ->
+                                difficulty = diff
+                                screen = Screen.Game
+                            },
+                            onBack = { screen = Screen.Home }
+                        )
                         Screen.Game -> GameScreen(
                             isDaily = isDaily,
+                            difficulty = difficulty,
                             onBack = { screen = Screen.Home }
                         )
                         Screen.Stats -> StatsScreen(onBack = { screen = Screen.Home })
