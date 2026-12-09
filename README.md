@@ -20,7 +20,7 @@ Dedicated to a beloved Border Collie.
 - [x] Rounded number pad + action buttons
 - [x] Pencil marks (3×3 mini grid)
 - [x] Polished statistics (with average time)
-- [x] Polished achievements screen
+- [x] Expanded achievements (10 items)
 - [x] Custom fonts placeholder
 - [x] Timer with Pause
 - [x] Subtle completion animation
@@ -28,6 +28,11 @@ Dedicated to a beloved Border Collie.
 - [x] Logo ready in `logo/PaiggySudoku.png`
 - [ ] Set logo as launcher icon (use Image Asset)
 - [ ] Further polish
+
+## Achievements
+- First Step / Three in a Row / Week of Quiet / Two Weeks
+- Ten / Twenty-Five / Fifty / Hundred puzzles
+- Quick Mind (under 5 min) / Patient (1 hour total)
 
 ## Features
 - Fully offline (no INTERNET permission)
@@ -37,7 +42,7 @@ Dedicated to a beloved Border Collie.
 - Rounded buttons throughout
 - Timer with Pause
 - Subtle completion animation
-- Statistics (with average time) & Achievements
+- Statistics & Achievements
 
 ## Build
 1. Clone the repo
