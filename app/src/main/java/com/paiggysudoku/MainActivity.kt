@@ -26,6 +26,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             var screen by remember { mutableStateOf(Screen.Home) }
+            var isDaily by remember { mutableStateOf(true) }
 
             PaiggySudokuTheme {
                 Surface(
@@ -34,11 +35,21 @@ class MainActivity : ComponentActivity() {
                 ) {
                     when (screen) {
                         Screen.Home -> HomeScreen(
-                            onPlay = { screen = Screen.Game },
+                            onPlayDaily = {
+                                isDaily = true
+                                screen = Screen.Game
+                            },
+                            onPractice = {
+                                isDaily = false
+                                screen = Screen.Game
+                            },
                             onStats = { screen = Screen.Stats },
                             onAchievements = { screen = Screen.Achievements }
                         )
-                        Screen.Game -> GameScreen(onBack = { screen = Screen.Home })
+                        Screen.Game -> GameScreen(
+                            isDaily = isDaily,
+                            onBack = { screen = Screen.Home }
+                        )
                         Screen.Stats -> StatsScreen(onBack = { screen = Screen.Home })
                         Screen.Achievements -> AchievementsScreen(onBack = { screen = Screen.Home })
                     }
