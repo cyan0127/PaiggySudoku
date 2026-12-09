@@ -6,13 +6,17 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -32,6 +36,16 @@ fun HomeScreen(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        // Subtle decorative circle
+        Surface(
+            modifier = Modifier
+                .size(72.dp)
+                .clip(CircleShape),
+            color = QuietPurple.copy(alpha = 0.15f)
+        ) {}
+
+        Spacer(modifier = Modifier.height(24.dp))
+
         Text(
             text = "PaiggySudoku",
             style = MaterialTheme.typography.displayLarge,
@@ -42,28 +56,35 @@ fun HomeScreen(
             style = MaterialTheme.typography.headlineMedium,
             color = MaterialTheme.colorScheme.primary,
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = 16.dp)
+            modifier = Modifier.padding(top = 12.dp)
         )
 
-        Spacer(modifier = Modifier.height(48.dp))
+        Spacer(modifier = Modifier.height(56.dp))
 
         Button(
             onClick = onPlay,
-            colors = ButtonDefaults.buttonColors(containerColor = QuietPurple)
+            colors = ButtonDefaults.buttonColors(containerColor = QuietPurple),
+            modifier = Modifier.padding(horizontal = 8.dp)
         ) {
-            Text("Play Daily")
+            Text("Play Daily", modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
         }
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        Button(onClick = onStats) {
-            Text("Statistics")
+        Button(
+            onClick = onStats,
+            modifier = Modifier.padding(horizontal = 8.dp)
+        ) {
+            Text("Statistics", modifier = Modifier.padding(horizontal = 12.dp))
         }
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        Button(onClick = onAchievements) {
-            Text("Achievements")
+        Button(
+            onClick = onAchievements,
+            modifier = Modifier.padding(horizontal = 8.dp)
+        ) {
+            Text("Achievements", modifier = Modifier.padding(horizontal = 8.dp))
         }
     }
 }
