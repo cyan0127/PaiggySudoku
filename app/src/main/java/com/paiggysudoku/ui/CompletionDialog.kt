@@ -10,11 +10,13 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -24,7 +26,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
-import com.paiggysudoku.ui.theme.QuietPurple
 
 @Composable
 fun CompletionDialog(
@@ -40,9 +41,11 @@ fun CompletionDialog(
         label = "dialogAlpha"
     )
 
-    androidx.compose.runtime.LaunchedEffect(Unit) {
+    LaunchedEffect(Unit) {
         visible = true
     }
+
+    val accent = MaterialTheme.colorScheme.primary
 
     Dialog(onDismissRequest = onDismiss) {
         Card(
@@ -64,7 +67,7 @@ fun CompletionDialog(
                 Text(
                     "Completed",
                     style = MaterialTheme.typography.headlineMedium,
-                    color = QuietPurple
+                    color = accent
                 )
 
                 Spacer(modifier = Modifier.height(8.dp))
@@ -86,13 +89,13 @@ fun CompletionDialog(
                     Text(
                         "New achievements",
                         style = MaterialTheme.typography.bodyMedium,
-                        color = QuietPurple.copy(alpha = 0.8f)
+                        color = accent.copy(alpha = 0.8f)
                     )
                     newAchievements.forEach { title ->
                         Text(
                             "· $title",
                             style = MaterialTheme.typography.bodySmall,
-                            color = QuietPurple
+                            color = accent
                         )
                     }
                 }
@@ -101,9 +104,10 @@ fun CompletionDialog(
 
                 Button(
                     onClick = onDismiss,
-                    shape = RoundedCornerShape(12.dp)
+                    colors = ButtonDefaults.buttonColors(containerColor = accent),
+                    shape = RoundedCornerShape(14.dp)
                 ) {
-                    Text("Continue", modifier = Modifier.padding(horizontal = 16.dp))
+                    Text("Continue", modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp))
                 }
             }
         }
