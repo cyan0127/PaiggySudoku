@@ -8,22 +8,22 @@ Dedicated to a beloved Border Collie.
 
 ## Theme
 - Light: `#F7F3EB` background + `#7B6B9A` accent
-- Dark: `#1C1820` background + softer purple
+- Dark: `#1C1820` background + softer purple (board lines adapted)
 - Fonts: Literata (titles), DM Sans (UI) — place .ttf files in `app/src/main/res/font/`
 
 ## Current Status
 - [x] Project skeleton (Kotlin + Jetpack Compose)
-- [x] Light + Dark theme
+- [x] Light + Dark theme (board adapts)
 - [x] Home screen (refined decoration + rounded buttons)
 - [x] Daily puzzle + Practice mode (with difficulty)
 - [x] Board with thinner lines, smart highlighting + conflict
 - [x] Rounded number pad + action buttons
 - [x] Pencil marks (3×3 mini grid)
-- [x] Polished statistics (with average time)
+- [x] Polished statistics (with average time + hard count)
 - [x] Achievements (12 items)
 - [x] Settings screen (dark mode, conflicts, pencil)
 - [x] Mistake counting
-- [x] Detailed completion dialog
+- [x] Completion dialog with fade-in
 - [x] Timer with Pause
 - [x] Logo ready in `logo/PaiggySudoku.png`
 - [ ] Set logo as launcher icon (use Image Asset)
@@ -40,7 +40,7 @@ Dedicated to a beloved Border Collie.
 - Rounded buttons throughout
 - Timer with Pause
 - Completion dialog (time, mistakes, new achievements)
-- Statistics & Achievements & Settings
+- Statistics (including hard completions) & Achievements & Settings
 
 ## Build
 1. Clone the repo
