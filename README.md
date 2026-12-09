@@ -16,8 +16,8 @@ Dedicated to a beloved Border Collie.
 - [x] Theme colors locked
 - [x] Home screen with slogan
 - [x] Daily puzzle generation (date-seeded)
-- [x] Playable board with smart highlighting
-- [x] Number pad, undo, erase
+- [x] Playable board with smart highlighting + conflict detection
+- [x] Number pad (two-row layout), undo, erase
 - [x] Pencil marks mode
 - [x] Statistics (DataStore ready)
 - [x] Achievements system
@@ -30,6 +30,7 @@ Dedicated to a beloved Border Collie.
 - Fully offline (no INTERNET permission)
 - Daily puzzles
 - Smart row/column/box + same-number highlighting
+- Conflict highlighting (soft red)
 - Pencil marks
 - Undo / Erase
 - Timer
