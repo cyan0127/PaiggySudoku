@@ -84,7 +84,7 @@ fun SudokuBoard(
         modifier = Modifier
             .fillMaxWidth()
             .aspectRatio(1f)
-            .border(2.dp, QuietPurple)
+            .border(1.5.dp, QuietPurple.copy(alpha = 0.6f))
     ) {
         for (r in 0..8) {
             Row(modifier = Modifier.weight(1f)) {
@@ -102,7 +102,7 @@ fun SudokuBoard(
                     val bg = when {
                         isSelected -> SelectedCell
                         conflict -> ConflictBg
-                        sameNumber -> QuietPurple.copy(alpha = 0.25f)
+                        sameNumber -> QuietPurple.copy(alpha = 0.22f)
                         sameRowColBox -> Highlight
                         else -> Color.Transparent
                     }
@@ -115,7 +115,7 @@ fun SudokuBoard(
                             .fillMaxSize()
                             .background(bg)
                             .border(
-                                width = if (r % 3 == 0 || c % 3 == 0) 1.5.dp else 0.5.dp,
+                                width = if (r % 3 == 0 || c % 3 == 0) 1.2.dp else 0.4.dp,
                                 color = GridLine
                             )
                             .clickable { onCellClick(r, c) },
