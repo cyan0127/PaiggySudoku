@@ -31,8 +31,8 @@ class GameSnapshotStore(context: Context) {
         val prefs = dataStore.data.first()
         if (prefs[hasKey] != true) return null
         val board = prefs[boardKey] ?: return null
-        if (board.length != 81) return null
-        return GameSnapshot(
+        // Missing key = current layout written before schema tagging.
+        val snapshot = GameSnapshot(
             schemaVersion = prefs[schemaKey] ?: SCHEMA_VERSION,
             isDaily = prefs[isDailyKey] ?: false,
             dailyDate = prefs[dailyDateKey],
@@ -43,6 +43,7 @@ class GameSnapshotStore(context: Context) {
             elapsedSeconds = prefs[elapsedKey] ?: 0L,
             mistakes = prefs[mistakesKey] ?: 0
         )
+        return snapshot.takeIf { GameSnapshotValidator.isStructurallyValid(it) }
     }
 
     suspend fun save(snapshot: GameSnapshot) {
