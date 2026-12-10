@@ -34,7 +34,7 @@ fun CompletionDialog(
     timeText: String,
     mistakes: Int,
     newAchievements: List<String>,
-    onDismiss: () -> Unit
+    onFinished: () -> Unit
 ) {
     var visible by remember { mutableStateOf(false) }
     val alpha by animateFloatAsState(
@@ -49,7 +49,7 @@ fun CompletionDialog(
 
     val accent = MaterialTheme.colorScheme.primary
 
-    Dialog(onDismissRequest = onDismiss) {
+    Dialog(onDismissRequest = onFinished) {
         Card(
             modifier = Modifier
                 .fillMaxWidth()
@@ -105,12 +105,12 @@ fun CompletionDialog(
                 Spacer(modifier = Modifier.height(16.dp))
 
                 Button(
-                    onClick = onDismiss,
+                    onClick = onFinished,
                     colors = ButtonDefaults.buttonColors(containerColor = accent),
                     shape = RoundedCornerShape(14.dp)
                 ) {
                     Text(
-                        stringResource(R.string.continue_btn),
+                        stringResource(R.string.back_to_home),
                         modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp)
                     )
                 }

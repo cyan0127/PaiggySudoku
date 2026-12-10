@@ -68,10 +68,48 @@ object SudokuEngine {
         return true
     }
 
+    /** True when every cell is filled (not necessarily a valid solution). */
     fun isComplete(board: Array<IntArray>): Boolean {
         for (r in 0..8) {
             for (c in 0..8) {
                 if (board[r][c] == 0) return false
+            }
+        }
+        return true
+    }
+
+    /**
+     * Quick-play board for QA: keep the same solution, but leave only one empty
+     * cell in each 3×3 box (nine empties total). Filled cells become givens.
+     */
+    fun makeTestPuzzle(puzzle: SudokuPuzzle, seed: Long): SudokuPuzzle {
+        val random = Random(seed xor 0x7E5710DEL)
+        val board = puzzle.solution.map { it.copyOf() }.toTypedArray()
+        for (boxRow in 0..2) {
+            for (boxCol in 0..2) {
+                val cells = buildList {
+                    for (r in 0..2) {
+                        for (c in 0..2) {
+                            add((boxRow * 3 + r) to (boxCol * 3 + c))
+                        }
+                    }
+                }
+                val (emptyRow, emptyCol) = cells.random(random)
+                board[emptyRow][emptyCol] = 0
+            }
+        }
+        return SudokuPuzzle(
+            board = board,
+            solution = puzzle.solution.map { it.copyOf() }.toTypedArray(),
+            difficulty = puzzle.difficulty
+        )
+    }
+
+    /** True when the board matches the puzzle's unique solution. */
+    fun isSolved(board: Array<IntArray>, solution: Array<IntArray>): Boolean {
+        for (r in 0..8) {
+            for (c in 0..8) {
+                if (board[r][c] != solution[r][c]) return false
             }
         }
         return true

@@ -58,8 +58,10 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.paiggysudoku.R
 import com.paiggysudoku.data.Achievements
+import com.paiggysudoku.data.GameSession
 import com.paiggysudoku.data.GameSnapshotRepository
 import com.paiggysudoku.data.StatsRepository
+import com.paiggysudoku.sudoku.PencilMarks
 import com.paiggysudoku.sudoku.SudokuEngine
 import com.paiggysudoku.ui.theme.ConflictText
 import com.paiggysudoku.ui.theme.QuietPurple
@@ -72,32 +74,53 @@ fun GameScreen(
     onBack: () -> Unit
 ) {
     val context = LocalContext.current
-    val session = remember(isDaily, difficulty) {
-        GameSnapshotRepository.startSession(isDaily, difficulty)
+    val testMode = Settings.testMode
+    val discardProgressOnExit = Settings.discardProgressOnExit
+    val session = remember(isDaily, difficulty, testMode) {
+        if (testMode) {
+            val base = GameSnapshotRepository.startSession(
+                isDaily = isDaily,
+                difficulty = difficulty,
+                allowRestore = false
+            )
+            val testPuzzle = SudokuEngine.makeTestPuzzle(base.puzzle, base.seed)
+            GameSession(
+                puzzle = testPuzzle,
+                seed = base.seed,
+                board = testPuzzle.board.map { it.copyOf() }.toTypedArray(),
+                marks = PencilMarks(),
+                elapsedSeconds = 0L,
+                mistakes = 0,
+                restored = false
+            )
+        } else {
+            GameSnapshotRepository.startSession(isDaily, difficulty)
+        }
     }
     val puzzle = session.puzzle
     val seed = session.seed
-    var board by remember { mutableStateOf(session.board) }
-    var selectedRow by remember { mutableStateOf(-1) }
-    var selectedCol by remember { mutableStateOf(-1) }
-    var pencilMode by remember { mutableStateOf(false) }
-    var paused by remember { mutableStateOf(false) }
-    val pencilMarks = remember { session.marks }
-    var pencilRevision by remember { mutableStateOf(0) }
-    val history = remember { mutableListOf<HistoryEntry>() }
-    var completed by remember { mutableStateOf(false) }
-    var showDialog by remember { mutableStateOf(false) }
-    var showExitConfirm by remember { mutableStateOf(false) }
-    var showResetConfirm by remember { mutableStateOf(false) }
-    var elapsedSeconds by remember { mutableStateOf(session.elapsedSeconds) }
-    var mistakes by remember { mutableStateOf(session.mistakes) }
-    var newAchievements by remember { mutableStateOf<List<String>>(emptyList()) }
-    var checkedWrong by remember { mutableStateOf(setOf<Pair<Int, Int>>()) }
+    var board by remember(session) { mutableStateOf(session.board) }
+    var selectedRow by remember(session) { mutableStateOf(-1) }
+    var selectedCol by remember(session) { mutableStateOf(-1) }
+    var pencilMode by remember(session) { mutableStateOf(false) }
+    var paused by remember(session) { mutableStateOf(false) }
+    val pencilMarks = remember(session) { session.marks }
+    var pencilRevision by remember(session) { mutableStateOf(0) }
+    val history = remember(session) { mutableListOf<HistoryEntry>() }
+    var completed by remember(session) { mutableStateOf(false) }
+    var showDialog by remember(session) { mutableStateOf(false) }
+    var showExitConfirm by remember(session) { mutableStateOf(false) }
+    var showResetConfirm by remember(session) { mutableStateOf(false) }
+    var elapsedSeconds by remember(session) { mutableStateOf(session.elapsedSeconds) }
+    var mistakes by remember(session) { mutableStateOf(session.mistakes) }
+    var newAchievements by remember(session) { mutableStateOf<List<String>>(emptyList()) }
+    var checkedWrong by remember(session) { mutableStateOf(setOf<Pair<Int, Int>>()) }
     val haptics = rememberAppHaptics()
     val lifecycleOwner = LocalLifecycleOwner.current
 
     fun saveProgress() {
-        if (completed) return
+        // Test mode must not write or clear the normal snapshot.
+        if (completed || testMode || discardProgressOnExit) return
         GameSnapshotRepository.save(
             isDaily = isDaily,
             difficulty = difficulty,
@@ -129,11 +152,16 @@ fun GameScreen(
     }
 
     fun requestExit() {
-        if (completed) {
-            onBack()
-        } else {
-            saveProgress()
-            showExitConfirm = true
+        when {
+            completed || testMode -> onBack()
+            discardProgressOnExit -> {
+                GameSnapshotRepository.clear()
+                onBack()
+            }
+            else -> {
+                saveProgress()
+                showExitConfirm = true
+            }
         }
     }
 
@@ -192,8 +220,10 @@ fun GameScreen(
     }
 
     fun placeNumber(n: Int) {
-        if (paused || selectedRow < 0 || selectedCol < 0) return
+        if (completed || paused || selectedRow < 0 || selectedCol < 0) return
         if (puzzle.board[selectedRow][selectedCol] != 0) return
+        // Digits that already appear 9 times are exhausted — do not place or note them.
+        if (n in 1..9 && remainingCount(n) == 0) return
         val row = selectedRow
         val col = selectedCol
         checkedWrong = checkedWrong - (row to col)
@@ -243,7 +273,7 @@ fun GameScreen(
     }
 
     fun undo() {
-        if (paused || history.isEmpty()) return
+        if (completed || paused || history.isEmpty()) return
         val entry = history.removeAt(history.lastIndex)
         board = entry.board
         pencilMarks.restore(entry.marks)
@@ -252,6 +282,7 @@ fun GameScreen(
     }
 
     fun resetPuzzle() {
+        if (completed) return
         board = puzzle.board.map { it.copyOf() }.toTypedArray()
         pencilMarks.clearAll()
         pencilRevision++
@@ -265,6 +296,7 @@ fun GameScreen(
     }
 
     fun checkBoard() {
+        if (completed || paused) return
         val wrong = mutableSetOf<Pair<Int, Int>>()
         var filled = 0
         for (r in 0..8) {
@@ -284,21 +316,25 @@ fun GameScreen(
         }
     }
 
-    LaunchedEffect(board) {
-        if (!completed && !paused && SudokuEngine.isComplete(board)) {
-            val before = Achievements.check(StatsRepository.stats.value)
-                .filter { it.unlocked }.map { it.id }.toSet()
+    LaunchedEffect(board, paused) {
+        if (!completed && !paused && SudokuEngine.isSolved(board, puzzle.solution)) {
             completed = true
-            GameSnapshotRepository.clear()
-            StatsRepository.onPuzzleCompleted(
-                elapsedSeconds,
-                isHard = !isDaily && difficulty == DifficultyKeys.Hard
-            )
-            val after = Achievements.check(StatsRepository.stats.value)
-                .filter { it.unlocked }
-            newAchievements = after
-                .filter { it.id !in before }
-                .map { context.getString(it.titleRes) }
+            if (!testMode) {
+                GameSnapshotRepository.clear()
+                val before = Achievements.check(StatsRepository.stats.value)
+                    .filter { it.unlocked }.map { it.id }.toSet()
+                StatsRepository.onPuzzleCompleted(
+                    elapsedSeconds,
+                    isHard = !isDaily && difficulty == DifficultyKeys.Hard
+                )
+                val after = Achievements.check(StatsRepository.stats.value)
+                    .filter { it.unlocked }
+                newAchievements = after
+                    .filter { it.id !in before }
+                    .map { context.getString(it.titleRes) }
+            } else {
+                newAchievements = emptyList()
+            }
             showDialog = true
         }
     }
@@ -307,7 +343,12 @@ fun GameScreen(
     val seconds = elapsedSeconds % 60
     val timeText = "%02d:%02d".format(minutes, seconds)
     val hasConflict = hasAnyConflict()
-    val title = if (isDaily) stringResource(R.string.daily) else difficultyLabel(difficulty)
+    val baseTitle = if (isDaily) stringResource(R.string.daily) else difficultyLabel(difficulty)
+    val title = if (testMode) {
+        "$baseTitle · ${stringResource(R.string.test_mode_badge)}"
+    } else {
+        baseTitle
+    }
     val isDarkTheme = resolveAppDarkTheme()
 
     Column(
@@ -331,7 +372,7 @@ fun GameScreen(
                         )
                     )
                     CircleIconButton(
-                        onClick = { paused = !paused },
+                        onClick = { if (!completed) paused = !paused },
                         icon = if (paused) Icons.Filled.PlayArrow else Icons.Filled.Pause,
                         contentDescription = stringResource(
                             if (paused) R.string.resume else R.string.pause
@@ -397,8 +438,10 @@ fun GameScreen(
                     pencilMarks = pencilMarks,
                     checkedWrong = checkedWrong,
                     onCellClick = { r, c ->
-                        selectedRow = r
-                        selectedCol = c
+                        if (!completed) {
+                            selectedRow = r
+                            selectedCol = c
+                        }
                     }
                 )
             }
@@ -418,33 +461,33 @@ fun GameScreen(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .alpha(if (paused) 0.45f else 1f),
+                .alpha(if (paused || completed) 0.45f else 1f),
             horizontalArrangement = Arrangement.SpaceEvenly
         ) {
             LabeledAction(
                 icon = Icons.AutoMirrored.Filled.Undo,
                 label = stringResource(R.string.undo),
-                onClick = { if (!paused) undo() }
+                onClick = { if (!completed && !paused) undo() }
             )
             LabeledAction(
                 icon = Icons.AutoMirrored.Filled.Backspace,
                 label = stringResource(R.string.erase),
-                onClick = { if (!paused && selectedRow >= 0) placeNumber(0) }
+                onClick = { if (!completed && !paused && selectedRow >= 0) placeNumber(0) }
             )
             LabeledAction(
                 icon = Icons.Filled.Refresh,
                 label = stringResource(R.string.reset),
-                onClick = { if (!paused) showResetConfirm = true }
+                onClick = { if (!completed && !paused) showResetConfirm = true }
             )
             LabeledAction(
                 icon = Icons.Filled.Check,
                 label = stringResource(R.string.check),
-                onClick = { if (!paused) checkBoard() }
+                onClick = { if (!completed && !paused) checkBoard() }
             )
             LabeledAction(
                 icon = Icons.Filled.Edit,
                 label = stringResource(R.string.notes),
-                onClick = { if (!paused) pencilMode = !pencilMode },
+                onClick = { if (!completed && !paused) pencilMode = !pencilMode },
                 active = pencilMode
             )
         }
@@ -455,7 +498,7 @@ fun GameScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(58.dp)
-                .alpha(if (paused) 0.45f else 1f),
+                .alpha(if (paused || completed) 0.45f else 1f),
             horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             for (n in 1..9) {
@@ -464,7 +507,8 @@ fun GameScreen(
                     number = n,
                     remaining = remaining,
                     notesMode = pencilMode,
-                    onClick = { if (!paused) placeNumber(n) },
+                    enabled = !completed && !paused && remaining > 0,
+                    onClick = { placeNumber(n) },
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxHeight()
@@ -478,7 +522,10 @@ fun GameScreen(
             timeText = timeText,
             mistakes = mistakes,
             newAchievements = newAchievements,
-            onDismiss = { showDialog = false }
+            onFinished = {
+                showDialog = false
+                onBack()
+            }
         )
     }
 
@@ -586,6 +633,7 @@ private fun NumberKey(
     number: Int,
     remaining: Int,
     notesMode: Boolean,
+    enabled: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -621,7 +669,7 @@ private fun NumberKey(
                     )
                 }
             )
-            .clickable(onClick = onClick)
+            .clickable(enabled = enabled, onClick = onClick)
     ) {
         Text(
             text = number.toString(),
