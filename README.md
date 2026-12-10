@@ -3,10 +3,21 @@
 Quiet offline Sudoku app.
 
 **Slogan:** Remembering a clever heart.  
-**Version:** 0.1.1 (based on upstream 0.1.0)  
-**License:** MIT (code) — see [ASSETS.md](ASSETS.md) for logo / memorial imagery
+**Version:** 0.1.2  
+**License:** MIT (code) — see [ASSETS.md](ASSETS.md) for logo / memorial imagery  
+**Release:** [v0.1.2](https://github.com/cyan0127/PaiggySudoku/releases/tag/v0.1.2)
 
 Dedicated to a beloved Border Collie.
+
+## What’s new in 0.1.2
+
+Gameplay correctness and save robustness on top of 0.1.1:
+
+- **Completion:** a board must match the puzzle solution before it counts as solved
+- **Generation:** practice / daily puzzles are uniqueness-checked (exactly one solution)
+- **Streaks:** daily streak advances by calendar day, not by puzzle completion count
+- **Saves:** snapshots are structurally validated on restore; load path has a schema migration entry point (schema still v1)
+- **QA / repo:** on-device checklist (`docs/DEVICE_QA.md`), issue templates, core unit tests for engine / codec / migrations
 
 ## What’s new in 0.1.1
 
@@ -30,7 +41,7 @@ Playable polish and persistence on top of the 0.1.0 core:
 
 ## Status
 
-**0.1.1 — ready for multi-day device testing** and further UI iteration.
+**0.1.2 — tagged test build** for multi-day device soak and further UI iteration.
 
 ### Core (from 0.1.0)
 
@@ -48,6 +59,13 @@ Playable polish and persistence on top of the 0.1.0 core:
 - [x] Haptics, Check / Reset, peer note auto-clear
 - [x] Launcher icon + home logo
 - [x] Hidden debug panel (tap version 5× in Settings): copy seed/board, export save JSON
+
+### Added / improved in 0.1.2
+
+- [x] Solution-matched completion + unique puzzle generation
+- [x] Calendar-day streak counting
+- [x] Snapshot validation + schema migration entry point on load
+- [x] Core JVM unit tests (engine, codec, migrations)
 - [ ] Longer soak testing (daily continue, prefs across restarts)
 - [ ] Further UI adjustments as needed
 
@@ -80,6 +98,8 @@ Three Preferences DataStores (`schema_version` = 1):
 | `game_snapshot` | In-progress board, marks, timer, mistakes, daily date / seed |
 
 Language and appearance also persist (SharedPreferences).
+
+On load, `game_snapshot` is migrated by schema version (untagged legacy → v1) and then structurally validated; failed loads leave the stored blob untouched.
 
 ## Tech
 
