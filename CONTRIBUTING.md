@@ -6,6 +6,8 @@ Thanks for your interest in PaiggySudoku.
 
 We use **GitHub Flow**. See [docs/GITHUB_FLOW.md](docs/GITHUB_FLOW.md) for branch names, PR habits, tagging, and releases.
 
+On-device verification checklists for open fix work live in [docs/DEVICE_QA.md](docs/DEVICE_QA.md).
+
 Short version:
 
 1. Branch from `main` (`feat/…`, `fix/…`, `docs/…`, `chore/…`)
