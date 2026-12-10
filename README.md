@@ -96,6 +96,8 @@ Language and appearance also persist (SharedPreferences).
 
 - [CONTRIBUTING.md](CONTRIBUTING.md) — how to contribute  
 - [docs/GITHUB_FLOW.md](docs/GITHUB_FLOW.md) — branch / PR / tag / release rules  
+- [docs/DEVICE_QA.md](docs/DEVICE_QA.md) — on-device QA checklists for open fix PRs  
+
 - `ICON_NOTE.md` — launcher icon notes  
 - `docs/FONT_README.md` — optional fonts  
 - `docs/DARK_LOGO.md` — drop in `logo_paiggy_dark.png` for night splash / home  
