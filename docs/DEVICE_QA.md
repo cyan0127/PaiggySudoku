@@ -27,8 +27,8 @@ Goal: every generated puzzle keeps exactly one solution; generation stays usable
 
 ### Notes for the tester
 
-- Timed generation numbers may also be filled in by the agent from a scripted run; compare with what you feel on device.
-- If Hard exceeds ~3s cold start, record the device model and approximate time in the PR.
+- JVM smoke timing on the #10 branch (5 seeds each): Easy ~6 ms / 38 empties, Medium ~1 ms / 46, Hard ~11 ms / 52 — all unique. Compare with what you feel on device.
+- If Hard exceeds ~3s cold start on phone, record the device model and approximate time in the PR.
 
 ---
 
