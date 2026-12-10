@@ -15,6 +15,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.paiggysudoku.data.GameSnapshotRepository
 import com.paiggysudoku.data.StatsRepository
 import com.paiggysudoku.ui.AchievementsScreen
@@ -37,6 +38,7 @@ enum class Screen { Home, Difficulty, Game, Stats, Achievements, Settings, Langu
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        installSplashScreen()
         AppLocaleController.init(this)
         AppThemeController.init(this)
         Settings.init(this)

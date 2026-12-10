@@ -2,6 +2,7 @@ package com.paiggysudoku.ui
 
 import android.content.Context
 import android.content.res.Configuration
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -35,6 +36,7 @@ object AppThemeController {
         initialized = true
         val prefs = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         mode = AppThemeMode.fromStorage(prefs.getString(KEY, AppThemeMode.System.storageKey))
+        applyNightMode()
     }
 
     fun set(context: Context, mode: AppThemeMode) {
@@ -45,6 +47,7 @@ object AppThemeController {
             .edit()
             .putString(KEY, mode.storageKey)
             .apply()
+        applyNightMode()
     }
 
     /** In-game sun/moon: flip between explicit Light and Dark. */
@@ -60,6 +63,22 @@ object AppThemeController {
         }
         AppThemeMode.Light -> false
         AppThemeMode.Dark -> true
+    }
+
+    /**
+     * Keeps Android resource night qualifiers (splash, launcher adaptive icon) aligned
+     * with in-app Appearance. Launcher icons still only refresh when the system/launcher
+     * reloads them — usually after a dark-mode change or reinstall/reboot.
+     */
+    private fun applyNightMode() {
+        val nightMode = when (mode) {
+            AppThemeMode.System -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+            AppThemeMode.Light -> AppCompatDelegate.MODE_NIGHT_NO
+            AppThemeMode.Dark -> AppCompatDelegate.MODE_NIGHT_YES
+        }
+        if (AppCompatDelegate.getDefaultNightMode() != nightMode) {
+            AppCompatDelegate.setDefaultNightMode(nightMode)
+        }
     }
 }
 
