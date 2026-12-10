@@ -24,14 +24,24 @@ object SudokuEngine {
             else -> 46
         }
 
-        val positions = (0 until 81).shuffled(random).take(cellsToRemove)
+        // Try removals in random order; keep a removal only while the puzzle
+        // still has exactly one solution. May remove fewer than the target
+        // when uniqueness cannot be preserved for further empties.
+        var removed = 0
+        val positions = (0 until 81).shuffled(random)
         for (pos in positions) {
+            if (removed >= cellsToRemove) break
             val r = pos / 9
             val c = pos % 9
+            val saved = board[r][c]
             board[r][c] = 0
+            if (countSolutions(board, limit = 2) == 1) {
+                removed++
+            } else {
+                board[r][c] = saved
+            }
         }
 
-        // Ensure unique solution by restoring if needed (simple approach)
         return SudokuPuzzle(board, solution, difficulty)
     }
 
@@ -115,17 +125,22 @@ object SudokuEngine {
         return true
     }
 
+    /**
+     * Counts solutions up to [limit]. Works on a copy so the caller's board
+     * is never mutated (early exit when limit is reached leaves partial fills).
+     */
     fun countSolutions(board: Array<IntArray>, limit: Int = 2): Int {
+        val work = board.map { it.copyOf() }.toTypedArray()
         var count = 0
         fun solve(): Boolean {
             for (r in 0..8) {
                 for (c in 0..8) {
-                    if (board[r][c] == 0) {
+                    if (work[r][c] == 0) {
                         for (n in 1..9) {
-                            if (isValid(board, r, c, n)) {
-                                board[r][c] = n
+                            if (isValid(work, r, c, n)) {
+                                work[r][c] = n
                                 if (solve()) return true
-                                board[r][c] = 0
+                                work[r][c] = 0
                             }
                         }
                         return false
