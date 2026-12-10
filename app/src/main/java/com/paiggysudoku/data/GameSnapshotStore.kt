@@ -31,9 +31,10 @@ class GameSnapshotStore(context: Context) {
         val prefs = dataStore.data.first()
         if (prefs[hasKey] != true) return null
         val board = prefs[boardKey] ?: return null
-        // Missing key = current layout written before schema tagging.
-        val snapshot = GameSnapshot(
-            schemaVersion = prefs[schemaKey] ?: SCHEMA_VERSION,
+        // Untagged legacy dumps are the first supported layout (v1), not "whatever
+        // SCHEMA_VERSION is today" — that stays correct when we bump past 1.
+        val raw = GameSnapshot(
+            schemaVersion = prefs[schemaKey] ?: GameSnapshotValidator.MIN_SUPPORTED_SCHEMA,
             isDaily = prefs[isDailyKey] ?: false,
             dailyDate = prefs[dailyDateKey],
             difficulty = prefs[difficultyKey] ?: "Medium",
@@ -43,7 +44,8 @@ class GameSnapshotStore(context: Context) {
             elapsedSeconds = prefs[elapsedKey] ?: 0L,
             mistakes = prefs[mistakesKey] ?: 0
         )
-        return snapshot.takeIf { GameSnapshotValidator.isStructurallyValid(it) }
+        val migrated = GameSnapshotMigrations.migrateToCurrent(raw) ?: return null
+        return migrated.takeIf { GameSnapshotValidator.isStructurallyValid(it) }
     }
 
     suspend fun save(snapshot: GameSnapshot) {
