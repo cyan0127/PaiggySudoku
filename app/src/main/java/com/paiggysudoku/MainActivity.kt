@@ -68,6 +68,11 @@ class MainActivity : AppCompatActivity() {
                                     isDaily = false
                                     screen = Screen.Difficulty
                                 },
+                                onQuickTest = {
+                                    isDaily = false
+                                    difficulty = DifficultyKeys.Easy
+                                    screen = Screen.Game
+                                },
                                 onStats = { screen = Screen.Stats },
                                 onAchievements = { screen = Screen.Achievements },
                                 onSettings = { screen = Screen.Settings }

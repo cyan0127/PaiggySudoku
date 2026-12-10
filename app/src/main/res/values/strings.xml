@@ -74,6 +74,7 @@
     <string name="setting_test_mode">Test mode</string>
     <string name="setting_test_mode_sub">One empty cell per box for quick clears; not counted in stats or achievements</string>
     <string name="test_mode_badge">Test mode</string>
+    <string name="home_quick_test">Quick test</string>
     <string name="test_haptic">Test haptic</string>
     <string name="setting_language">Language</string>
     <string name="setting_language_sub">App display language</string>

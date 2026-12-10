@@ -174,12 +174,6 @@ fun SettingsScreen(
                 checked = Settings.discardProgressOnExit,
                 onCheckedChange = { Settings.updateDiscardProgressOnExit(it) }
             )
-            SettingRow(
-                title = stringResource(R.string.setting_test_mode),
-                subtitle = stringResource(R.string.setting_test_mode_sub),
-                checked = Settings.testMode,
-                onCheckedChange = { Settings.updateTestMode(it) }
-            )
 
             Spacer(modifier = Modifier.height(8.dp))
             Button(

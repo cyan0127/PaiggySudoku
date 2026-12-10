@@ -74,6 +74,7 @@
     <string name="setting_test_mode">測試模式</string>
     <string name="setting_test_mode_sub">每宮只留一格可填，方便快速通關；不計入統計與成就</string>
     <string name="test_mode_badge">測試模式</string>
+    <string name="home_quick_test">快速測試</string>
     <string name="test_haptic">測試震動</string>
     <string name="setting_language">語言</string>
     <string name="setting_language_sub">應用程式顯示語言</string>

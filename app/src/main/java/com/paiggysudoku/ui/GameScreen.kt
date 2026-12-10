@@ -118,16 +118,9 @@ fun GameScreen(
     val haptics = rememberAppHaptics()
     val lifecycleOwner = LocalLifecycleOwner.current
 
-    fun shouldPersistProgress(): Boolean =
-        !completed && !testMode && !discardProgressOnExit
-
     fun saveProgress() {
-        if (!shouldPersistProgress()) {
-            if ((testMode || discardProgressOnExit) && !completed) {
-                GameSnapshotRepository.clear()
-            }
-            return
-        }
+        // Test mode must not write or clear the normal snapshot.
+        if (completed || testMode || discardProgressOnExit) return
         GameSnapshotRepository.save(
             isDaily = isDaily,
             difficulty = difficulty,
@@ -159,14 +152,16 @@ fun GameScreen(
     }
 
     fun requestExit() {
-        if (completed) {
-            onBack()
-        } else if (testMode || discardProgressOnExit) {
-            GameSnapshotRepository.clear()
-            onBack()
-        } else {
-            saveProgress()
-            showExitConfirm = true
+        when {
+            completed || testMode -> onBack()
+            discardProgressOnExit -> {
+                GameSnapshotRepository.clear()
+                onBack()
+            }
+            else -> {
+                saveProgress()
+                showExitConfirm = true
+            }
         }
     }
 
@@ -324,10 +319,8 @@ fun GameScreen(
     LaunchedEffect(board, paused) {
         if (!completed && !paused && SudokuEngine.isSolved(board, puzzle.solution)) {
             completed = true
-            GameSnapshotRepository.clear()
-            if (testMode) {
-                newAchievements = emptyList()
-            } else {
+            if (!testMode) {
+                GameSnapshotRepository.clear()
                 val before = Achievements.check(StatsRepository.stats.value)
                     .filter { it.unlocked }.map { it.id }.toSet()
                 StatsRepository.onPuzzleCompleted(
@@ -339,6 +332,8 @@ fun GameScreen(
                 newAchievements = after
                     .filter { it.id !in before }
                     .map { context.getString(it.titleRes) }
+            } else {
+                newAchievements = emptyList()
             }
             showDialog = true
         }

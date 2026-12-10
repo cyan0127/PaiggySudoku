@@ -33,6 +33,7 @@ import com.paiggysudoku.ui.theme.QuietPurple
 fun HomeScreen(
     onPlayDaily: () -> Unit,
     onPractice: () -> Unit,
+    onQuickTest: () -> Unit = {},
     onStats: () -> Unit,
     onAchievements: () -> Unit,
     onSettings: () -> Unit
@@ -41,6 +42,7 @@ fun HomeScreen(
     val menuButtonModifier = Modifier
         .widthIn(max = 280.dp)
         .fillMaxWidth()
+    val showQuickTest = Settings.testMode
 
     Column(
         modifier = Modifier
@@ -91,6 +93,14 @@ fun HomeScreen(
             onClick = onPractice,
             modifier = menuButtonModifier
         )
+        if (showQuickTest) {
+            Spacer(modifier = Modifier.height(10.dp))
+            HomeMenuButton(
+                label = stringResource(R.string.home_quick_test),
+                onClick = onQuickTest,
+                modifier = menuButtonModifier
+            )
+        }
         Spacer(modifier = Modifier.height(10.dp))
         HomeMenuButton(
             label = stringResource(R.string.statistics),

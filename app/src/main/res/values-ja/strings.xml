@@ -74,6 +74,7 @@
     <string name="setting_test_mode">テストモード</string>
     <string name="setting_test_mode_sub">各ブロックに空きマスを1つだけ残して素早く確認。統計・実績には入りません</string>
     <string name="test_mode_badge">テストモード</string>
+    <string name="home_quick_test">クイックテスト</string>
     <string name="test_haptic">振動を試す</string>
     <string name="setting_language">言語</string>
     <string name="setting_language_sub">アプリの表示言語</string>
