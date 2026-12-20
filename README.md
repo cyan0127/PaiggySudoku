@@ -3,11 +3,24 @@
 Quiet offline Sudoku app.
 
 **Slogan:** Remembering a clever heart.  
-**Version:** 0.1.2  
+**Version:** 0.2.0  
 **License:** MIT (code) — see [ASSETS.md](ASSETS.md) for logo / memorial imagery  
-**Release:** [v0.1.2](https://github.com/cyan0127/PaiggySudoku/releases/tag/v0.1.2)
+**Release:** [v0.2.0](https://github.com/cyan0127/PaiggySudoku/releases/tag/v0.2.0)
 
 Dedicated to a beloved Border Collie.
+
+## What’s new in 0.2.0
+
+Light and dark UI refresh on top of 0.1.2:
+
+- **Home:** practice card with an in-place difficulty menu, Start practice, daily challenge kept below, and a compact stats strip
+- **Play:** given digits and player digits are visually distinct; pause overlay covers the board; theme toggle stays available during a game
+- **Appearance:** unified light / dark palette, updated home and splash artwork, and a light launcher icon
+- **Splash:** light and dark launch screens follow the in-app theme, with one recorded system-splash exception when the app is Light and the device is Dark
+- **Test mode:** enabling it shows Quick test on Home; only that session uses the test board, and regular games stay unchanged
+- **Language:** dropdowns and dialogs follow the in-app language
+
+Daily challenge rules and the 12 achievements are unchanged.
 
 ## What’s new in 0.1.2
 
@@ -34,14 +47,14 @@ Playable polish and persistence on top of the 0.1.0 core:
 
 ## Theme
 
-- Light: `#F7F3EB` (warm cream) + `#7B6B9A` (quiet purple)
-- Dark: `#1C1820` background + softer purple
+- Light: `#F7F3EB` (warm cream) + `#6D5D8C` (primary)
+- Dark: `#1C1820` background + `#8E82A8` (primary)
 - Conflict colors adapt to the current theme
-- Fonts: Literata (titles), DM Sans (UI) — optional; see `docs/FONT_README.md`
+- Fonts: system serif / sans-serif; Literata and DM Sans remain optional — see `docs/FONT_README.md`
 
 ## Status
 
-**0.1.2 — tagged test build** for multi-day device soak and further UI iteration.
+**0.2.0 — tagged test build** for the light / dark UI refresh.
 
 ### Core (from 0.1.0)
 
@@ -69,6 +82,13 @@ Playable polish and persistence on top of the 0.1.0 core:
 - [ ] Longer soak testing (daily continue, prefs across restarts)
 - [ ] Further UI adjustments as needed
 
+### Added / improved in 0.2.0
+
+- [x] Light and dark V2 layouts for home, play, pause, stats, achievements, and settings
+- [x] Splash screen and launcher icon refresh
+- [x] Isolated Quick test session
+- [x] In-app language applied inside dropdowns and dialogs
+
 ## Features
 
 - Offline daily + practice Sudoku
@@ -76,6 +96,7 @@ Playable polish and persistence on top of the 0.1.0 core:
 - Appearance & language in Settings
 - Stats, achievements, quiet haptic feedback
 - Resume unfinished daily (and same-difficulty practice) after kill / leave
+- Light and dark splash screens
 
 ## Build
 
@@ -117,9 +138,10 @@ On load, `game_snapshot` is migrated by schema version (untagged legacy → v1) 
 - [CONTRIBUTING.md](CONTRIBUTING.md) — how to contribute  
 - [docs/GITHUB_FLOW.md](docs/GITHUB_FLOW.md) — branch / PR / tag / release rules  
 - [docs/DEVICE_QA.md](docs/DEVICE_QA.md) — on-device QA checklists for open fix PRs  
+- [docs/V2/PaiggySudoku-v0.2.0-ui-spec.md](docs/V2/PaiggySudoku-v0.2.0-ui-spec.md) — 0.2.0 UI specification  
 
 - `ICON_NOTE.md` — launcher icon notes  
 - `docs/FONT_README.md` — optional fonts  
-- `docs/DARK_LOGO.md` — drop in `logo_paiggy_dark.png` for night splash / home  
+- `docs/DARK_LOGO.md` — dark home and splash artwork  
 - `ASSETS.md` — logo & memorial asset terms  
-- Logo source: `logo/PaiggySudoku.png`
+- Logo source: `logo/test/PaiggySudoku.png`
