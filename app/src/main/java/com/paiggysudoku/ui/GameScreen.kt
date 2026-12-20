@@ -47,8 +47,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -63,18 +69,18 @@ import com.paiggysudoku.data.GameSnapshotRepository
 import com.paiggysudoku.data.StatsRepository
 import com.paiggysudoku.sudoku.PencilMarks
 import com.paiggysudoku.sudoku.SudokuEngine
-import com.paiggysudoku.ui.theme.ConflictText
-import com.paiggysudoku.ui.theme.QuietPurple
+import com.paiggysudoku.ui.theme.LocalPaiggyPalette
 import kotlinx.coroutines.delay
+import androidx.compose.foundation.Image
 
 @Composable
 fun GameScreen(
     isDaily: Boolean = true,
     difficulty: String = DifficultyKeys.Medium,
+    testMode: Boolean = false,
     onBack: () -> Unit
 ) {
     val context = LocalContext.current
-    val testMode = Settings.testMode
     val discardProgressOnExit = Settings.discardProgressOnExit
     val session = remember(isDaily, difficulty, testMode) {
         if (testMode) {
@@ -344,13 +350,24 @@ fun GameScreen(
     val seconds = elapsedSeconds % 60
     val timeText = "%02d:%02d".format(minutes, seconds)
     val hasConflict = hasAnyConflict()
-    val baseTitle = if (isDaily) stringResource(R.string.daily) else difficultyLabel(difficulty)
+    val palette = LocalPaiggyPalette.current
+    val conflictColor = palette.conflictText
+    val baseTitle = if (isDaily) {
+        stringResource(R.string.daily)
+    } else {
+        stringResource(R.string.practice_title_fmt, difficultyLabel(difficulty))
+    }
     val title = if (testMode) {
         "$baseTitle · ${stringResource(R.string.test_mode_badge)}"
     } else {
         baseTitle
     }
     val isDarkTheme = resolveAppDarkTheme()
+    val statusText = if (paused) {
+        stringResource(R.string.time_paused_fmt, timeText)
+    } else {
+        stringResource(R.string.time_errors_fmt, timeText, mistakes)
+    }
 
     Column(
         modifier = Modifier
@@ -363,6 +380,9 @@ fun GameScreen(
         ScreenTopBar(
             title = title,
             onBack = { requestExit() },
+            titleSizeSp = 18,
+            subtitle = statusText,
+            subtitleColor = if (hasConflict) conflictColor else MaterialTheme.colorScheme.primary,
             trailing = {
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     CircleIconButton(
@@ -384,67 +404,75 @@ fun GameScreen(
             }
         )
 
-        Text(
-            text = if (paused) {
-                stringResource(R.string.time_paused_fmt, timeText)
-            } else {
-                stringResource(R.string.time_errors_fmt, timeText, mistakes)
-            },
-            style = MaterialTheme.typography.titleMedium,
-            color = if (hasConflict) ConflictText else QuietPurple,
-            modifier = Modifier.padding(bottom = 10.dp)
-        )
-
-        if (paused) {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .aspectRatio(1f)
-                    .clip(RoundedCornerShape(10.dp))
-                    .background(MaterialTheme.colorScheme.background)
-                    .border(2.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.45f), RoundedCornerShape(10.dp))
-                    .clickable { paused = false },
-                contentAlignment = Alignment.Center
-            ) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Surface(
-                        onClick = { paused = false },
-                        shape = CircleShape,
-                        color = MaterialTheme.colorScheme.primary.copy(alpha = 0.16f),
-                        modifier = Modifier.size(88.dp)
-                    ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            Icon(
-                                imageVector = Icons.Filled.Pause,
-                                contentDescription = stringResource(R.string.resume),
-                                tint = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.size(40.dp)
-                            )
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .aspectRatio(1f)
+        ) {
+            if (!paused) {
+                key(pencilRevision) {
+                    SudokuBoard(
+                        board = board,
+                        givenBoard = puzzle.board,
+                        selectedRow = selectedRow,
+                        selectedCol = selectedCol,
+                        pencilMarks = pencilMarks,
+                        checkedWrong = checkedWrong,
+                        onCellClick = { r, c ->
+                            if (!completed) {
+                                selectedRow = r
+                                selectedCol = c
+                            }
                         }
-                    }
-                    Spacer(modifier = Modifier.height(14.dp))
-                    Text(
-                        stringResource(R.string.paused),
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.primary
                     )
                 }
             }
-        } else {
-            key(pencilRevision) {
-                SudokuBoard(
-                    board = board,
-                    selectedRow = selectedRow,
-                    selectedCol = selectedCol,
-                    pencilMarks = pencilMarks,
-                    checkedWrong = checkedWrong,
-                    onCellClick = { r, c ->
-                        if (!completed) {
-                            selectedRow = r
-                            selectedCol = c
+            if (paused) {
+                val pauseShape = RoundedCornerShape(14.dp)
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .clip(pauseShape)
+                        .background(palette.pauseOverlay)
+                        .drawWithContent {
+                            drawContent()
+                            val stroke = 1.dp.toPx()
+                            val inset = stroke / 2f
+                            val radius = (14.dp.toPx() - inset).coerceAtLeast(0f)
+                            drawRoundRect(
+                                color = palette.pauseBorder,
+                                topLeft = Offset(inset, inset),
+                                size = Size(size.width - stroke, size.height - stroke),
+                                cornerRadius = CornerRadius(radius, radius),
+                                style = Stroke(width = stroke)
+                            )
                         }
+                        .clickable { paused = false },
+                    contentAlignment = Alignment.Center
+                ) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Image(
+                            painter = painterResource(
+                                if (isDarkTheme) R.drawable.ic_pause_bowl_dark else R.drawable.ic_pause_bowl
+                            ),
+                            contentDescription = stringResource(R.string.resume),
+                            modifier = Modifier.size(width = 112.dp, height = 84.dp)
+                        )
+                        Spacer(modifier = Modifier.height(14.dp))
+                        Text(
+                            stringResource(R.string.paused),
+                            fontSize = 22.sp,
+                            fontWeight = FontWeight.Medium,
+                            color = MaterialTheme.colorScheme.onBackground
+                        )
+                        Spacer(modifier = Modifier.height(6.dp))
+                        Text(
+                            stringResource(R.string.tap_board_resume),
+                            fontSize = 13.sp,
+                            color = palette.secondaryText
+                        )
                     }
-                )
+                }
             }
         }
 
@@ -452,7 +480,7 @@ fun GameScreen(
             Text(
                 text = stringResource(R.string.conflicts),
                 style = MaterialTheme.typography.bodySmall,
-                color = ConflictText,
+                color = conflictColor,
                 modifier = Modifier.padding(top = 8.dp)
             )
         }
@@ -569,9 +597,9 @@ private fun CircleIconButton(
 ) {
     Surface(
         onClick = onClick,
-        shape = CircleShape,
-        color = if (active) QuietPurple else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f),
-        modifier = Modifier.size(40.dp)
+        shape = RoundedCornerShape(12.dp),
+        color = if (active) MaterialTheme.colorScheme.primary else LocalPaiggyPalette.current.iconButtonFill,
+        modifier = Modifier.size(44.dp)
     ) {
         Box(contentAlignment = Alignment.Center) {
             Icon(

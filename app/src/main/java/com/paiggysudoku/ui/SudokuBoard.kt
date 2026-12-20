@@ -27,13 +27,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.paiggysudoku.sudoku.PencilMarks
 import com.paiggysudoku.ui.theme.ConflictBg
-import com.paiggysudoku.ui.theme.ConflictText
 import com.paiggysudoku.ui.theme.DarkConflictBg
-import com.paiggysudoku.ui.theme.DarkConflictText
+import com.paiggysudoku.ui.theme.LocalPaiggyPalette
 
 @Composable
 fun SudokuBoard(
     board: Array<IntArray>,
+    givenBoard: Array<IntArray>,
     selectedRow: Int,
     selectedCol: Int,
     pencilMarks: PencilMarks? = null,
@@ -41,38 +41,23 @@ fun SudokuBoard(
     onCellClick: (Int, Int) -> Unit
 ) {
     val isDark = resolveAppDarkTheme()
-    val rowColTint = if (isDark) {
-        Color(0xFF9B8BB8).copy(alpha = 0.12f)
-    } else {
-        Color(0xFF7B6B9A).copy(alpha = 0.09f)
-    }
-    val boxTint = if (isDark) {
-        Color(0xFF9B8BB8).copy(alpha = 0.08f)
-    } else {
-        Color(0xFF7B6B9A).copy(alpha = 0.06f)
-    }
-    val sameNumberTint = MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)
+    val palette = LocalPaiggyPalette.current
+    val accent = MaterialTheme.colorScheme.primary
+    val rowColTint = accent.copy(alpha = if (isDark) 0.12f else 0.09f)
+    val boxTint = accent.copy(alpha = if (isDark) 0.08f else 0.06f)
+    val sameNumberTint = accent.copy(alpha = 0.14f)
     val notesCellTint = if (isDark) {
         Color(0xFF3A3345)
     } else {
         Color(0xFFEFE8F4)
     }
-    val noteDigitColor = if (isDark) {
-        Color(0xFF9A91AE).copy(alpha = 0.85f)
-    } else {
-        Color(0xFF7B6B9A).copy(alpha = 0.9f)
-    }
+    val noteDigitColor = palette.noteDigit
     val conflictBg = if (isDark) DarkConflictBg else ConflictBg
-    val conflictText = if (isDark) DarkConflictText else ConflictText
-    val textColor = MaterialTheme.colorScheme.onBackground
-    val boxLineColor = MaterialTheme.colorScheme.primary.copy(alpha = if (isDark) 0.75f else 0.65f)
+    val conflictText = palette.conflictText
+    val boxLineColor = accent.copy(alpha = if (isDark) 0.75f else 0.65f)
     val cellLineColor = if (isDark) Color(0xFF5A5164) else Color(0xFFB7A99A)
-    val selectedBorder = MaterialTheme.colorScheme.primary
-    val selectedFill = if (isDark) {
-        Color(0xFF9B8BB8).copy(alpha = 0.16f)
-    } else {
-        Color(0xFF7B6B9A).copy(alpha = 0.12f)
-    }
+    val selectedBorder = accent
+    val selectedFill = accent.copy(alpha = if (isDark) 0.16f else 0.12f)
 
     fun hasConflict(r: Int, c: Int): Boolean {
         val v = board[r][c]
@@ -107,10 +92,10 @@ fun SudokuBoard(
                             if (marks.contains(num)) {
                                 Text(
                                     text = num.toString(),
-                                    fontSize = 9.sp,
-                                    fontWeight = FontWeight.Light,
+                                    fontSize = 10.5.sp,
+                                    fontWeight = FontWeight.Medium,
                                     color = noteDigitColor,
-                                    lineHeight = 10.sp
+                                    lineHeight = 12.sp
                                 )
                             }
                         }
@@ -166,6 +151,7 @@ fun SudokuBoard(
             Row(modifier = Modifier.weight(1f)) {
                 for (c in 0..8) {
                     val value = board[r][c]
+                    val isGiven = givenBoard[r][c] != 0
                     val isSelected = r == selectedRow && c == selectedCol
                     val sameRowCol = selectedRow >= 0 && (r == selectedRow || c == selectedCol)
                     val sameBox = selectedRow >= 0 &&
@@ -188,7 +174,11 @@ fun SudokuBoard(
                         else -> Color.Transparent
                     }
 
-                    val cellTextColor = if (showError) conflictText else textColor
+                    val cellTextColor = when {
+                        showError -> conflictText
+                        isGiven -> palette.givenDigit
+                        else -> palette.playerDigit
+                    }
 
                     Box(
                         modifier = Modifier
@@ -202,7 +192,7 @@ fun SudokuBoard(
                             Text(
                                 text = value.toString(),
                                 fontSize = 22.sp,
-                                fontWeight = FontWeight.Medium,
+                                fontWeight = if (isGiven) FontWeight.Bold else FontWeight.Medium,
                                 color = cellTextColor
                             )
                         } else if (hasNotes) {

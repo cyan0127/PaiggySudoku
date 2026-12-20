@@ -2,15 +2,15 @@ package com.paiggysudoku.ui
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
@@ -24,10 +24,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.unit.sp
 import com.paiggysudoku.R
+import com.paiggysudoku.ui.theme.LocalPaiggyPalette
 
 @Composable
 fun CompletionDialog(
@@ -42,21 +45,26 @@ fun CompletionDialog(
         animationSpec = tween(400),
         label = "dialogAlpha"
     )
+    val palette = LocalPaiggyPalette.current
+    val accent = MaterialTheme.colorScheme.primary
 
     LaunchedEffect(Unit) {
         visible = true
     }
 
-    val accent = MaterialTheme.colorScheme.primary
-
-    Dialog(onDismissRequest = onFinished) {
+    PaiggyDialog(onDismissRequest = onFinished) {
         Card(
             modifier = Modifier
                 .fillMaxWidth()
-                .alpha(alpha),
-            shape = RoundedCornerShape(16.dp),
+                .widthIn(max = 332.dp)
+                .alpha(alpha)
+                .paiggyCard(
+                    shape = RoundedCornerShape(20.dp),
+                    fill = palette.cardSurface
+                ),
+            shape = RoundedCornerShape(20.dp),
             colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.surface
+                containerColor = palette.cardSurface
             )
         ) {
             Column(
@@ -67,53 +75,57 @@ fun CompletionDialog(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Text(
-                    stringResource(R.string.completed),
-                    style = MaterialTheme.typography.headlineMedium,
+                    text = stringResource(R.string.completed),
+                    fontSize = 26.sp,
+                    fontWeight = FontWeight.Medium,
                     color = accent
                 )
 
                 Spacer(modifier = Modifier.height(8.dp))
 
                 Text(
-                    timeText,
-                    style = MaterialTheme.typography.titleLarge,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-
-                Text(
-                    stringResource(R.string.mistakes_fmt, mistakes),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    text = stringResource(R.string.completion_summary_fmt, timeText, mistakes),
+                    fontSize = 15.sp,
+                    color = palette.secondaryText
                 )
 
                 if (newAchievements.isNotEmpty()) {
                     Spacer(modifier = Modifier.height(8.dp))
-                    Text(
-                        stringResource(R.string.new_achievements),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = accent.copy(alpha = 0.8f)
-                    )
-                    newAchievements.forEach { title ->
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(accent.copy(alpha = 0.10f))
+                            .padding(horizontal = 12.dp, vertical = 10.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
                         Text(
-                            "· $title",
-                            style = MaterialTheme.typography.bodySmall,
+                            stringResource(R.string.new_achievements),
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.Medium,
                             color = accent
                         )
+                        newAchievements.forEach { title ->
+                            Text(
+                                "· $title",
+                                fontSize = 13.sp,
+                                color = accent
+                            )
+                        }
                     }
                 }
 
                 Spacer(modifier = Modifier.height(16.dp))
 
-                Button(
+                PaiggyPrimaryButton(
+                    label = stringResource(R.string.back_to_home),
                     onClick = onFinished,
-                    colors = ButtonDefaults.buttonColors(containerColor = accent),
-                    shape = RoundedCornerShape(14.dp)
-                ) {
-                    Text(
-                        stringResource(R.string.back_to_home),
-                        modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp)
-                    )
-                }
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .widthIn(max = 274.dp),
+                    height = 48.dp
+                )
             }
         }
     }

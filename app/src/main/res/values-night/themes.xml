@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.PaiggySudoku" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/window_background_dark</item>
+        <item name="android:windowAnimationStyle">@style/Animation.PaiggySudoku.Fade</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:forceDarkAllowed">false</item>
+    </style>
+
+    <style name="Theme.PaiggySudoku.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/window_background_dark</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_icon_transparent</item>
+        <item name="postSplashScreenTheme">@style/Theme.PaiggySudoku</item>
+        <item name="android:windowBackground">@color/window_background_dark</item>
+        <item name="android:forceDarkAllowed">false</item>
+    </style>
+</resources>

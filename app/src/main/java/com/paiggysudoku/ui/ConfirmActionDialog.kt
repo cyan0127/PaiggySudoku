@@ -8,20 +8,17 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
 import com.paiggysudoku.R
+import com.paiggysudoku.ui.theme.LocalPaiggyPalette
 
 @Composable
 fun ConfirmActionDialog(
@@ -33,14 +30,16 @@ fun ConfirmActionDialog(
     onDismiss: () -> Unit
 ) {
     val resolvedDismiss = dismissLabel ?: stringResource(R.string.cancel)
-    val accent = MaterialTheme.colorScheme.primary
+    val palette = LocalPaiggyPalette.current
 
-    Dialog(onDismissRequest = onDismiss) {
+    PaiggyDialog(onDismissRequest = onDismiss) {
         Card(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(16.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .paiggyCard(shape = RoundedCornerShape(18.dp), fill = palette.cardSurface),
+            shape = RoundedCornerShape(18.dp),
             colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.surface
+                containerColor = palette.cardSurface
             )
         ) {
             Column(
@@ -52,32 +51,30 @@ fun ConfirmActionDialog(
                 Text(
                     title,
                     style = MaterialTheme.typography.headlineSmall,
-                    color = accent
+                    color = MaterialTheme.colorScheme.onBackground
                 )
                 Spacer(modifier = Modifier.height(10.dp))
                 Text(
                     message,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = palette.secondaryText
                 )
                 Spacer(modifier = Modifier.height(20.dp))
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally)
                 ) {
-                    OutlinedButton(
-                        onClick = onDismiss,
-                        shape = RoundedCornerShape(12.dp)
-                    ) {
-                        Text(resolvedDismiss)
-                    }
-                    Button(
+                    PaiggyOutlineButton(
+                        label = confirmLabel,
                         onClick = onConfirm,
-                        colors = ButtonDefaults.buttonColors(containerColor = accent),
-                        shape = RoundedCornerShape(12.dp)
-                    ) {
-                        Text(confirmLabel)
-                    }
+                        modifier = Modifier.weight(1f)
+                    )
+                    PaiggyPrimaryButton(
+                        label = resolvedDismiss,
+                        onClick = onDismiss,
+                        modifier = Modifier.weight(1f),
+                        height = 48.dp
+                    )
                 }
             }
         }
