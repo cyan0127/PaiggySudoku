@@ -14,6 +14,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.window.Dialog
 import java.util.Locale
 
 enum class AppLanguage(val storageKey: String) {
@@ -110,5 +111,19 @@ fun ProvideAppLocale(content: @Composable () -> Unit) {
         key(language) {
             content()
         }
+    }
+}
+
+/**
+ * Dialog and Popup windows reset LocalContext to the Activity, so in-app
+ * language would otherwise fall back to the system locale.
+ */
+@Composable
+fun PaiggyDialog(
+    onDismissRequest: () -> Unit,
+    content: @Composable () -> Unit
+) {
+    Dialog(onDismissRequest = onDismissRequest) {
+        ProvideAppLocale(content)
     }
 }

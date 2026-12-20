@@ -1,7 +1,9 @@
 package com.paiggysudoku.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -14,13 +16,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -39,7 +38,7 @@ import com.paiggysudoku.BuildConfig
 import com.paiggysudoku.R
 import com.paiggysudoku.data.AppPrefs
 import com.paiggysudoku.data.PrefsStore
-import com.paiggysudoku.ui.theme.QuietPurple
+import com.paiggysudoku.ui.theme.LocalPaiggyPalette
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -145,57 +144,71 @@ fun SettingsScreen(
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
         ) {
-            SettingNavRow(
-                title = stringResource(R.string.setting_appearance),
-                subtitle = themeModeDisplayName(AppThemeController.mode),
-                onClick = onOpenAppearance
-            )
-            SettingRow(
-                title = stringResource(R.string.setting_conflicts),
-                subtitle = stringResource(R.string.setting_conflicts_sub),
-                checked = Settings.showConflicts,
-                onCheckedChange = { Settings.updateShowConflicts(it) }
-            )
-            SettingRow(
-                title = stringResource(R.string.setting_auto_clear),
-                subtitle = stringResource(R.string.setting_auto_clear_sub),
-                checked = Settings.autoClearPencil,
-                onCheckedChange = { Settings.updateAutoClearPencil(it) }
-            )
-            SettingRow(
-                title = stringResource(R.string.setting_haptic),
-                subtitle = stringResource(R.string.setting_haptic_sub),
-                checked = Settings.hapticFeedback,
-                onCheckedChange = { Settings.updateHapticFeedback(it) }
-            )
-            SettingRow(
-                title = stringResource(R.string.setting_discard_progress),
-                subtitle = stringResource(R.string.setting_discard_progress_sub),
-                checked = Settings.discardProgressOnExit,
-                onCheckedChange = { Settings.updateDiscardProgressOnExit(it) }
-            )
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .paiggyCard(shape = RoundedCornerShape(16.dp))
+            ) {
+                SettingNavRow(
+                    title = stringResource(R.string.setting_appearance),
+                    value = themeModeDisplayName(AppThemeController.mode),
+                    onClick = onOpenAppearance
+                )
+                SettingsDivider()
+                SettingNavRow(
+                    title = stringResource(R.string.setting_language),
+                    value = languageDisplayName(AppLocaleController.language),
+                    onClick = onOpenLanguage
+                )
+            }
+            Spacer(modifier = Modifier.height(12.dp))
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .paiggyCard(shape = RoundedCornerShape(16.dp))
+            ) {
+                SettingRow(
+                    title = stringResource(R.string.setting_conflicts),
+                    subtitle = stringResource(R.string.setting_conflicts_sub),
+                    checked = Settings.showConflicts,
+                    onCheckedChange = { Settings.updateShowConflicts(it) }
+                )
+                SettingsDivider()
+                SettingRow(
+                    title = stringResource(R.string.setting_auto_clear),
+                    subtitle = stringResource(R.string.setting_auto_clear_sub),
+                    checked = Settings.autoClearPencil,
+                    onCheckedChange = { Settings.updateAutoClearPencil(it) }
+                )
+                SettingsDivider()
+                SettingRow(
+                    title = stringResource(R.string.setting_haptic),
+                    subtitle = stringResource(R.string.setting_haptic_sub),
+                    checked = Settings.hapticFeedback,
+                    onCheckedChange = { Settings.updateHapticFeedback(it) }
+                )
+                SettingsDivider()
+                SettingRow(
+                    title = stringResource(R.string.setting_discard_progress),
+                    subtitle = stringResource(R.string.setting_discard_progress_sub),
+                    checked = Settings.discardProgressOnExit,
+                    onCheckedChange = { Settings.updateDiscardProgressOnExit(it) }
+                )
+            }
 
-            Spacer(modifier = Modifier.height(8.dp))
-            Button(
+            Spacer(modifier = Modifier.height(16.dp))
+            PaiggyPrimaryButton(
+                label = stringResource(R.string.test_haptic),
                 onClick = {
                     val was = Settings.hapticFeedback
                     Settings.updateHapticFeedback(true)
                     haptics.testTick()
                     Settings.updateHapticFeedback(was)
                 },
-                colors = ButtonDefaults.buttonColors(containerColor = QuietPurple),
-                shape = RoundedCornerShape(12.dp),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text(stringResource(R.string.test_haptic))
-            }
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            SettingNavRow(
-                title = stringResource(R.string.setting_language),
-                subtitle = languageDisplayName(AppLocaleController.language),
-                onClick = onOpenLanguage
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(46.dp),
+                height = 46.dp
             )
 
             Spacer(modifier = Modifier.height(28.dp))
@@ -203,7 +216,7 @@ fun SettingsScreen(
             Text(
                 text = stringResource(R.string.settings_version_fmt, BuildConfig.VERSION_NAME),
                 style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                color = LocalPaiggyPalette.current.secondaryText,
                 textAlign = TextAlign.Center,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -227,41 +240,44 @@ fun SettingsScreen(
 }
 
 @Composable
-private fun SettingNavRow(
-    title: String,
-    subtitle: String,
-    onClick: () -> Unit
-) {
-    Card(
+private fun SettingsDivider() {
+    Box(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 6.dp)
-            .clickable(onClick = onClick),
-        shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = QuietPurple.copy(alpha = 0.06f)
-        )
+            .padding(horizontal = 16.dp)
+            .height(1.dp)
+            .background(LocalPaiggyPalette.current.hairline)
+    )
+}
+
+@Composable
+private fun SettingNavRow(
+    title: String,
+    value: String,
+    onClick: () -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 16.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(title, style = MaterialTheme.typography.titleMedium)
-                Text(
-                    subtitle,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-            Icon(
-                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
+        Text(
+            title,
+            style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.weight(1f)
+        )
+        Text(
+            value,
+            style = MaterialTheme.typography.bodyMedium,
+            color = LocalPaiggyPalette.current.secondaryText
+        )
+        Icon(
+            imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+            contentDescription = null,
+            tint = LocalPaiggyPalette.current.secondaryText
+        )
     }
 }
 
@@ -272,34 +288,28 @@ private fun SettingRow(
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit
 ) {
-    Card(
+    Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 6.dp),
-        shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = QuietPurple.copy(alpha = 0.06f)
-        )
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 12.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(title, style = MaterialTheme.typography.titleMedium)
-                Text(
-                    subtitle,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-            Switch(
-                checked = checked,
-                onCheckedChange = onCheckedChange
+        Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
+            Text(title, style = MaterialTheme.typography.titleMedium)
+            Text(
+                subtitle,
+                style = MaterialTheme.typography.bodySmall,
+                color = LocalPaiggyPalette.current.secondaryText
             )
         }
+        Switch(
+            checked = checked,
+            onCheckedChange = onCheckedChange,
+            colors = SwitchDefaults.colors(
+                checkedTrackColor = MaterialTheme.colorScheme.primary,
+                checkedThumbColor = MaterialTheme.colorScheme.onPrimary
+            )
+        )
     }
 }

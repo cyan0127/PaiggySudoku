@@ -15,13 +15,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -29,24 +27,25 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
 import com.paiggysudoku.BuildConfig
 import com.paiggysudoku.R
 import com.paiggysudoku.data.DebugExport
-import com.paiggysudoku.ui.theme.QuietPurple
+import com.paiggysudoku.ui.theme.LocalPaiggyPalette
 
 @Composable
 fun DebugPanelDialog(onDismiss: () -> Unit) {
     val context = LocalContext.current
     val hasSnapshot = DebugExport.hasActiveSnapshot()
-    val accent = MaterialTheme.colorScheme.primary
+    val palette = LocalPaiggyPalette.current
 
-    Dialog(onDismissRequest = onDismiss) {
+    PaiggyDialog(onDismissRequest = onDismiss) {
         Card(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(16.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .paiggyCard(shape = RoundedCornerShape(18.dp), fill = palette.cardSurface),
+            shape = RoundedCornerShape(18.dp),
             colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.surface
+                containerColor = palette.cardSurface
             )
         ) {
             Column(
@@ -59,7 +58,7 @@ fun DebugPanelDialog(onDismiss: () -> Unit) {
                 Text(
                     stringResource(R.string.debug_panel_title),
                     style = MaterialTheme.typography.headlineSmall,
-                    color = accent
+                    color = MaterialTheme.colorScheme.onBackground
                 )
                 Text(
                     stringResource(
@@ -68,7 +67,7 @@ fun DebugPanelDialog(onDismiss: () -> Unit) {
                         BuildConfig.VERSION_CODE
                     ),
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = palette.secondaryText
                 )
 
                 Spacer(modifier = Modifier.height(4.dp))
@@ -87,16 +86,21 @@ fun DebugPanelDialog(onDismiss: () -> Unit) {
                         Text(
                             stringResource(R.string.setting_test_mode_sub),
                             style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                            color = palette.secondaryText
                         )
                     }
                     Switch(
                         checked = Settings.testMode,
-                        onCheckedChange = { Settings.updateTestMode(it) }
+                        onCheckedChange = { Settings.updateTestMode(it) },
+                        colors = SwitchDefaults.colors(
+                            checkedTrackColor = MaterialTheme.colorScheme.primary,
+                            checkedThumbColor = MaterialTheme.colorScheme.onPrimary
+                        )
                     )
                 }
 
-                OutlinedButton(
+                PaiggyOutlineButton(
+                    label = stringResource(R.string.debug_copy_seed),
                     onClick = {
                         val text = DebugExport.seedSummary()
                         if (text.isBlank()) {
@@ -107,13 +111,11 @@ fun DebugPanelDialog(onDismiss: () -> Unit) {
                         }
                     },
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(12.dp),
                     enabled = hasSnapshot
-                ) {
-                    Text(stringResource(R.string.debug_copy_seed))
-                }
+                )
 
-                OutlinedButton(
+                PaiggyOutlineButton(
+                    label = stringResource(R.string.debug_copy_board),
                     onClick = {
                         val text = DebugExport.boardString()
                         if (text.isBlank()) {
@@ -124,13 +126,11 @@ fun DebugPanelDialog(onDismiss: () -> Unit) {
                         }
                     },
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(12.dp),
                     enabled = hasSnapshot
-                ) {
-                    Text(stringResource(R.string.debug_copy_board))
-                }
+                )
 
-                Button(
+                PaiggyPrimaryButton(
+                    label = stringResource(R.string.debug_export_json),
                     onClick = {
                         val json = DebugExport.exportJson()
                         copyText(context, "PaiggySudoku save", json)
@@ -138,19 +138,14 @@ fun DebugPanelDialog(onDismiss: () -> Unit) {
                         shareText(context, json)
                     },
                     modifier = Modifier.fillMaxWidth(),
-                    colors = ButtonDefaults.buttonColors(containerColor = QuietPurple),
-                    shape = RoundedCornerShape(12.dp)
-                ) {
-                    Text(stringResource(R.string.debug_export_json))
-                }
+                    height = 48.dp
+                )
 
-                OutlinedButton(
+                PaiggyOutlineButton(
+                    label = stringResource(R.string.debug_close),
                     onClick = onDismiss,
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(12.dp)
-                ) {
-                    Text(stringResource(R.string.debug_close))
-                }
+                    modifier = Modifier.fillMaxWidth()
+                )
             }
         }
     }
