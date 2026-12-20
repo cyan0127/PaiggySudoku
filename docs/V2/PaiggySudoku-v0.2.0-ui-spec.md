@@ -395,6 +395,15 @@ Figma：https://www.figma.com/design/Qoidkn84sCXgvXwIh16SKT?node-id=7-2
    ```
    `dark` 取 `resolveAppDarkTheme()`，与首页保持一致。
 
+#### G.4 System splash exception
+
+The Compose splash and the in-app UI follow the app theme. The Android system splash has one deliberate exception:
+
+- When the app preference is Light and the system is Dark, the Android system splash follows the system night mode and may briefly appear dark (`#1C1820`).
+- This is intentional. On the OnePlus QA phone, forcing a Light `uiMode` while the system was Dark caused the system to force-dark the light interface.
+- After the Android system splash, the Compose splash and the app UI use the in-app Light theme.
+- An explicit Dark preference still forces night mode, so the system splash stays dark. System continues to follow the system night mode.
+
 ### H. 应用桌面图标（App Launcher Icon）
 
 #### H.1 仓库现状
@@ -445,7 +454,7 @@ Figma：https://www.figma.com/design/Qoidkn84sCXgvXwIh16SKT?node-id=7-2
 - [ ] 退出 / 重置弹窗：「留下」「取消」为实心主按钮，「離開」「重置」为描边按钮。
 - [ ] 通关弹窗按钮为「回首頁」，错误格式统一为「錯誤 N」。
 - [ ] 深色首页 Logo 不再出现亮白圆底。
-- [ ] 启动页：浅色 `#F7F3EB`、深色 `#1C1820`，使用 test 立绘，无圆形裁切、无边框，边缘与背景无缝；应用内手动切换深浅后，启动页与应用主题一致。
+- [ ] 启动页：浅色 `#F7F3EB`、深色 `#1C1820`，使用 test 立绘，无圆形裁切、无边框，边缘与背景无缝；应用内手动切换深浅后，Compose 启动页与应用主题一致。例外见 G.4：应用为浅色且系统为深色时，Android 系统闪屏可以短暂跟随系统深色。
 - [ ] 启动页在 Android 11 及以下与 Android 12+ 上都不再出现旧 Logo 或浅色方底。
 - [ ] 桌面图标已更换为浅色 test Logo，浅色 / 深色模式下一致；圆形、方形遮罩下不被裁切。
 - [ ] 未新增 `res/font/`；每日挑战玩法与成就内容未改动。
