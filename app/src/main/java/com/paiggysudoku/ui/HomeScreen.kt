@@ -6,6 +6,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -87,13 +88,19 @@ fun HomeScreen(
         snapshot = GameSnapshotRepository.peek(),
         today = DailyPuzzle.dateString(today)
     )
+    val dailyDifficulty = difficultyLabel(DifficultyKeys.Medium)
     val dailyAction = stringResource(
-        when (dailyStatus) {
-            DailyCardStatus.Continue -> R.string.daily_continue
-            DailyCardStatus.Done -> R.string.daily_finished
-            DailyCardStatus.Start -> R.string.daily_start
+        if (dailyStatus == DailyCardStatus.Continue) {
+            R.string.daily_continue
+        } else {
+            R.string.daily_start
         }
     )
+    val dailyMeta = if (dailyStatus == DailyCardStatus.Done) {
+        dailyDifficulty
+    } else {
+        stringResource(R.string.daily_status_fmt, dailyDifficulty, dailyAction)
+    }
     val locale = LocalConfiguration.current.locales[0] ?: Locale.getDefault()
     val dateText = remember(locale, today) {
         val pattern = when (locale.language) {
@@ -117,158 +124,162 @@ fun HomeScreen(
             .padding(horizontal = 24.dp, vertical = 8.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Column(
+        BoxWithConstraints(
             modifier = Modifier
                 .weight(1f)
                 .fillMaxWidth()
-                .verticalScroll(rememberScrollState()),
-            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(48.dp),
-                horizontalArrangement = Arrangement.End,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                HomeIconButton(
-                    icon = Icons.Outlined.EmojiEvents,
-                    contentDescription = stringResource(R.string.achievements),
-                    onClick = onAchievements
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                HomeIconButton(
-                    icon = Icons.Outlined.Settings,
-                    contentDescription = stringResource(R.string.settings),
-                    onClick = onSettings
-                )
-            }
-
-            Image(
-                painter = painterResource(
-                    if (dark) R.drawable.logo_paiggy_dark else R.drawable.logo_paiggy
-                ),
-                contentDescription = null,
-                contentScale = ContentScale.Fit,
-                modifier = Modifier.size(184.dp)
-            )
-            Spacer(modifier = Modifier.height(6.dp))
-            Text(
-                text = stringResource(R.string.app_name),
-                fontSize = 32.sp,
-                fontFamily = FontFamily.Serif,
-                color = MaterialTheme.colorScheme.onBackground
-            )
-            Spacer(modifier = Modifier.height(6.dp))
-            Text(
-                text = stringResource(R.string.slogan),
-                fontSize = 18.sp,
-                color = palette.slogan,
-                textAlign = TextAlign.Center
-            )
-            Spacer(modifier = Modifier.height(26.dp))
-
+            val compactHome = maxHeight < 620.dp
+            val logoSize = if (compactHome) 140.dp else 184.dp
+            val practiceTopGap = if (compactHome) 14.dp else 26.dp
             Column(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .paiggyCard(shape = RoundedCornerShape(20.dp))
-                    .padding(21.dp)
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState()),
+                horizontalAlignment = Alignment.CenterHorizontally
             ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(48.dp),
+                    horizontalArrangement = Arrangement.End,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    HomeIconButton(
+                        icon = Icons.Outlined.EmojiEvents,
+                        contentDescription = stringResource(R.string.achievements),
+                        onClick = onAchievements
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    HomeIconButton(
+                        icon = Icons.Outlined.Settings,
+                        contentDescription = stringResource(R.string.settings),
+                        onClick = onSettings
+                    )
+                }
+
+                Image(
+                    painter = painterResource(
+                        if (dark) R.drawable.logo_paiggy_dark else R.drawable.logo_paiggy
+                    ),
+                    contentDescription = null,
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier.size(logoSize)
+                )
+                Spacer(modifier = Modifier.height(6.dp))
                 Text(
-                    text = stringResource(R.string.home_daily_practice),
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.Medium,
+                    text = stringResource(R.string.app_name),
+                    fontSize = 32.sp,
+                    fontFamily = FontFamily.Serif,
                     color = MaterialTheme.colorScheme.onBackground
                 )
-                Spacer(modifier = Modifier.height(12.dp))
-                DifficultyDropdown(
-                    selected = selectedDifficulty,
-                    expanded = difficultyOpen,
-                    onToggle = { difficultyOpen = !difficultyOpen },
-                    onDismiss = { difficultyOpen = false },
-                    onSelect = {
-                        selectedDifficulty = it
-                        difficultyOpen = false
-                    }
+                Spacer(modifier = Modifier.height(6.dp))
+                Text(
+                    text = stringResource(R.string.slogan),
+                    fontSize = 18.sp,
+                    color = palette.slogan,
+                    textAlign = TextAlign.Center
                 )
-                Spacer(modifier = Modifier.height(12.dp))
-                PaiggyPrimaryButton(
-                    label = stringResource(R.string.home_start_practice),
-                    onClick = { onPractice(selectedDifficulty) },
-                    modifier = Modifier.fillMaxWidth(),
-                    height = 54.dp
-                )
-            }
+                Spacer(modifier = Modifier.height(practiceTopGap))
 
-            Spacer(modifier = Modifier.height(12.dp))
-
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 76.dp)
-                    .clip(RoundedCornerShape(18.dp))
-                    .background(palette.dailyFill)
-                    .border(
-                        1.dp,
-                        palette.dailyBorder,
-                        RoundedCornerShape(18.dp)
-                    )
-                    .clickable(onClick = onPlayDaily)
-                    .padding(horizontal = 21.dp, vertical = 12.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .paiggyCard(shape = RoundedCornerShape(20.dp))
+                        .padding(21.dp)
+                ) {
                     Text(
-                        text = stringResource(R.string.play_daily),
-                        fontSize = 16.sp,
+                        text = stringResource(R.string.home_daily_practice),
+                        fontSize = 18.sp,
                         fontWeight = FontWeight.Medium,
                         color = MaterialTheme.colorScheme.onBackground
                     )
-                    Text(
-                        text = "$dateText · ${stringResource(R.string.daily_today_suffix)}",
-                        fontSize = 13.sp,
-                        color = palette.secondaryText
+                    Spacer(modifier = Modifier.height(12.dp))
+                    DifficultyDropdown(
+                        selected = selectedDifficulty,
+                        expanded = difficultyOpen,
+                        onToggle = { difficultyOpen = !difficultyOpen },
+                        onDismiss = { difficultyOpen = false },
+                        onSelect = {
+                            selectedDifficulty = it
+                            difficultyOpen = false
+                        }
                     )
-                    Text(
-                        text = stringResource(
-                            R.string.daily_status_fmt,
-                            difficultyLabel(DifficultyKeys.Medium),
-                            dailyAction
-                        ),
-                        fontSize = 13.sp,
-                        color = palette.secondaryText
-                    )
-                }
-                Box(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(999.dp))
-                        .background(palette.selectedFill)
-                        .padding(horizontal = 10.dp, vertical = 4.dp)
-                ) {
-                    Text(
-                        text = stringResource(
-                            if (dailyDone) R.string.daily_finished else R.string.daily_unfinished
-                        ),
-                        fontSize = 12.sp,
-                        color = MaterialTheme.colorScheme.primary,
-                        fontWeight = FontWeight.Medium
+                    Spacer(modifier = Modifier.height(12.dp))
+                    PaiggyPrimaryButton(
+                        label = stringResource(R.string.home_start_practice),
+                        onClick = { onPractice(selectedDifficulty) },
+                        modifier = Modifier.fillMaxWidth(),
+                        height = 54.dp
                     )
                 }
-                Text(
-                    text = "›",
-                    fontSize = 22.sp,
-                    color = palette.secondaryText,
-                    modifier = Modifier.padding(start = 8.dp)
-                )
-            }
 
-            if (showQuickTest) {
                 Spacer(modifier = Modifier.height(12.dp))
-                PaiggyOutlineButton(
-                    label = stringResource(R.string.home_quick_test),
-                    onClick = onQuickTest,
-                    modifier = Modifier.fillMaxWidth()
-                )
+
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 76.dp)
+                        .clip(RoundedCornerShape(18.dp))
+                        .background(palette.dailyFill)
+                        .border(
+                            1.dp,
+                            palette.dailyBorder,
+                            RoundedCornerShape(18.dp)
+                        )
+                        .clickable(onClick = onPlayDaily)
+                        .padding(horizontal = 21.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(R.string.play_daily),
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.Medium,
+                            color = MaterialTheme.colorScheme.onBackground
+                        )
+                        Text(
+                            text = "$dateText · ${stringResource(R.string.daily_today_suffix)}",
+                            fontSize = 13.sp,
+                            color = palette.secondaryText
+                        )
+                        Text(
+                            text = dailyMeta,
+                            fontSize = 13.sp,
+                            color = palette.secondaryText
+                        )
+                    }
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(999.dp))
+                            .background(palette.selectedFill)
+                            .padding(horizontal = 10.dp, vertical = 4.dp)
+                    ) {
+                        Text(
+                            text = stringResource(
+                                if (dailyDone) R.string.daily_finished else R.string.daily_unfinished
+                            ),
+                            fontSize = 12.sp,
+                            color = MaterialTheme.colorScheme.primary,
+                            fontWeight = FontWeight.Medium
+                        )
+                    }
+                    Text(
+                        text = "›",
+                        fontSize = 22.sp,
+                        color = palette.secondaryText,
+                        modifier = Modifier.padding(start = 8.dp)
+                    )
+                }
+
+                if (showQuickTest) {
+                    Spacer(modifier = Modifier.height(12.dp))
+                    PaiggyOutlineButton(
+                        label = stringResource(R.string.home_quick_test),
+                        onClick = onQuickTest,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
             }
         }
 
