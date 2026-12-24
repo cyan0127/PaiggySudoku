@@ -22,7 +22,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.paiggysudoku.R
 import com.paiggysudoku.ui.theme.DarkAccent
-import com.paiggysudoku.ui.theme.QuietPurple
+import com.paiggysudoku.ui.theme.LightSlogan
 
 @Composable
 fun SplashScreen(dark: Boolean) {
@@ -40,7 +40,7 @@ fun SplashScreen(dark: Boolean) {
                 painter = painterResource(
                     if (dark) R.drawable.logo_paiggy_dark else R.drawable.logo_paiggy
                 ),
-                contentDescription = stringResource(R.string.logo_cd),
+                contentDescription = null,
                 contentScale = ContentScale.Fit,
                 modifier = Modifier.size(232.dp)
             )
@@ -56,7 +56,7 @@ fun SplashScreen(dark: Boolean) {
                 text = stringResource(R.string.slogan),
                 fontFamily = FontFamily.Serif,
                 fontSize = 18.sp,
-                color = if (dark) DarkAccent else QuietPurple
+                color = if (dark) DarkAccent else LightSlogan
             )
         }
     }

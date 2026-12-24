@@ -27,7 +27,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.paiggysudoku.sudoku.PencilMarks
 import com.paiggysudoku.ui.theme.ConflictBg
+import com.paiggysudoku.ui.theme.DarkCellLine
 import com.paiggysudoku.ui.theme.DarkConflictBg
+import com.paiggysudoku.ui.theme.LightCellLine
 import com.paiggysudoku.ui.theme.LocalPaiggyPalette
 
 @Composable
@@ -54,8 +56,8 @@ fun SudokuBoard(
     val noteDigitColor = palette.noteDigit
     val conflictBg = if (isDark) DarkConflictBg else ConflictBg
     val conflictText = palette.conflictText
-    val boxLineColor = accent.copy(alpha = if (isDark) 0.75f else 0.65f)
-    val cellLineColor = if (isDark) Color(0xFF5A5164) else Color(0xFFB7A99A)
+    val boxLineColor = accent.copy(alpha = if (isDark) 0.75f else 0.72f)
+    val cellLineColor = if (isDark) DarkCellLine else LightCellLine
     val selectedBorder = accent
     val selectedFill = accent.copy(alpha = if (isDark) 0.16f else 0.12f)
 

@@ -8,6 +8,8 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -35,6 +37,7 @@ import com.paiggysudoku.ui.SettingsScreen
 import com.paiggysudoku.ui.SplashScreen
 import com.paiggysudoku.ui.StatsScreen
 import com.paiggysudoku.ui.ThemeScreen
+import com.paiggysudoku.ui.rememberReduceMotion
 import com.paiggysudoku.ui.resolveAppDarkTheme
 import com.paiggysudoku.ui.theme.PaiggySudokuTheme
 import kotlinx.coroutines.delay
@@ -62,17 +65,22 @@ class MainActivity : AppCompatActivity() {
             var testSession by remember { mutableStateOf(false) }
             var showSplash by rememberSaveable { mutableStateOf(true) }
             val darkTheme = resolveAppDarkTheme()
+            val reduceMotion = rememberReduceMotion()
             SideEffect { syncWindowBackground() }
 
             PaiggySudokuTheme(darkTheme = darkTheme) {
                 ProvideAppLocale {
                     LaunchedEffect(Unit) {
                         if (showSplash) {
-                            delay(700)
+                            delay(if (reduceMotion) 0 else 700)
                             showSplash = false
                         }
                     }
-                    Crossfade(targetState = showSplash, label = "splash") { splashVisible ->
+                    Crossfade(
+                        targetState = showSplash,
+                        animationSpec = if (reduceMotion) snap() else tween(700),
+                        label = "splash"
+                    ) { splashVisible ->
                         if (splashVisible) {
                             SplashScreen(dark = darkTheme)
                         } else {

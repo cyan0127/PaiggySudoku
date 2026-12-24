@@ -5,6 +5,7 @@ import androidx.compose.ui.graphics.Color
 // Light
 val CreamBackground = Color(0xFFF7F3EB)
 val QuietPurple = Color(0xFF7B6B9A)
+val LightSlogan = Color(0xFF786797)
 val LightPrimary = Color(0xFF6D5D8C)
 val DeepPurpleText = Color(0xFF3A2F4A)
 val LightSecondaryText = Color(0xFF5E546E)
@@ -14,10 +15,12 @@ val LightPauseOverlay = Color(0xFFEFE9DC)
 val LightNoteDigit = Color(0xFF5B4C7A)
 val LightUnlockedCard = Color(0xFFF2EDE4)
 val GridLine = Color(0xFFE8E0D5)
+val LightCellLine = Color(0xFFA89888)
+val DarkCellLine = Color(0xFF6A6074)
 val Highlight = Color(0xFFEDE6F5)
 val SelectedCell = Color(0xFFD8CCE8)
 val ConflictBg = Color(0xFFF5E6E6)
-val ConflictText = Color(0xFFB85C5C)
+val ConflictText = Color(0xFFAB4B4B)
 
 // Dark
 val DarkBackground = Color(0xFF1C1820)

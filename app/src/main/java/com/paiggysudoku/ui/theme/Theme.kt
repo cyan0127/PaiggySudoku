@@ -45,7 +45,7 @@ val LightPaiggyPalette = PaiggyPalette(
     secondaryText = LightSecondaryText,
     hairline = QuietPurple.copy(alpha = 0.20f),
     conflictText = ConflictText,
-    slogan = QuietPurple,
+    slogan = LightSlogan,
     iconButtonFill = QuietPurple.copy(alpha = 0.08f),
     selectedFill = LightPrimary.copy(alpha = 0.11f),
     unlockedLockedFill = LightUnlockedCard.copy(alpha = 0.72f),
