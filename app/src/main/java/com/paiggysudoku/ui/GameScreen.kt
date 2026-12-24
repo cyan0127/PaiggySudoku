@@ -188,12 +188,10 @@ fun GameScreen(
         }
     }
 
-    val completedLatest by rememberUpdatedState(completed)
-    val pausedLatest by rememberUpdatedState(paused)
     LaunchedEffect(paused, completed) {
-        while (!completedLatest && !pausedLatest) {
+        while (!completed && !paused) {
             delay(1000)
-            if (!completedLatest && !pausedLatest) {
+            if (!completed && !paused) {
                 elapsedSeconds++
             }
         }
