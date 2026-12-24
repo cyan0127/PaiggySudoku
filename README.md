@@ -3,11 +3,21 @@
 Quiet offline Sudoku app.
 
 **Slogan:** Remembering a clever heart.  
-**Version:** 0.2.2  
+**Version:** 0.2.3  
 **License:** MIT (code) — see [ASSETS.md](ASSETS.md) for logo / memorial imagery  
-**Release:** [v0.2.2](https://github.com/cyan0127/PaiggySudoku/releases/tag/v0.2.2)
+**Release:** [v0.2.3](https://github.com/cyan0127/PaiggySudoku/releases/tag/v0.2.3)
 
 Dedicated to a beloved Border Collie.
+
+## What’s new in 0.2.3
+
+Daily Challenge card follow-up on top of 0.2.2:
+
+- **Home:** after today’s daily is solved, the card keeps the Done badge and shows only the difficulty on the third line
+- **Start / Continue:** still show difficulty plus the action, such as Medium · Start
+- **Short screens:** the home header tightens so the daily card title can peek above the stats, while Practice stays first
+
+Daily challenge rules and the 12 achievements are unchanged.
 
 ## What’s new in 0.2.2
 
@@ -79,7 +89,7 @@ Playable polish and persistence on top of the 0.1.0 core:
 
 ## Status
 
-**0.2.2 — tagged test build** for Daily Challenge card status and quieter pill wording.
+**0.2.3 — tagged test build** for the quieter Done line and short-screen daily card peek.
 
 ### Core (from 0.1.0)
 
@@ -125,6 +135,11 @@ Playable polish and persistence on top of the 0.1.0 core:
 - [x] Daily card shows difficulty and Start / Continue / Done
 - [x] Continue follows a same-day daily save
 - [x] Status pill wording softened in all four languages
+
+### Added / improved in 0.2.3
+
+- [x] Solved daily card keeps the Done badge and shows difficulty only
+- [x] Short home screens peek the daily card title under Practice
 
 ## Features
 
