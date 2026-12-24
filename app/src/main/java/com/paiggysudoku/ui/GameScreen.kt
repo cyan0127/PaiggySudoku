@@ -455,7 +455,7 @@ fun GameScreen(
                             painter = painterResource(
                                 if (isDarkTheme) R.drawable.ic_pause_bowl_dark else R.drawable.ic_pause_bowl
                             ),
-                            contentDescription = stringResource(R.string.resume),
+                            contentDescription = null,
                             modifier = Modifier.size(width = 112.dp, height = 84.dp)
                         )
                         Spacer(modifier = Modifier.height(14.dp))
@@ -599,7 +599,7 @@ private fun CircleIconButton(
         onClick = onClick,
         shape = RoundedCornerShape(12.dp),
         color = if (active) MaterialTheme.colorScheme.primary else LocalPaiggyPalette.current.iconButtonFill,
-        modifier = Modifier.size(44.dp)
+        modifier = Modifier.size(48.dp)
     ) {
         Box(contentAlignment = Alignment.Center) {
             Icon(

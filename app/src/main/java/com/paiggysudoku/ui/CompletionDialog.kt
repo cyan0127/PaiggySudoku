@@ -40,9 +40,10 @@ fun CompletionDialog(
     onFinished: () -> Unit
 ) {
     var visible by remember { mutableStateOf(false) }
+    val reduceMotion = rememberReduceMotion()
     val alpha by animateFloatAsState(
         targetValue = if (visible) 1f else 0f,
-        animationSpec = tween(400),
+        animationSpec = tween(if (reduceMotion) 0 else 400),
         label = "dialogAlpha"
     )
     val palette = LocalPaiggyPalette.current

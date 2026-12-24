@@ -205,10 +205,8 @@ fun SettingsScreen(
                     haptics.testTick()
                     Settings.updateHapticFeedback(was)
                 },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(46.dp),
-                height = 46.dp
+                modifier = Modifier.fillMaxWidth(),
+                height = 48.dp
             )
 
             Spacer(modifier = Modifier.height(28.dp))

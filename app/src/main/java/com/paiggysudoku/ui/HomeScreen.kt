@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -111,7 +112,7 @@ fun HomeScreen(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(44.dp),
+                    .height(48.dp),
                 horizontalArrangement = Arrangement.End,
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -132,7 +133,7 @@ fun HomeScreen(
                 painter = painterResource(
                     if (dark) R.drawable.logo_paiggy_dark else R.drawable.logo_paiggy
                 ),
-                contentDescription = stringResource(R.string.logo_cd),
+                contentDescription = null,
                 contentScale = ContentScale.Fit,
                 modifier = Modifier.size(184.dp)
             )
@@ -198,7 +199,7 @@ fun HomeScreen(
                         RoundedCornerShape(18.dp)
                     )
                     .clickable(onClick = onPlayDaily)
-                    .padding(horizontal = 16.dp),
+                    .padding(horizontal = 21.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column(modifier = Modifier.weight(1f)) {
@@ -264,30 +265,43 @@ fun HomeScreen(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                HomeStatCell(
+                HomeStatValue(
                     value = stats.puzzlesCompleted.toString(),
+                    modifier = Modifier.weight(1f)
+                )
+                Box(
+                    modifier = Modifier
+                        .width(1.dp)
+                        .height(30.dp)
+                        .background(palette.hairline)
+                )
+                HomeStatValue(
+                    value = stringResource(R.string.stat_days_fmt, stats.currentStreak),
+                    modifier = Modifier.weight(1f)
+                )
+                Box(
+                    modifier = Modifier
+                        .width(1.dp)
+                        .height(30.dp)
+                        .background(palette.hairline)
+                )
+                HomeStatValue(
+                    value = avgText,
+                    modifier = Modifier.weight(1f)
+                )
+            }
+            Row(modifier = Modifier.fillMaxWidth()) {
+                HomeStatLabel(
                     label = stringResource(R.string.home_stat_completed),
                     modifier = Modifier.weight(1f)
                 )
-                Box(
-                    modifier = Modifier
-                        .width(1.dp)
-                        .height(30.dp)
-                        .background(palette.hairline)
-                )
-                HomeStatCell(
-                    value = stringResource(R.string.stat_days_fmt, stats.currentStreak),
+                Spacer(modifier = Modifier.width(1.dp))
+                HomeStatLabel(
                     label = stringResource(R.string.stat_current_streak),
                     modifier = Modifier.weight(1f)
                 )
-                Box(
-                    modifier = Modifier
-                        .width(1.dp)
-                        .height(30.dp)
-                        .background(palette.hairline)
-                )
-                HomeStatCell(
-                    value = avgText,
+                Spacer(modifier = Modifier.width(1.dp))
+                HomeStatLabel(
                     label = stringResource(R.string.stat_average_time),
                     modifier = Modifier.weight(1f)
                 )
@@ -312,7 +326,7 @@ private fun HomeIconButton(
 ) {
     Box(
         modifier = Modifier
-            .size(44.dp)
+            .size(48.dp)
             .clip(CircleShape)
             .background(LocalPaiggyPalette.current.iconButtonFill, CircleShape)
             .clickable(onClick = onClick),
@@ -328,26 +342,35 @@ private fun HomeIconButton(
 }
 
 @Composable
-private fun HomeStatCell(
+private fun RowScope.HomeStatValue(
     value: String,
+    modifier: Modifier = Modifier
+) {
+    Text(
+        text = value,
+        modifier = modifier
+            .alignByBaseline()
+            .fillMaxWidth(),
+        fontSize = 22.sp,
+        lineHeight = 32.sp,
+        color = MaterialTheme.colorScheme.onBackground,
+        textAlign = TextAlign.Center,
+        maxLines = 2
+    )
+}
+
+@Composable
+private fun HomeStatLabel(
     label: String,
     modifier: Modifier = Modifier
 ) {
-    Column(
-        modifier = modifier,
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Text(
-            text = value,
-            fontSize = 22.sp,
-            color = MaterialTheme.colorScheme.onBackground
-        )
-        Text(
-            text = label,
-            fontSize = 12.sp,
-            color = LocalPaiggyPalette.current.secondaryText
-        )
-    }
+    Text(
+        text = label,
+        modifier = modifier.fillMaxWidth(),
+        fontSize = 12.sp,
+        color = LocalPaiggyPalette.current.secondaryText,
+        textAlign = TextAlign.Center
+    )
 }
 
 @Composable
