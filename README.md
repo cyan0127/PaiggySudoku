@@ -3,11 +3,25 @@
 Quiet offline Sudoku app.
 
 **Slogan:** Remembering a clever heart.  
-**Version:** 0.2.0  
+**Version:** 0.2.1  
 **License:** MIT (code) — see [ASSETS.md](ASSETS.md) for logo / memorial imagery  
-**Release:** [v0.2.0](https://github.com/cyan0127/PaiggySudoku/releases/tag/v0.2.0)
+**Release:** [v0.2.1](https://github.com/cyan0127/PaiggySudoku/releases/tag/v0.2.1)
 
 Dedicated to a beloved Border Collie.
+
+## What’s new in 0.2.1
+
+Quiet visual polish on top of 0.2.0:
+
+- **Home / stats:** the three summary columns share one baseline in English, 繁體中文, 日本語, and 한국어
+- **Home:** 「日常練習」 and 「每日挑戰」 share the same left edge
+- **Readability:** light conflict digits and the home / splash slogan sit a little deeper, still close to the 0.2.0 look
+- **Touch:** home, in-game icon buttons, and the settings haptic test button are 48dp
+- **Board:** grid lines are slightly stronger and stay light
+- **Motion:** splash fade and the completion dialog skip animation when system animations are off
+- **Large type:** the stats summary card grows instead of clipping wrapped labels
+
+Daily challenge rules and the 12 achievements are unchanged.
 
 ## What’s new in 0.2.0
 
@@ -54,7 +68,7 @@ Playable polish and persistence on top of the 0.1.0 core:
 
 ## Status
 
-**0.2.0 — tagged test build** for the light / dark UI refresh.
+**0.2.1 — tagged test build** for home / stats alignment and quiet visual polish.
 
 ### Core (from 0.1.0)
 
@@ -88,6 +102,12 @@ Playable polish and persistence on top of the 0.1.0 core:
 - [x] Splash screen and launcher icon refresh
 - [x] Isolated Quick test session
 - [x] In-app language applied inside dropdowns and dialogs
+
+### Added / improved in 0.2.1
+
+- [x] Home and stats summary columns aligned across locales
+- [x] Daily-challenge card inset matched to the practice card
+- [x] Quiet contrast, 48dp controls, and large-type stats card fixes
 
 ## Features
 
