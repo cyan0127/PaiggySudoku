@@ -5,6 +5,7 @@ import androidx.compose.ui.graphics.Color
 // Light
 val CreamBackground = Color(0xFFF7F3EB)
 val QuietPurple = Color(0xFF7B6B9A)
+// AA floor on cream #F7F3EB (4.53:1). Do not lighten.
 val LightSlogan = Color(0xFF786797)
 val LightPrimary = Color(0xFF6D5D8C)
 val DeepPurpleText = Color(0xFF3A2F4A)
@@ -20,6 +21,7 @@ val DarkCellLine = Color(0xFF6A6074)
 val Highlight = Color(0xFFEDE6F5)
 val SelectedCell = Color(0xFFD8CCE8)
 val ConflictBg = Color(0xFFF5E6E6)
+// AA floor on conflict fill #F5E6E6 (4.52:1). Do not lighten.
 val ConflictText = Color(0xFFAB4B4B)
 
 // Dark
