@@ -118,6 +118,7 @@ fun GameScreen(
     var showExitConfirm by remember(session) { mutableStateOf(false) }
     var showResetConfirm by remember(session) { mutableStateOf(false) }
     var elapsedSeconds by remember(session) { mutableStateOf(session.elapsedSeconds) }
+    var completedElapsedSeconds by remember(session) { mutableStateOf<Long?>(null) }
     var mistakes by remember(session) { mutableStateOf(session.mistakes) }
     var newAchievements by remember(session) { mutableStateOf<List<String>>(emptyList()) }
     var checkedWrong by remember(session) { mutableStateOf(setOf<Pair<Int, Int>>()) }
@@ -187,10 +188,14 @@ fun GameScreen(
         }
     }
 
+    val completedLatest by rememberUpdatedState(completed)
+    val pausedLatest by rememberUpdatedState(paused)
     LaunchedEffect(paused, completed) {
-        while (!completed && !paused) {
+        while (!completedLatest && !pausedLatest) {
             delay(1000)
-            elapsedSeconds++
+            if (!completedLatest && !pausedLatest) {
+                elapsedSeconds++
+            }
         }
     }
 
@@ -324,13 +329,15 @@ fun GameScreen(
 
     LaunchedEffect(board, paused) {
         if (!completed && !paused && SudokuEngine.isSolved(board, puzzle.solution)) {
+            val finalSeconds = elapsedSeconds
+            completedElapsedSeconds = finalSeconds
             completed = true
             if (!testMode) {
                 GameSnapshotRepository.clear()
                 val before = Achievements.check(StatsRepository.stats.value)
                     .filter { it.unlocked }.map { it.id }.toSet()
                 StatsRepository.onPuzzleCompleted(
-                    elapsedSeconds,
+                    finalSeconds,
                     isHard = !isDaily && difficulty == DifficultyKeys.Hard,
                     isDaily = isDaily
                 )
@@ -346,8 +353,9 @@ fun GameScreen(
         }
     }
 
-    val minutes = elapsedSeconds / 60
-    val seconds = elapsedSeconds % 60
+    val displaySeconds = completedElapsedSeconds ?: elapsedSeconds
+    val minutes = displaySeconds / 60
+    val seconds = displaySeconds % 60
     val timeText = "%02d:%02d".format(minutes, seconds)
     val hasConflict = hasAnyConflict()
     val palette = LocalPaiggyPalette.current
