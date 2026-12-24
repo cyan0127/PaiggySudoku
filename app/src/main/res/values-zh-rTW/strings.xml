@@ -14,7 +14,7 @@
     <string name="difficulty_medium_desc">節奏適中 · 日常推薦</string>
     <string name="difficulty_hard_desc">線索精簡 · 深度思考</string>
     <string name="daily_today_suffix">今日一局</string>
-    <string name="daily_unfinished">可完成</string>
+    <string name="daily_unfinished">可挑戰</string>
     <string name="daily_finished">已完成</string>
     <string name="daily_start">開始</string>
     <string name="daily_continue">繼續</string>
