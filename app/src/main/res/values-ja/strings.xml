@@ -14,8 +14,11 @@
     <string name="difficulty_medium_desc">ほどよいペース · 毎日向け</string>
     <string name="difficulty_hard_desc">ヒント少なめ · じっくり考える</string>
     <string name="daily_today_suffix">今日の一局</string>
-    <string name="daily_unfinished">未完了</string>
+    <string name="daily_unfinished">プレイ可</string>
     <string name="daily_finished">完了</string>
+    <string name="daily_start">開始</string>
+    <string name="daily_continue">続ける</string>
+    <string name="daily_status_fmt">%1$s · %2$s</string>
     <string name="home_stat_completed">クリア</string>
     <string name="home_view_stats">統計を見る ›</string>
     <string name="practice_title_fmt">練習 · %1$s</string>
