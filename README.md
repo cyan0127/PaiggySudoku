@@ -3,11 +3,22 @@
 Quiet offline Sudoku app.
 
 **Slogan:** Remembering a clever heart.  
-**Version:** 0.2.1  
+**Version:** 0.2.2  
 **License:** MIT (code) — see [ASSETS.md](ASSETS.md) for logo / memorial imagery  
-**Release:** [v0.2.1](https://github.com/cyan0127/PaiggySudoku/releases/tag/v0.2.1)
+**Release:** [v0.2.2](https://github.com/cyan0127/PaiggySudoku/releases/tag/v0.2.2)
 
 Dedicated to a beloved Border Collie.
+
+## What’s new in 0.2.2
+
+Daily Challenge card information on top of 0.2.1:
+
+- **Home:** under the date, the daily card shows Medium and Start / Continue / Done
+- **Continue:** shown when today’s daily board was saved, including a board that was only opened
+- **Done:** completing today’s daily still marks the card Done
+- **Status pill:** Unfinished is now Ready / 可挑戰 / プレイ可 / 플레이 가능
+
+Daily challenge rules and the 12 achievements are unchanged.
 
 ## What’s new in 0.2.1
 
@@ -68,7 +79,7 @@ Playable polish and persistence on top of the 0.1.0 core:
 
 ## Status
 
-**0.2.1 — tagged test build** for home / stats alignment and quiet visual polish.
+**0.2.2 — tagged test build** for Daily Challenge card status and quieter pill wording.
 
 ### Core (from 0.1.0)
 
@@ -108,6 +119,12 @@ Playable polish and persistence on top of the 0.1.0 core:
 - [x] Home and stats summary columns aligned across locales
 - [x] Daily-challenge card inset matched to the practice card
 - [x] Quiet contrast, 48dp controls, and large-type stats card fixes
+
+### Added / improved in 0.2.2
+
+- [x] Daily card shows difficulty and Start / Continue / Done
+- [x] Continue follows a same-day daily save
+- [x] Status pill wording softened in all four languages
 
 ## Features
 
