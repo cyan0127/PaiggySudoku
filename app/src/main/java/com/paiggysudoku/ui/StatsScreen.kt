@@ -184,7 +184,7 @@ private fun RowScope.SummaryValue(
         lineHeight = 28.sp,
         color = MaterialTheme.colorScheme.onBackground,
         textAlign = TextAlign.Center,
-        maxLines = 1
+        maxLines = 2
     )
 }
 

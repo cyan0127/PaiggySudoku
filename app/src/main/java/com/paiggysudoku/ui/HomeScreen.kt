@@ -355,7 +355,7 @@ private fun RowScope.HomeStatValue(
         lineHeight = 32.sp,
         color = MaterialTheme.colorScheme.onBackground,
         textAlign = TextAlign.Center,
-        maxLines = 1
+        maxLines = 2
     )
 }
 
