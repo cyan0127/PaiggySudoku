@@ -14,8 +14,11 @@
     <string name="difficulty_medium_desc">Steady pace · daily pick</string>
     <string name="difficulty_hard_desc">Fewer clues · deeper thinking</string>
     <string name="daily_today_suffix">Today\'s puzzle</string>
-    <string name="daily_unfinished">Unfinished</string>
+    <string name="daily_unfinished">Ready</string>
     <string name="daily_finished">Done</string>
+    <string name="daily_start">Start</string>
+    <string name="daily_continue">Continue</string>
+    <string name="daily_status_fmt">%1$s · %2$s</string>
     <string name="home_stat_completed">Completed</string>
     <string name="home_view_stats">View stats ›</string>
     <string name="practice_title_fmt">Practice · %1$s</string>

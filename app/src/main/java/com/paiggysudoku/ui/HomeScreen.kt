@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -56,7 +57,9 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
 import com.paiggysudoku.R
+import com.paiggysudoku.data.GameSnapshotRepository
 import com.paiggysudoku.data.StatsRepository
+import com.paiggysudoku.sudoku.DailyPuzzle
 import com.paiggysudoku.ui.theme.LocalPaiggyPalette
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -79,6 +82,18 @@ fun HomeScreen(
     var difficultyOpen by remember { mutableStateOf(false) }
     val today = LocalDate.now()
     val dailyDone = stats.lastStreakEpochDay == today.toEpochDay()
+    val dailyStatus = dailyCardStatus(
+        dailyDone = dailyDone,
+        snapshot = GameSnapshotRepository.peek(),
+        today = DailyPuzzle.dateString(today)
+    )
+    val dailyAction = stringResource(
+        when (dailyStatus) {
+            DailyCardStatus.Continue -> R.string.daily_continue
+            DailyCardStatus.Done -> R.string.daily_finished
+            DailyCardStatus.Start -> R.string.daily_start
+        }
+    )
     val locale = LocalConfiguration.current.locales[0] ?: Locale.getDefault()
     val dateText = remember(locale, today) {
         val pattern = when (locale.language) {
@@ -190,7 +205,7 @@ fun HomeScreen(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(76.dp)
+                    .heightIn(min = 76.dp)
                     .clip(RoundedCornerShape(18.dp))
                     .background(palette.dailyFill)
                     .border(
@@ -199,7 +214,7 @@ fun HomeScreen(
                         RoundedCornerShape(18.dp)
                     )
                     .clickable(onClick = onPlayDaily)
-                    .padding(horizontal = 21.dp),
+                    .padding(horizontal = 21.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column(modifier = Modifier.weight(1f)) {
@@ -211,6 +226,15 @@ fun HomeScreen(
                     )
                     Text(
                         text = "$dateText · ${stringResource(R.string.daily_today_suffix)}",
+                        fontSize = 13.sp,
+                        color = palette.secondaryText
+                    )
+                    Text(
+                        text = stringResource(
+                            R.string.daily_status_fmt,
+                            difficultyLabel(DifficultyKeys.Medium),
+                            dailyAction
+                        ),
                         fontSize = 13.sp,
                         color = palette.secondaryText
                     )
