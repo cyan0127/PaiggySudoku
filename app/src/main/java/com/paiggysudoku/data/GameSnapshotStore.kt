@@ -13,7 +13,7 @@ import kotlinx.coroutines.flow.first
 
 private val Context.gameDataStore: DataStore<Preferences> by preferencesDataStore(name = "game_snapshot")
 
-class GameSnapshotStore(context: Context) {
+class GameSnapshotStore(context: Context) : SnapshotDiskStore {
     private val dataStore = context.applicationContext.gameDataStore
 
     private val schemaKey = intPreferencesKey("schema_version")
@@ -48,7 +48,7 @@ class GameSnapshotStore(context: Context) {
         return migrated.takeIf { GameSnapshotValidator.isStructurallyValid(it) }
     }
 
-    suspend fun save(snapshot: GameSnapshot) {
+    override suspend fun save(snapshot: GameSnapshot) {
         dataStore.edit { prefs ->
             prefs[schemaKey] = SCHEMA_VERSION
             prefs[hasKey] = true
@@ -67,7 +67,7 @@ class GameSnapshotStore(context: Context) {
         }
     }
 
-    suspend fun clear() {
+    override suspend fun clear() {
         dataStore.edit { it.clear() }
     }
 
