@@ -8,7 +8,6 @@ import com.paiggysudoku.sudoku.SudokuPuzzle
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import java.time.LocalDate
 
@@ -23,22 +22,22 @@ data class GameSession(
 )
 
 object GameSnapshotRepository {
-    private var store: GameSnapshotStore? = null
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private var coordinator: SnapshotWriteCoordinator? = null
     private var initialized = false
-    @Volatile private var cached: GameSnapshot? = null
 
     fun init(context: Context) {
         if (initialized) return
         initialized = true
         val snapshotStore = GameSnapshotStore(context.applicationContext)
-        store = snapshotStore
+        val writes = SnapshotWriteCoordinator(snapshotStore, scope)
+        coordinator = writes
         runBlocking {
-            cached = snapshotStore.load()
+            writes.restoreCache(snapshotStore.load())
         }
     }
 
-    fun peek(): GameSnapshot? = cached
+    fun peek(): GameSnapshot? = coordinator?.cached
 
     fun startSession(
         isDaily: Boolean,
@@ -46,7 +45,7 @@ object GameSnapshotRepository {
         allowRestore: Boolean = true
     ): GameSession {
         val today = DailyPuzzle.dateString()
-        val existing = if (allowRestore) cached else null
+        val existing = if (allowRestore) peek() else null
 
         if (isDaily) {
             if (existing != null &&
@@ -122,15 +121,11 @@ object GameSnapshotRepository {
             elapsedSeconds = elapsedSeconds,
             mistakes = mistakes
         )
-        cached = snapshot
-        val snapshotStore = store ?: return
-        scope.launch { snapshotStore.save(snapshot) }
+        coordinator?.save(snapshot)
     }
 
     fun clear() {
-        cached = null
-        val snapshotStore = store ?: return
-        scope.launch { snapshotStore.clear() }
+        coordinator?.clear()
     }
 
     private fun todayEpochSeed(): Long = LocalDate.now().toEpochDay()
