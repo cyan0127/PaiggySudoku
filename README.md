@@ -173,6 +173,8 @@ Playable polish and persistence on top of the 0.1.0 core:
 4. (Optional) Add Literata / DM Sans `.ttf` under `app/src/main/res/font/`  
 5. Run on device or emulator (**minSdk 26**)
 
+JVM unit tests: `./gradlew :app:testDebugUnitTest` (Windows: `gradlew.bat :app:testDebugUnitTest`)
+
 Debug APK (when built): `app/build/outputs/apk/debug/app-debug.apk`
 
 ## Persistence notes
