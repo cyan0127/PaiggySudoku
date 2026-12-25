@@ -3,11 +3,21 @@
 Quiet offline Sudoku app.
 
 **Slogan:** Remembering a clever heart.  
-**Version:** 0.2.3  
+**Version:** 0.2.4  
 **License:** MIT (code) — see [ASSETS.md](ASSETS.md) for logo / memorial imagery  
-**Release:** [v0.2.3](https://github.com/cyan0127/PaiggySudoku/releases/tag/v0.2.3)
+**Release:** [v0.2.4](https://github.com/cyan0127/PaiggySudoku/releases/tag/v0.2.4)
 
 Dedicated to a beloved Border Collie.
+
+## What’s new in 0.2.4
+
+Solve-time fix on top of 0.2.3:
+
+- **Completion:** the finish dialog keeps the time from the moment the puzzle is solved
+- **Stats:** that same time is what Home and Statistics record, so the dialog and the average stay on the same second
+- **Pause:** pausing still stops the timer on the current second
+
+Daily challenge rules and the 12 achievements are unchanged.
 
 ## What’s new in 0.2.3
 
@@ -89,7 +99,7 @@ Playable polish and persistence on top of the 0.1.0 core:
 
 ## Status
 
-**0.2.3 — tagged test build** for the quieter Done line and short-screen daily card peek.
+**0.2.4 — tagged test build** for the solve-time freeze so the finish dialog matches stats.
 
 ### Core (from 0.1.0)
 
@@ -140,6 +150,11 @@ Playable polish and persistence on top of the 0.1.0 core:
 
 - [x] Solved daily card keeps the Done badge and shows difficulty only
 - [x] Short home screens peek the daily card title under Practice
+
+### Added / improved in 0.2.4
+
+- [x] Finish dialog time frozen at the solved second
+- [x] Home and Statistics record that same solved time
 
 ## Features
 
