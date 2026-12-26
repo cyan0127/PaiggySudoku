@@ -3,11 +3,21 @@
 Quiet offline Sudoku app.
 
 **Slogan:** Remembering a clever heart.  
-**Version:** 0.2.4  
+**Version:** 0.2.5  
 **License:** MIT (code) — see [ASSETS.md](ASSETS.md) for logo / memorial imagery  
-**Release:** [v0.2.4](https://github.com/cyan0127/PaiggySudoku/releases/tag/v0.2.4)
+**Release:** [v0.2.5](https://github.com/cyan0127/PaiggySudoku/releases/tag/v0.2.5)
 
 Dedicated to a beloved Border Collie.
+
+## What’s new in 0.2.5
+
+Saved-progress fix on top of 0.2.4:
+
+- **Saves:** saving and clearing progress now run in order, so the latest action always wins
+- **Finished or discarded games:** old progress no longer risks coming back after a puzzle is solved or left without saving
+- **Switching games:** moving between practice and the daily keeps the newer board
+
+Daily challenge rules and the 12 achievements are unchanged.
 
 ## What’s new in 0.2.4
 
@@ -99,7 +109,7 @@ Playable polish and persistence on top of the 0.1.0 core:
 
 ## Status
 
-**0.2.4 — tagged test build** for the solve-time freeze so the finish dialog matches stats.
+**0.2.5 — tagged test build** for the save / clear order so finished or discarded progress stays gone.
 
 ### Core (from 0.1.0)
 
@@ -155,6 +165,11 @@ Playable polish and persistence on top of the 0.1.0 core:
 
 - [x] Finish dialog time frozen at the solved second
 - [x] Home and Statistics record that same solved time
+
+### Added / improved in 0.2.5
+
+- [x] Snapshot saves and clears run in order, so the latest one wins
+- [x] First Compose UI tests, plus CI for JVM tests and UI-test compilation
 
 ## Features
 
