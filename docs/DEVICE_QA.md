@@ -7,7 +7,7 @@ Manual / on-device checks for fix PRs. Tick items after you verify them, then te
 - Test mode: Settings → tap version **5×** → Debug → enable **Test mode** → Home shows **Quick test**. Turn off when done.
 - **Do not wait a real calendar day** for streak gaps. Day-boundary rules are covered by unit tests on #11; optional system-date spoof is noted below only if you want extra confidence.
 
-**Last device pass:** 2026-12-26 on OnePlus 8T KB2000 (`7397b163`, 1080×2400), `main` debug `0.2.4` at merge commit `2b1d307`. Screenshots and the pass/fail table are on [PR #42 Artifacts](https://github.com/cyan0127/PaiggySudoku/pull/42/artifacts/1). Settings **離開時不保留進度** was off for restore / complete / switch checks, then restored to on. Completing Easy changed on-device stats (`已完成` 3 → 4).
+**Last device pass:** 2026-12-26 on OnePlus 8T KB2000 (1080×2400), `main` debug `0.2.4` at merge commit `2b1d307`. Screenshots and the pass/fail table are on [PR #42 Artifacts](https://github.com/cyan0127/PaiggySudoku/pull/42/artifacts/1). Settings **離開時不保留進度** was off for restore / complete / switch checks, then restored to on. Completing Easy changed on-device stats (`已完成` 3 → 4).
 
 ---
 
