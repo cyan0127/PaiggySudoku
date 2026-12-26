@@ -3,12 +3,14 @@ package com.paiggysudoku.ui
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.paiggysudoku.MainActivity
 import com.paiggysudoku.data.GameSnapshotRepository
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -22,14 +24,28 @@ class PracticeFlowTest {
     @get:Rule
     val composeRule = createAndroidComposeRule<MainActivity>()
 
+    private var originalDiscardProgressOnExit = false
+    private var originalTestMode = false
+
     @Before
     fun resetSession() {
         composeRule.runOnIdle {
+            originalDiscardProgressOnExit = Settings.discardProgressOnExit
+            originalTestMode = Settings.testMode
             Settings.updateDiscardProgressOnExit(false)
             Settings.updateTestMode(false)
             GameSnapshotRepository.clear()
         }
         waitForHome()
+    }
+
+    @After
+    fun restoreSession() {
+        composeRule.runOnIdle {
+            GameSnapshotRepository.clear()
+            Settings.updateDiscardProgressOnExit(originalDiscardProgressOnExit)
+            Settings.updateTestMode(originalTestMode)
+        }
     }
 
     @Test
@@ -44,21 +60,23 @@ class PracticeFlowTest {
     fun fillEmptyCellShowsChosenDigit() {
         startEasyPractice()
         val (row, col) = firstEmptyCell()
+        val digit = firstAvailableDigit()
         composeRule.onNodeWithTag(TestTags.cell(row, col)).performClick()
-        composeRule.onNodeWithTag(TestTags.number(1)).performClick()
+        composeRule.onNodeWithTag(TestTags.number(digit)).performClick()
         composeRule.waitForIdle()
-        assertEquals("1", cellDigits(row, col))
+        assertEquals(digit.toString(), cellDigits(row, col))
     }
 
     @Test
     fun notesStayOnEmptyCell() {
         startEasyPractice()
         val (row, col) = firstEmptyCell()
+        val digit = firstAvailableDigit()
         composeRule.onNodeWithTag(TestTags.cell(row, col)).performClick()
         composeRule.onNodeWithTag(TestTags.GAME_NOTES).performClick()
-        composeRule.onNodeWithTag(TestTags.number(6)).performClick()
+        composeRule.onNodeWithTag(TestTags.number(digit)).performClick()
         composeRule.waitForIdle()
-        assertTrue(cellDigits(row, col).contains("6"))
+        assertTrue(cellDigits(row, col).contains(digit.toString()))
     }
 
     @Test
@@ -69,13 +87,15 @@ class PracticeFlowTest {
         val filled = empty[0]
         val noted = empty[1]
 
+        val filledDigit = firstAvailableDigit()
         composeRule.onNodeWithTag(TestTags.cell(filled.first, filled.second)).performClick()
-        composeRule.onNodeWithTag(TestTags.number(2)).performClick()
+        composeRule.onNodeWithTag(TestTags.number(filledDigit)).performClick()
         composeRule.waitForIdle()
 
+        val notedDigit = firstAvailableDigit()
         composeRule.onNodeWithTag(TestTags.cell(noted.first, noted.second)).performClick()
         composeRule.onNodeWithTag(TestTags.GAME_NOTES).performClick()
-        composeRule.onNodeWithTag(TestTags.number(7)).performClick()
+        composeRule.onNodeWithTag(TestTags.number(notedDigit)).performClick()
         composeRule.waitForIdle()
 
         composeRule.onNodeWithTag(TestTags.SCREEN_BACK).performClick()
@@ -83,13 +103,13 @@ class PracticeFlowTest {
         waitForHome()
 
         startEasyPractice()
-        assertEquals("2", cellDigits(filled.first, filled.second))
-        assertTrue(cellDigits(noted.first, noted.second).contains("7"))
+        assertEquals(filledDigit.toString(), cellDigits(filled.first, filled.second))
+        assertTrue(cellDigits(noted.first, noted.second).contains(notedDigit.toString()))
     }
 
     private fun waitForHome() {
         composeRule.waitUntil(timeoutMillis = 10_000) {
-            composeRule.onAllNodesWithTagSafe(TestTags.HOME_START_PRACTICE)
+            composeRule.hasNodeWithTag(TestTags.HOME_START_PRACTICE)
         }
         composeRule.onNodeWithTag(TestTags.HOME_START_PRACTICE).assertIsDisplayed()
     }
@@ -97,7 +117,7 @@ class PracticeFlowTest {
     private fun startEasyPractice() {
         composeRule.onNodeWithTag(TestTags.HOME_START_PRACTICE).performClick()
         composeRule.waitUntil(timeoutMillis = 15_000) {
-            composeRule.onAllNodesWithTagSafe(TestTags.GAME_BOARD)
+            composeRule.hasNodeWithTag(TestTags.GAME_BOARD)
         }
         composeRule.onNodeWithTag(TestTags.GAME_BOARD).assertIsDisplayed()
     }
@@ -117,6 +137,16 @@ class PracticeFlowTest {
         return cells
     }
 
+    private fun firstAvailableDigit(): Int {
+        for (digit in 1..9) {
+            val config = composeRule.onNodeWithTag(TestTags.number(digit)).fetchSemanticsNode().config
+            if (config.getOrNull(SemanticsProperties.Disabled) == null) {
+                return digit
+            }
+        }
+        error("Expected at least one available digit key")
+    }
+
     private fun cellDigits(row: Int, col: Int): String {
         val node = composeRule.onNodeWithTag(TestTags.cell(row, col)).fetchSemanticsNode()
         val texts = node.config.getOrNull(SemanticsProperties.Text).orEmpty()
@@ -124,10 +154,8 @@ class PracticeFlowTest {
     }
 }
 
-private fun androidx.compose.ui.test.junit4.AndroidComposeTestRule<*, *>.onAllNodesWithTagSafe(
+private fun androidx.compose.ui.test.junit4.AndroidComposeTestRule<*, *>.hasNodeWithTag(
     tag: String
 ): Boolean {
-    return onAllNodes(
-        androidx.compose.ui.test.hasTestTag(tag)
-    ).fetchSemanticsNodes().isNotEmpty()
+    return onAllNodes(hasTestTag(tag)).fetchSemanticsNodes().isNotEmpty()
 }

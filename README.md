@@ -174,7 +174,7 @@ Playable polish and persistence on top of the 0.1.0 core:
 5. Run on device or emulator (**minSdk 26**)
 
 JVM unit tests: `./gradlew :app:testDebugUnitTest` (Windows: `gradlew.bat :app:testDebugUnitTest`)  
-Instrumented UI tests: `./gradlew :app:connectedDebugAndroidTest` (needs a device or emulator)
+Instrumented UI tests: `./gradlew :app:connectedDebugAndroidTest` (run on an emulator or dedicated test device; the tests clear in-progress snapshots)
 
 Debug APK (when built): `app/build/outputs/apk/debug/app-debug.apk`
 
@@ -208,7 +208,7 @@ On load, `game_snapshot` is migrated by schema version (untagged legacy → v1) 
 - [CONTRIBUTING.md](CONTRIBUTING.md) — how to contribute  
 - [docs/GITHUB_FLOW.md](docs/GITHUB_FLOW.md) — branch / PR / tag / release rules  
 - [docs/DEVICE_QA.md](docs/DEVICE_QA.md) — on-device QA checklists for open fix PRs  
-- Instrumented UI tests: `./gradlew :app:connectedDebugAndroidTest`  
+- Instrumented UI tests: `./gradlew :app:connectedDebugAndroidTest` (emulator or dedicated test device)  
 - [docs/V2/PaiggySudoku-v0.2.0-ui-spec.md](docs/V2/PaiggySudoku-v0.2.0-ui-spec.md) — 0.2.0 UI specification  
 
 - `ICON_NOTE.md` — launcher icon notes  
