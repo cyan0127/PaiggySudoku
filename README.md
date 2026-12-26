@@ -75,7 +75,7 @@ Gameplay correctness and save robustness on top of 0.1.1:
 - **Generation:** practice / daily puzzles are uniqueness-checked (exactly one solution)
 - **Streaks:** daily streak advances by calendar day, not by puzzle completion count
 - **Saves:** snapshots are structurally validated on restore; load path has a schema migration entry point (schema still v1)
-- **QA / repo:** on-device checklist (`docs/DEVICE_QA.md`), issue templates, core unit tests for engine / codec / migrations
+- **QA / repo:** on-device checklist (`docs/DEVICE_QA.md`), issue templates, core unit tests for engine / codec / migrations, and a first Compose UI test pass for start / fill / notes / restore
 
 ## What’s new in 0.1.1
 
@@ -173,7 +173,8 @@ Playable polish and persistence on top of the 0.1.0 core:
 4. (Optional) Add Literata / DM Sans `.ttf` under `app/src/main/res/font/`  
 5. Run on device or emulator (**minSdk 26**)
 
-JVM unit tests: `./gradlew :app:testDebugUnitTest` (Windows: `gradlew.bat :app:testDebugUnitTest`)
+JVM unit tests: `./gradlew :app:testDebugUnitTest` (Windows: `gradlew.bat :app:testDebugUnitTest`)  
+Instrumented UI tests: `./gradlew :app:connectedDebugAndroidTest` (run on an emulator or dedicated test device; the tests clear in-progress snapshots)
 
 Debug APK (when built): `app/build/outputs/apk/debug/app-debug.apk`
 
@@ -207,6 +208,7 @@ On load, `game_snapshot` is migrated by schema version (untagged legacy → v1) 
 - [CONTRIBUTING.md](CONTRIBUTING.md) — how to contribute  
 - [docs/GITHUB_FLOW.md](docs/GITHUB_FLOW.md) — branch / PR / tag / release rules  
 - [docs/DEVICE_QA.md](docs/DEVICE_QA.md) — on-device QA checklists for open fix PRs  
+- Instrumented UI tests: `./gradlew :app:connectedDebugAndroidTest` (emulator or dedicated test device)  
 - [docs/V2/PaiggySudoku-v0.2.0-ui-spec.md](docs/V2/PaiggySudoku-v0.2.0-ui-spec.md) — 0.2.0 UI specification  
 
 - `ICON_NOTE.md` — launcher icon notes  

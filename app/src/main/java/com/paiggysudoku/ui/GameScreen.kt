@@ -54,6 +54,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -523,7 +524,8 @@ fun GameScreen(
                 icon = Icons.Filled.Edit,
                 label = stringResource(R.string.notes),
                 onClick = { if (!completed && !paused) pencilMode = !pencilMode },
-                active = pencilMode
+                active = pencilMode,
+                modifier = Modifier.testTag(TestTags.GAME_NOTES)
             )
         }
 
@@ -623,11 +625,12 @@ private fun LabeledAction(
     icon: ImageVector,
     label: String,
     onClick: () -> Unit,
-    active: Boolean = false
+    active: Boolean = false,
+    modifier: Modifier = Modifier
 ) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier
+        modifier = modifier
             .clip(RoundedCornerShape(12.dp))
             .clickable(onClick = onClick)
             .padding(horizontal = 4.dp, vertical = 4.dp)
@@ -690,6 +693,7 @@ private fun NumberKey(
 
     Box(
         modifier = modifier
+            .testTag(TestTags.number(number))
             .alpha(if (enabledLook) 1f else 0.38f)
             .clip(RoundedCornerShape(12.dp))
             .background(keyBg)

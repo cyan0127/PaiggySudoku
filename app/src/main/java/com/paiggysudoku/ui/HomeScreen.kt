@@ -47,6 +47,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
@@ -209,7 +210,9 @@ fun HomeScreen(
                     PaiggyPrimaryButton(
                         label = stringResource(R.string.home_start_practice),
                         onClick = { onPractice(selectedDifficulty) },
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag(TestTags.HOME_START_PRACTICE),
                         height = 54.dp
                     )
                 }

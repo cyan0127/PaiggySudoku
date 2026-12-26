@@ -12,8 +12,9 @@ Short version:
 
 1. Branch from `main` (`feat/…`, `fix/…`, `docs/…`, `chore/…`)
 2. Open a PR into `main`
-3. Keep CI green: GitHub Actions runs `:app:testDebugUnitTest` on pull requests and `main`
-4. Releases are git tags (`v0.1.1`, …) plus a GitHub Release with the build artifact
+3. Keep CI green: GitHub Actions runs `:app:testDebugUnitTest` and compiles `:app:assembleDebugAndroidTest` on pull requests and `main`
+4. Run the Compose UI tests with `./gradlew :app:connectedDebugAndroidTest` on an emulator or dedicated test device; they clear in-progress snapshots
+5. Releases are git tags (`v0.1.1`, …) plus a GitHub Release with the build artifact
 
 ## License reminder
 
