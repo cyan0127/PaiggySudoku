@@ -23,7 +23,7 @@ Goal: every generated puzzle keeps exactly one solution; generation stays usable
 - [x] **Easy** practice starts without a long freeze (target: under ~2s on OnePlus-class hardware).
 - [x] **Medium** practice starts without a long freeze (same target).
 - [x] **Hard** practice starts; slight delay OK, but not multi-second hang / ANR.
-- [ ] (Optional) **Expert** only if exposed later — engine has a branch; UI currently does not offer it.
+- **Expert** — out of scope for the current version (0.2.5), not a pending check. The engine keeps an Expert branch, but the UI does not offer it. Whether to expose it is pending a development-plan decision; add a device check here if it is approved.
 - [x] After start, empty-cell count feels ordered: Easy denser clues than Medium; Medium denser than Hard (rough check by eye, or count `0`s in Debug → export board/JSON).
 - [x] Play a short stretch: no “full valid-looking board that never completes against the stored solution” weirdness (pairs with #9 `isSolved`).
 
@@ -32,7 +32,7 @@ Goal: every generated puzzle keeps exactly one solution; generation stays usable
 - JVM smoke timing on the #10 branch (5 seeds each): Easy ~6 ms / 38 empties, Medium ~1 ms / 46, Hard ~11 ms / 52 — all unique. Compare with what you feel on device.
 - If Hard exceeds ~3s cold start on phone, record the device model and approximate time in the PR.
 - 2026-12-26: Easy, Medium, and Hard all opened a board with no ANR. One Easy practice was played to completion (`用時 03:17`, `錯誤 0`).
-- 2026-12-26 later pass: after tapping Start, Easy and Medium boards were fully drawn at about 2 seconds, with the timer already at `00:01`. Empty-cell counts on that pass were Easy 37, Medium 46, Hard 52. Home difficulty still offers Easy / Medium / Hard only, so Expert stays unchecked.
+- 2026-12-26 later pass: after tapping Start, Easy and Medium boards were fully drawn at about 2 seconds, with the timer already at `00:01`. Empty-cell counts on that pass were Easy 37, Medium 46, Hard 52. Home difficulty offers Easy / Medium / Hard only, so Expert was not tested.
 
 ---
 
@@ -113,7 +113,7 @@ Goal: a later save or clear wins, so finished, discarded, or switched games do n
 
 | PR | Result | Notes |
 |----|--------|--------|
-| #10 | Pass | Easy / Medium boards were up at about 2s; empty cells were 37 / 46 / 52. Expert stays optional because the UI does not offer it. |
+| #10 | Pass | Easy / Medium boards were up at about 2s; empty cells were 37 / 46 / 52. Expert is out of scope for 0.2.5, pending a development-plan decision. |
 | #11 | Pass | Daily clear, same-day replay, practice-only, lapse, date spoof, and 0.1.1 → 0.2.4 migration all matched the calendar-day rules. |
 | #12 | Pass | Notes restore, conflict restore, and corrupt-snapshot fallback all passed on device. |
 | #42 | Pass | Complete clear, discard exit, Easy→Daily switch, and force-stop restore passed on `2b1d307`. |
