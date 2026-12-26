@@ -34,3 +34,6 @@ jobs:
 
       - name: Run JVM unit tests
         run: ./gradlew :app:testDebugUnitTest --stacktrace
+
+      - name: Compile instrumented UI tests
+        run: ./gradlew :app:assembleDebugAndroidTest --stacktrace

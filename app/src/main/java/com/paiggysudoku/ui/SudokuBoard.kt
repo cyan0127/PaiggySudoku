@@ -18,6 +18,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -111,6 +112,7 @@ fun SudokuBoard(
         modifier = Modifier
             .fillMaxWidth()
             .aspectRatio(1f)
+            .testTag(TestTags.GAME_BOARD)
             .clip(RoundedCornerShape(10.dp))
             .border(2.dp, boxLineColor, RoundedCornerShape(10.dp))
             .drawWithContent {
@@ -187,6 +189,7 @@ fun SudokuBoard(
                             .weight(1f)
                             .fillMaxSize()
                             .background(bg)
+                            .testTag(TestTags.cell(r, c))
                             .clickable { onCellClick(r, c) },
                         contentAlignment = Alignment.Center
                     ) {

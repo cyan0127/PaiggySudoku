@@ -27,7 +27,7 @@ Do **not** keep a permanent `develop` or Git-Flow-style `release/*` line unless 
    ```
 3. Commit in small, focused chunks.
 4. Open a PR into `main` (self-review is fine for solo work — the PR is the record).
-5. Keep CI green: GitHub Actions runs `:app:testDebugUnitTest` on pull requests and `main`.
+5. Keep CI green: GitHub Actions runs `:app:testDebugUnitTest` and compiles `:app:assembleDebugAndroidTest` on pull requests and `main`.
 6. Merge when green / reviewed, then delete the topic branch.
 
 Keep branches short-lived. Prefer several small PRs over one long-running branch.

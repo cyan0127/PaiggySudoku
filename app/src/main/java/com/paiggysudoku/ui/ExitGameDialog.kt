@@ -15,6 +15,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.paiggysudoku.R
@@ -62,7 +63,9 @@ fun ExitGameDialog(
                     PaiggyOutlineButton(
                         label = stringResource(R.string.leave),
                         onClick = onConfirm,
-                        modifier = Modifier.weight(1f)
+                        modifier = Modifier
+                            .weight(1f)
+                            .testTag(TestTags.LEAVE_CONFIRM)
                     )
                     PaiggyPrimaryButton(
                         label = stringResource(R.string.stay),
